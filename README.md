@@ -1,0 +1,2 @@
+# cybernetic
+Discord Theme
