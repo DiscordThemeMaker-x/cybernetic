@@ -1,7 +1,7 @@
 /**
  * @name CYBERNETIC
  * @author CYBERNETIC
- * @version 1.9.0
+ * @version 2.0.0
  * @description A human-machine interface for Discord desktop. Near-black panels, thin circuit borders, neon accents, scanlines and moving light traces. Seven colour schemes (one with a hue of your own), a switch for every effect, corner, font and contrast settings, and a Lite mode for weak machines and streaming. Works with Vencord, Vesktop and BetterDiscord.
  */
 
@@ -39,8 +39,8 @@
                           may refuse.)
 
    UPDATING
-     With the settings plugin 1.9.0 or newer: panel > group R "Обновяване": paste the Raw address of this file, press "Провери" and then
-     "Обнови". Only the theme is updated that way; a new plugin file is still replaced by hand.
+     With the settings plugin 1.9.0 or newer: panel > Обновяване (group R in the classic panel): paste the Raw address of this file, press
+     "Провери" and then "Обнови". Only the theme is updated that way; a new plugin file is still replaced by hand.
 
    SETTINGS
      A theme file has no settings screen of its own, so the settings are CSS variables (section 2). To change one without
@@ -52,6 +52,11 @@
        :root { --fx-orbit: 0; }      switch one effect off (every effect has its own --fx-* switch, see section 2)
 
    CHANGES
+     2.0.0  A new settings panel. Nothing changes in the look of the theme: the plugin 2.0.0 holds the same settings in a window with the
+            categories on the left (Начало, Цветове, Линии, Шрифт и форма, Достъпност, Ефекти, Атмосфера, Производителност, Профили и
+            правила, Инструменти, Обновяване), a search box and a first page with the settings you have changed. The old panel stays as
+            "Класически вид". This release asks for the plugin 2.0.0 (the check of versions looks at the first two numbers): replace the plugin
+            file by hand, once; the theme itself updates from the panel as before.
      1.9.0  Update from the settings panel. Nothing changes in the look. The theme now says, in two more lines, what the plugin's new group R
             ("Обновяване") reads: --cyb-news (one line: what is new in this release) and --cyb-plugin (the newest settings plugin that goes
             with it). With the address of this file (on GitHub: the "Raw" address) the plugin 1.9.0 checks which version is there, tells when a
@@ -451,9 +456,9 @@
   --cyb-loops: calc(var(--cyb-motion) * 100000);   /* 0 -> animations have no effect (static lines) */
   --cyb-play: running;                             /* flips to paused while the window is unfocused (the plugin also pauses it after minutes without movement) */
   --cyb-orbit-ease: var(--cyb-econ-ease, linear);   /* message box orbit: the plugin's economical mode sets --cyb-econ-ease to steps(N, end), about half the repaints */
-  --cyb-version: "1.9.0";                          /* read by the settings plugin (theme check); always equal to @version in the header */
-  --cyb-plugin: "1.9.0";                           /* the newest settings plugin that goes with this release: the plugin's update group says so when its own version is lower */
-  --cyb-news: "Обновяване на темата от панела с настройки (група R). Във вида на темата нищо не се променя.";   /* one line for the update group of the plugin: what is new in this release (no quotes, at most 140 characters) */
+  --cyb-version: "2.0.0";                          /* read by the settings plugin (theme check); always equal to @version in the header */
+  --cyb-plugin: "2.0.0";                           /* the newest settings plugin that goes with this release: the plugin's update group says so when its own version is lower */
+  --cyb-news: "Нов панел с настройки: категории, търсене и „Класически вид“. Нужен е и новият плъгин 2.0.0. Във вида на темата нищо не се променя.";   /* one line for the update group of the plugin: what is new in this release (no quotes, at most 140 characters) */
   --cyb-orbit-t:   var(--line-speed);
   --cyb-bracket-t: calc(var(--line-speed) * 0.9);
   --cyb-scan-t:    calc(var(--line-speed) * 1.5);

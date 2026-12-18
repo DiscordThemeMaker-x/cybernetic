@@ -60,6 +60,12 @@ import definePlugin, { OptionType } from "@utils/types";
    where the page may connect. It is switched on over the old theme, without a restart, and "Свържи линка" puts the address into Online
    Themes so that it stays. In BetterDiscord the host fetches the text and writes it over the theme file in the themes folder; the old file
    stays as .bak. Only the theme is updated: the plugin is code, so a new plugin file is replaced by hand (the panel says when there is one).
+   Since 2.0.0 the panel has a new look: a window with the categories on the left (Начало, Цветове, Линии, Шрифт и форма, Достъпност, Ефекти,
+   Атмосфера, Производителност, Профили и правила, Инструменти, Обновяване), a search box above that filters every setting by its name and
+   its words, and a first page with the two most used switches, the ready combinations, the profiles and the list of what you have changed. It
+   holds exactly the same controls as before (the groups A-R became cards in the categories), made by the same code and kept in the same
+   state, so both panels write the same values. The old panel stays as "Класически вид": a button in each panel switches and the choice is
+   remembered (the saved key ~ui). If the new panel cannot be built, or throws while it is used, the classic one takes its place at once.
    host = { load(): object | null, save(overrides: object): void,
             themeInfo?(): Promise<{ file, name, version, enabled, links? } | null>,   the theme file the host knows about, and the Online Themes links that look like it
             themeCss?(): Promise<string | null>,                              its text, for hosts whose imported sheet cannot be read
@@ -71,7 +77,7 @@ import definePlugin, { OptionType } from "@utils/types";
 function createCyberneticSettings(host) {
   "use strict";
   host = host || {};
-  var VERSION = "1.9.0";
+  var VERSION = "2.0.0";
   var PANEL_ID = "cybernetic-settings-panel";
   var STYLE_ID = "cybernetic-settings-overrides";
   var UI_STYLE_ID = "cybernetic-settings-ui";
@@ -89,6 +95,7 @@ function createCyberneticSettings(host) {
   var CUR_ID = "cybernetic-cursor";                                                  /* the layer of the light and grid around the pointer (1.8.0) */
   var CUR_SIZE = 440, CUR_CELL = 96;                                                 /* what the theme says (--cyb-cur-size, --cyb-cur-cell), if it says nothing */
   var UPD_KEY = "~upd";                                                              /* saved next to the choices: the address of the theme file and what the checks found (1.9.0) */
+  var UI_KEY = "~ui";                                                                /* saved next to the choices: which panel the person uses, "new" or "classic" (2.0.0) */
   var UPD_PROBE_ID = "cybernetic-settings-update-probe", UPD_LIVE_ID = "cybernetic-settings-update-live";
   var UPD_URL_MAX = 400;
   var UPD_WAIT = typeof host.updWaitMs === "number" ? host.updWaitMs : 15000;          /* how long a check or the loading of the file may take */
@@ -135,7 +142,7 @@ function createCyberneticSettings(host) {
      screens; exact = the theme matches the class name exactly (another class name ends the same). plugin/build.py rewrites
      this line from the theme build (data/hooks.json), so the plugin always checks the names its own theme version uses. */
   var HOOKS = /*HOOKS*/[["attachmentContainer",0,0],["autocomplete",0,0],["autocompleteRow",0,0],["autocompleteRowHeading",0,0],["avatarSpeakingOutline",0,0],["avatarStack",0,0],["bar",0,1],["barFill",0,0],["blobContainer",0,0],["blockquoteDivider",0,0],["button",0,0],["buttons",0,0],["channelTextArea",2,0],["chatContent",2,0],["checkbox",0,0],["codeInline",0,0],["colorBrand",0,0],["colorCustom",0,0],["colorDanger",0,0],["colorGreen",0,0],["colorInfo",0,0],["colorPrimary",0,0],["colorRed",0,0],["colorStreamerMode",0,0],["colorWarning",0,0],["connection",0,0],["contentRegion",0,0],["contentWrapper",0,0],["critical-primary",0,0],["critical-secondary",0,0],["divider",0,0],["drawerSizingWrapper",0,0],["edited",0,0],["embedAuthor",0,0],["embedFooter",0,0],["embedFull",0,0],["embedImage",0,0],["embedThumbnail",0,0],["embedTitle",0,0],["ephemeral",0,0],["expressive",0,0],["filenameLinkWrapper",0,0],["folderGroupBackground",0,0],["forumPost",0,0],["grabber",0,0],["groupStart",0,0],["guilds",1,0],["header",0,1],["headerContent",0,0],["hidden",0,0],["icon-only",0,0],["iconBadge",0,0],["iconWrapper",0,0],["imageWrapper",0,0],["inputDefault",0,0],["isUnread",0,0],["item",0,0],["jumpToPresentBar",0,0],["listItem",0,1],["lookFilled",0,0],["lookLink",0,0],["lookOutlined",0,0],["markup",0,0],["members",0,0],["membersGroup",0,0],["membersWrap",0,0],["mentioned",0,0],["message",0,0],["messageListItem",0,0],["modeMuted",0,0],["modeSelected",0,0],["nameTag",0,0],["navButton",0,0],["navButtonActive",0,0],["newMessagesBar",0,0],["notice",0,0],["numberBadge",0,0],["overlay-primary",0,0],["overlay-secondary",0,0],["panels",1,0],["popout",0,0],["popover",0,0],["postTitleText",0,0],["primary",0,1],["privateChannels",0,0],["reaction",0,0],["reactionCount",0,0],["reactionMe",0,0],["repliedMessage",0,0],["replying",0,0],["result",0,0],["rounded",0,0],["rtcConnectionQualityAverage",0,0],["rtcConnectionQualityBad",0,0],["rtcConnectionStatusConnecting",0,0],["rtcConnectionStatusError",0,0],["rtcConnectionStatusLabel",0,0],["scrollableContainer",2,0],["scrollbarDefault",0,0],["scrollbarGhost",0,0],["scrollbarGhostHairline",0,0],["searchBar",0,0],["secondary",0,1],["selectedSource",0,0],["side",0,1],["sidebar",1,0],["sidebarList",0,0],["sidebarListRounded",0,0],["sidebarRegion",0,0],["source",0,0],["sourceName",0,0],["sourcePreviewContainer",0,0],["sourceTypeButtons",0,0],["speaking",0,0],["spoilerContent",0,0],["spoilerWarning",0,0],["standardSidebarView",0,0],["systemMessage",0,0],["threadMessageAccessory",0,0],["threadName",0,0],["tile",0,0],["titleBar",1,0],["titleWrapper",2,1],["toolbar",2,0],["tooltipBrand",0,0],["tooltipGreen",0,0],["tooltipGrey",0,0],["tooltipPointer",0,0],["tooltipPointerBg",0,0],["tooltipPrimary",0,0],["tooltipRed",0,0],["tree",0,1],["unfocused",0,0],["unreadPill",0,0],["upperContainer",2,0],["username",0,0],["winButton",0,0],["winButtonClose",0,0],["winButtonMinMax",0,0],["winButtons",0,0],["wordmark",0,0],["wordmarkWindows",0,0]]/*END-HOOKS*/;
-  var HOOKS_THEME = /*HOOKS-VERSION*/"1.9.0"/*END-HOOKS-VERSION*/;
+  var HOOKS_THEME = /*HOOKS-VERSION*/"2.0.0"/*END-HOOKS-VERSION*/;
   var HOOK_LABELS = { titleBar: "заглавна лента", guilds: "списък със сървъри", sidebar: "колона с канали", panels: "панел на потребителя",
     chatContent: "чат", upperContainer: "заглавие на канала", titleWrapper: "име на канала", toolbar: "бутони в заглавието", channelTextArea: "поле за съобщения", scrollableContainer: "кутия на полето" };
 
@@ -325,6 +332,13 @@ function createCyberneticSettings(host) {
   var updInfo = null;          /* what the host says about the theme file and its Online Themes links (asked locally) */
   var updTimers = { first: 0, every: 0 };
   var updBak = false;          /* BetterDiscord: the host has the older file to go back to (kept as .bak) */
+  /* the two panels (2.0.0) */
+  var uiPref = "new";          /* saved (~ui) once the person has chosen: "new" | "classic" */
+  var uiTouched = false;       /* a choice was made: only then is it written */
+  var uiView = "";             /* the panel that is built right now: "new" | "classic" */
+  var uiFail = "";             /* why the new panel was given up for the classic one in this run ("" = it was not) */
+  var uiCat = "home";          /* the category the new panel shows */
+  var uiQuery = "";            /* the text in its search box */
 
   function valid(it, v) {
     if (it.kind === "scheme") return v === 1 || v === 2 || v === 3 || v === 4 || v === 5 || v === 6 || v === 7;
@@ -410,6 +424,7 @@ function createCyberneticSettings(host) {
     helloSeen = false;
     profiles = copy(SEEDS); profilesTouched = false; servers = {}; sched = [];
     upd = cleanUpd(null); updTouched = false;
+    uiPref = "new"; uiTouched = false;
     if (saved && typeof saved === "object") {
       helloSeen = !!saved[HELLO_KEY];
       state = cleanState(saved);
@@ -417,6 +432,7 @@ function createCyberneticSettings(host) {
       servers = cleanServers(saved[SERVERS_KEY]);
       sched = cleanSched(saved[SCHED_KEY]);
       upd = cleanUpd(saved[UPD_KEY]); updTouched = !!saved[UPD_KEY];
+      if (saved[UI_KEY] === "classic" || saved[UI_KEY] === "new") { uiPref = saved[UI_KEY]; uiTouched = true; }
     }
   }
 
@@ -523,6 +539,7 @@ function createCyberneticSettings(host) {
     if (Object.keys(servers).length) out[SERVERS_KEY] = copy(servers);
     if (sched.length) out[SCHED_KEY] = copy(sched);
     if (updTouched) out[UPD_KEY] = copy(upd);
+    if (uiTouched) out[UI_KEY] = uiPref;
     try { if (host.save) host.save(out); } catch (e) { /* the settings still work for this session */ }
   }
   function scheduleSave() {
@@ -950,6 +967,7 @@ function createCyberneticSettings(host) {
     r(P + " .cyb-ui-upd", "display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-color:var(--cyb-online,#B6FF3C);background:color-mix(in srgb,var(--cyb-online,#B6FF3C) 9%,var(--c-panel))");
     r(P + " .cyb-ui-upd>span", "flex:1 1 12em;min-width:0");
 
+    try { cssNew(out, P); } catch (e) { /* the classic panel does not need it */ }
     out.push("@media (prefers-reduced-motion:reduce){" + P + " .cyb-ui-knob{transition:none}}");
     r(P + "[hidden]," + P + " [hidden]", "display:none!important");   /* the panel's own display:flex must not defeat its hidden attribute */
     return out.join("\n");
@@ -998,8 +1016,8 @@ function createCyberneticSettings(host) {
   function lockedBy(id) { return ovlWhy[id] || (id === "cyb-hue" && ovlWhy["cyb-scheme"] ? ovlWhy["cyb-scheme"] : ""); }
   function lockText(id) {
     var w = lockedBy(id);
-    if (w === "server") return "Заключено: на този сървър схемата е от правилото му (група M). Другаде е твоята.";
-    if (w === "sched" && ovlSched) return "Заключено до " + ovlSched.rule.t + ": график, профил „" + ovlSched.profile.n + "“ (група M). После се връща твоето.";
+    if (w === "server") return "Заключено: на този сървър схемата е от правилото му (" + placeOf("M") + "). Другаде е твоята.";
+    if (w === "sched" && ovlSched) return "Заключено до " + ovlSched.rule.t + ": график, профил „" + ovlSched.profile.n + "“ (" + placeOf("M") + "). После се връща твоето.";
     return "";
   }
 
@@ -1094,8 +1112,9 @@ function createCyberneticSettings(host) {
     return row;
   }
 
-  function buildPanel() {
-    ui = { switches: {}, ranges: {}, colours: {}, rows: {}, schemes: {}, presets: {}, groups: {}, choices: {}, locks: {}, profRow: null, prof: null, rules: null, warn: null, verWarn: null, lite: null, health: null, fps: null, pick: null, skel: null, tour: null, auto: null, upd: null, updNote: null };
+  function buildPanelClassic() {
+    uiView = "classic";
+    ui = newUi();
     panel = el("div", "cyb-ui-panel");
     panel.id = PANEL_ID;
     panel.setAttribute("role", "dialog");
@@ -1107,10 +1126,17 @@ function createCyberneticSettings(host) {
     var mark = el("span", "cyb-ui-mark"); mark.setAttribute("aria-hidden", "true");
     var x = el("button", "cyb-ui-x", "✕"); x.type = "button"; x.setAttribute("aria-label", "Затвори настройките");
     x.addEventListener("click", function () { close(true); });
-    head.appendChild(mark); head.appendChild(el("span", "cyb-ui-title", "CYBERNETIC")); head.appendChild(el("span", "cyb-ui-ver", "v" + VERSION)); head.appendChild(x);
+    head.appendChild(mark); head.appendChild(el("span", "cyb-ui-title", "CYBERNETIC")); head.appendChild(el("span", "cyb-ui-ver", "v" + VERSION));
+    ui.viewBtn = chip("Нов вид", function () { setView("new"); });
+    ui.viewBtn.className += " cyb-ui-viewbtn"; ui.viewBtn.title = "Новият панел: категории и търсене";
+    head.appendChild(ui.viewBtn); head.appendChild(x);
     panel.appendChild(head);
 
     var body = el("div", "cyb-ui-body");
+    ui.failNote = el("div", "cyb-ui-note cyb-ui-warn", "");
+    ui.failNote.setAttribute("role", "status");
+    ui.failNote.hidden = true;
+    body.appendChild(ui.failNote);
     ui.warn = el("div", "cyb-ui-note cyb-ui-warn", "Темата CYBERNETIC не е включена, затова промените няма да се виждат. Включи я в раздела Themes на настройките.");
     ui.warn.setAttribute("role", "status");
     body.appendChild(ui.warn);
@@ -1149,7 +1175,8 @@ function createCyberneticSettings(host) {
       g.items.forEach(function (it) { rows.appendChild(buildItem(it)); });
       d.appendChild(rows); body.appendChild(d);
       ui.groups[g.key] = d;
-      if (g.tool === "health") { buildHealthTool(rows); d.addEventListener("toggle", function () { if (d.open && !health) runHealth(); }); }
+      d.addEventListener("toggle", function () { if (d.open) fireShown(g.key); });
+      if (g.tool === "health") { buildHealthTool(rows); onShown("N", function () { if (!health) runHealth(); }); }
       else if (g.tool === "pick") buildPickTool(rows);
       else if (g.tool === "tour") buildTourTool(rows);
       else if (g.tool === "auto") buildAutoTool(rows);
@@ -1159,7 +1186,7 @@ function createCyberneticSettings(host) {
     });
     renderProfiles();
     renderRules();
-    ui.groups.L.addEventListener("toggle", function () { if (ui && ui.groups.L.open) ui.prof.exp.value = exportText(); });      /* the text for another computer is made when you open its group */
+    onShown("L", function () { if (ui && ui.prof) ui.prof.exp.value = exportText(); });      /* the text for another computer is made when you open its group */
 
     var foot = el("div", "cyb-ui-foot");
     var rs = el("button", "cyb-ui-chip", "Върни началните настройки"); rs.type = "button";
@@ -1236,6 +1263,8 @@ function createCyberneticSettings(host) {
     PRESETS.forEach(function (p) { ui.presets[p.id].setAttribute("aria-pressed", presetActive(p) ? "true" : "false"); });
     renderProfileState();
     renderRuleStatus();
+    if (ui.failNote) { ui.failNote.hidden = !uiFail; setText(ui.failNote, uiFail ? "Новият панел не се зареди („" + uiFail + "“), затова виждаш класическия. Бутонът „Нов вид“ горе го пробва пак." : ""); }
+    if (uiView === "new") { try { updateViewNew(inert); } catch (e) { newFailed(e); } }
   }
 
   /* the colour a role has on the page right now, as #RRGGBB (scheme 5 is computed, so its colours are not in a table) */
@@ -1263,8 +1292,10 @@ function createCyberneticSettings(host) {
       var rect = btn.getBoundingClientRect();
       if (rect.height > 0) top = Math.round(rect.bottom + 8);
     }
+    var avail = Math.max(260, win.innerHeight - top - 12);
     panel.style.top = top + "px";
-    panel.style.maxHeight = Math.max(260, win.innerHeight - top - 12) + "px";
+    panel.style.maxHeight = avail + "px";
+    panel.style.height = uiView === "new" ? Math.min(640, avail) + "px" : "";
   }
 
   function open() {
@@ -1276,7 +1307,7 @@ function createCyberneticSettings(host) {
     if (btn) btn.setAttribute("aria-expanded", "true");
     updateUi();
     position();
-    if (ui.groups.N && ui.groups.N.open) runHealth();
+    if (groupShown("N")) runHealth();
     try { panel.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
   }
   function close(refocus) {
@@ -1532,6 +1563,7 @@ function createCyberneticSettings(host) {
     var W = win.innerWidth, lines = [], x, e, i, stack, has = function (sel) { return doc.querySelector(sel) ? "yes" : "no"; };
     lines.push("CYBERNETIC " + VERSION + " | theme " + (themeOn() ? "on" : "off") + " | button " + (btn && btn.isConnected ? "placed via " + via : "missing") + " | window " + W + "x" + win.innerHeight);
     lines.push("update: " + (upd.u ? shortLink(upd.u) : "no address") + " | seen " + (upd.v || "-") + " | check at start " + (upd.a ? "on" : "off") + ", by itself " + (upd.x ? "on" : "off") + " | " + (updLive ? "a file is switched on over the page" : "no file over the page"));
+    lines.push("panel: " + (uiView || "-") + " (chosen: " + uiPref + (uiTouched ? "" : ", by default") + ")" + (uiFail ? " | the new one failed: " + uiFail : ""));
     lines.push("found: toolbox=" + has(".vc-toolbox-btn") + " inbox=" + has('[role="button"][aria-label="Inbox"]') + " winButtons=" + has('[class*="winButtons"]') + " trailing=" + has('[class*="trailing_"]'));
     if (btn && btn.isConnected && btn.parentElement) lines.push("button parent: " + describe(btn.parentElement) + " (" + btn.parentElement.children.length + " children)");
     lines.push("what is at the top edge (y=14), going left from the right edge; each line is the element and then its parents:");
@@ -1567,8 +1599,19 @@ function createCyberneticSettings(host) {
     if (e.key === "Escape" && isOpen && panel && panel.contains(doc.activeElement)) {
       e.preventDefault();
       e.stopPropagation();
+      if (uiView === "new" && uiQuery) { try { setQuery(""); if (ui.search) ui.search.focus(); } catch (x) { newFailed(x); } return; }       /* the first Esc empties the search, the next one closes the panel */
       close(true);
       return;
+    }
+    if (uiView === "new" && isOpen && panel && ui && ui.search && panel.contains(doc.activeElement)) {          /* "/" or Ctrl+F: to the search box */
+      var ae = doc.activeElement, typing = ae.tagName === "INPUT" || ae.tagName === "TEXTAREA" || ae.tagName === "SELECT" || ae.isContentEditable;
+      if ((e.key === "/" && !typing && !e.ctrlKey && !e.altKey && !e.metaKey) || (e.code === "KeyF" && (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey)) {
+        e.preventDefault();
+        e.stopPropagation();
+        ui.search.focus();
+        ui.search.select();
+        return;
+      }
     }
     if (tour.running && e.key === "F8" && !e.ctrlKey && !e.altKey && !e.metaKey && !e.shiftKey) {     /* the tour: save the screen as it is, click nothing */
       e.preventDefault();
@@ -1974,7 +2017,7 @@ function createCyberneticSettings(host) {
     } else {
       out.push({ ok: 1, text: "Плъгинът " + VERSION + " и темата " + v.themeVer + " съвпадат." });
     }
-    if (v.kind !== "off" && updNewer()) out.push({ note: 1, text: "На адреса за обновяване има по-нова версия на темата: " + updNewer() + ". Група R „Обновяване“." });
+    if (v.kind !== "off" && updNewer()) out.push({ note: 1, text: "На адреса за обновяване има по-нова версия на темата: " + updNewer() + ". " + (uiView === "new" ? "Виж „Обновяване“." : "Група R „Обновяване“.") });
     if (info && file && info.version && v.themeVer && v.kind !== "off" && info.version !== v.themeVer) {
       out.push({ bad: 1, text: "Файлът на диска е " + info.version + ", а в страницата е заредена " + v.themeVer + ". Презареди Discord (Ctrl+R)." });
     }
@@ -2408,7 +2451,7 @@ function createCyberneticSettings(host) {
       try { text = inspectText(t, x, y, collectRules(themeTextCache)); } catch (e) { text = "Не успях да прочета елемента: " + (e && e.message ? e.message : e); }
     }
     pickResult = { text: text, at: Date.now() };
-    if (started) { open(); if (ui && ui.groups && ui.groups.O) ui.groups.O.open = true; renderPick(); try { ui.pick.area.scrollIntoView({ block: "nearest" }); } catch (e2) { /* ignore */ } }
+    if (started) { open(); revealGroup("O"); renderPick(); try { ui.pick.area.scrollIntoView({ block: "nearest" }); } catch (e2) { /* ignore */ } }
   }
 
   /* mode "click": the next click picks (every click, key press that closes things and drag is held back from Discord until then);
@@ -2660,7 +2703,7 @@ function createCyberneticSettings(host) {
     if (!tour.running) return;
     tour.running = false;
     if (tourHud) { win.clearTimeout(tourHud.msgTimer); win.clearTimeout(tourHud.slimTimer); tourHud.root.remove(); tourHud = null; }
-    if (started) { open(); if (ui && ui.groups && ui.groups.P) ui.groups.P.open = true; renderTour(); }
+    if (started) { open(); revealGroup("P"); renderTour(); }
   }
   function resetTour() {
     tour.shots = {}; tour.baseline = null; tour.baselineId = ""; tour.step = 0;
@@ -2870,7 +2913,7 @@ function createCyberneticSettings(host) {
       b.addEventListener("click", function () { applyProfile(p); });
       ui.profRow.appendChild(b);
     });
-    if (!profiles.length) ui.profRow.appendChild(el("span", "cyb-ui-small", "Няма: запази първия в група L."));
+    if (!profiles.length) ui.profRow.appendChild(el("span", "cyb-ui-small", "Няма: запази първия в " + placeOf("L") + "."));
     if (!f) return;
     f.list.textContent = "";
     profiles.forEach(function (p) {
@@ -3651,7 +3694,7 @@ function createCyberneticSettings(host) {
   function updShowGroup() {
     open();
     if (ui && ui.groups.R) {
-      ui.groups.R.open = true;
+      revealGroup("R");
       renderUpdate();
       try { ui.groups.R.scrollIntoView({ block: "nearest" }); } catch (e) { /* the group is open anyway */ }
     }
@@ -3802,7 +3845,7 @@ function createCyberneticSettings(host) {
     rows.appendChild(f.plug); rows.appendChild(f.mode); rows.appendChild(row3);
     rows.appendChild(el("div", "cyb-ui-small", "„Обновявай сам“ слага новата версия веднага щом я намери (само ако е за този плъгин). Иначе получаваш съобщение с бутон „Обнови“."));
     ui.upd = f;
-    ui.groups.R.addEventListener("toggle", function () { if (ui && ui.groups.R.open) { updInfoRefresh(); renderUpdate(); } });
+    onShown("R", function () { updInfoRefresh(); renderUpdate(); });
     renderUpdate();
   }
   function renderUpdate() {
@@ -3813,6 +3856,7 @@ function createCyberneticSettings(host) {
         setText(n.firstChild, "Има нова версия на темата: " + newer + (updCompat(newer) ? "." : ". Тя е за по-нов плъгин."));
         n.lastChild.disabled = busy;
       }
+      if (ui.ready) safe(syncUpdateView)();            /* the new panel: the strip of notices and the dot on "Обновяване" follow it */
     }
     if (!f) return;
     c = updCleanUrl(upd.u);
@@ -3884,6 +3928,742 @@ function createCyberneticSettings(host) {
   }
 
   /* ---------------------------------------------------------------------------------------------------------------
+     The new panel (2.0.0)
+     The old panel is one long list of eighteen folded groups, A to R. The new one is a window: the categories on the left, a search box
+     above, and on the right the settings of the category you picked (of every category while you search). It is only another way to HOLD the
+     same controls: every row and every tool is made by the same code and kept in the same state, so what the new panel writes is exactly
+     what the old one writes. The old panel stays as "Класически вид": a button in each of the two panels switches, the choice is remembered
+     (~ui), and the new one is dropped for the old one by itself when it cannot be built or when it throws while you use it.
+     --------------------------------------------------------------------------------------------------------------- */
+
+  /* which of the groups A-R each category holds (every group is in exactly one). cap = a caption above the category in the list. */
+  var CATS = [
+    { id: "home", title: "Начало", sub: "Бързи превключватели, готови комбинации, профили и какво си променил.", icon: "home", groups: [] },
+    { id: "colour", cap: "Изглед", title: "Цветове", sub: "Цветова схема, нюанс и цветовете на линиите.", icon: "colour", groups: ["A", "H"] },
+    { id: "lines", title: "Линии", sub: "Кои линии светят и как изглеждат: скорост, дебелина, сияние.", icon: "lines", groups: ["C", "G"] },
+    { id: "type", title: "Шрифт и форма", sub: "Шрифтове, ъгли и плътност на чата.", icon: "type", groups: ["I", "J"] },
+    { id: "a11y", title: "Достъпност", sub: "Висок контраст и по-силен контур при фокус.", icon: "eye", groups: ["K"] },
+    { id: "fx", cap: "Ефекти и скорост", title: "Ефекти", sub: "Какво се случва, когато нещо стане: ново съобщение, говорене, банер.", icon: "fx", groups: ["D", "E"] },
+    { id: "atmos", title: "Атмосфера", sub: "Слоеве върху целия прозорец: растер, решетка, мъглявина, курсор.", icon: "layers", groups: ["F"] },
+    { id: "perf", title: "Производителност", sub: "Lite режим, движение на линиите и автоматично пестене.", icon: "bolt", groups: ["B", "Q"] },
+    { id: "profiles", cap: "Управление", title: "Профили и правила", sub: "Снимки на настройките, схема за всеки сървър и график.", icon: "user", groups: ["L", "M"] },
+    { id: "tools", title: "Инструменти", sub: "Проверка на темата, покажи елемент, обиколка на екраните, диагностика.", icon: "target", groups: ["N", "O", "P"] },
+    { id: "update", title: "Обновяване", sub: "Нова версия на темата от адрес, без ръчно теглене.", icon: "up", groups: ["R"] }
+  ];
+  /* a group's title inside its category, where the old title would repeat the category's name or say too little */
+  var CARD_TITLES = { C: "Кои линии светят", G: "Вид на линиите", K: "Контраст и фокус", R: "Обновяване на темата" };
+  /* words that people look for and that the texts of a setting do not hold (only the search reads them) */
+  var KW = {
+    "cyb-scheme": "палитра цветове цвят тема схеми colour color scheme",
+    "cyb-hue": "цвят нюанс hue оцветяване палитра цветове плъзгач",
+    "lite-mode": "лайт слаб компютър стрийм стрийминг производителност пестене fps изключи ефектите",
+    "line-motion": "анимация движение неподвижно статично спри пауза",
+    "fx-orbit": "комета орбита поле съобщения", "fx-brackets": "ъгли скоби рамки", "fx-scan": "сканираща линия заглавие", "fx-stream": "капка поток сървъри",
+    "fx-trace": "следа канал отсечка", "fx-burst": "блясък бутон иконка hover посочване",
+    "fx-focus": "писане поле комета цвят", "fx-alerts": "new споменавания mention известия", "fx-appear": "меню менюта подсказки crt примигване",
+    "fx-target": "прицел hover посочване маркери", "fx-arrive": "ново съобщение пристига трепване скан", "fx-shock": "вълна пръстен клик натискане",
+    "fx-redact": "спойлър спойлъри скрит засекретено цензура", "fx-holo": "снимки изображения embed холо блясък ивица",
+    "fx-voice": "глас говори говорещ обаждане signal bars гласов канал", "fx-banner": "банер предупреждение лента лампа", "fx-radar": "радар гласов панел връзка",
+    "fx-ring": "статус аватар пръстен онлайн неактивен", "fx-boot": "зареждане старт включване boot",
+    "fx-scanlines": "растер scanlines crt", "scanline-opacity": "растер сила прозрачност scanlines", "grid-opacity": "решетка мрежа grid", "vignette": "виньетка ъгли тъмно",
+    "fx-nebula": "мъглявина облаци фон", "fx-dust": "звезден прах точки частици", "fx-runner": "бегач рамка прозорец обикаля", "fx-roll": "ролка crt ивица",
+    "atmos-strength": "сила атмосфера интензивност", "roll-every": "ролка време пауза интервал", "fx-cursor": "курсор мишка светлина решетка pointer",
+    "line-speed": "скорост бързо бавно обиколка", "line-width": "дебелина тънко дебело широчина", "line-glow": "сияние glow блясък светене",
+    "line-color-a": "цвят комета глава", "line-color-b": "цвят комета опашка", "line-color-focus-a": "цвят писане глава фокус", "line-color-focus-b": "цвят писане опашка фокус",
+    "line-color-voice": "цвят глас говорещ пръстен",
+    "cyb-font-ui": "шрифт font текст интерфейс rajdhani exo inter кирилица", "cyb-font-msg": "шрифт font съобщения четене inter",
+    "cyb-corners": "ъгли радиус скосени заоблени прави форма", "cyb-dense": "плътност компактен разстояние чат съобщения",
+    "cyb-contrast": "контраст ярък достъпност accessibility четливост", "cyb-focus": "фокус контур tab клавиатура достъпност outline",
+    "auto-idle": "неактивност пауза бездействие спри украсата idle", "auto-idle-min": "минути неактивност пауза", "auto-battery": "батерия лаптоп lite зареждане",
+    "auto-battery-pct": "батерия процент праг", "auto-fps": "кадри fps паднали lite автоматично", "auto-fps-min": "кадри fps праг",
+    "hotkey-lite": "клавиш пряк път shortcut ctrl shift l бърз lite", "econ-orbit": "икономична орбита кадри 30 пестене"
+  };
+  var TOOL_KW = {
+    L: "профили профил запази приложи презапиши изтрий пренос износ внос експорт импорт копирай друг компютър текст игра стрийм нощ спокойно",
+    M: "сървър сървъри график правило час нощ схема по сървър време",
+    N: "проверка тема версия кадри fps измерване тест здраве диагностика плъгин",
+    O: "елемент покажи избери селектор правило css рамка сянка контур скелет инспектор",
+    P: "обиколка екрани снимки f8 записване структура",
+    R: "обнови обновяване версия github адрес линк файл плъгин проверка raw нова"
+  };
+  var GBY = {}, GROUP_OF = {}, CAT_OF = {}, CATBY = {};
+  GROUPS.forEach(function (g) { GBY[g.key] = g; g.items.forEach(function (it) { GROUP_OF[it.id] = g.key; }); });
+  CATS.forEach(function (c) { CATBY[c.id] = c; c.groups.forEach(function (k) { CAT_OF[k] = c; }); });
+  var QUICK = ["lite-mode", "line-motion"];                                  /* mirrored on the first page */
+  /* small line drawings for the list of categories: "f:" in front of a path = filled */
+  var ICONS = {
+    home: ["M4 4h7v7H4z", "M13 4h7v7h-7z", "M4 13h7v7H4z", "M13 13h7v7h-7z"],
+    colour: ["M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18z", "f:M12 3a9 9 0 0 1 0 18z"],
+    lines: ["M4 9V4h5", "M15 4h5v5", "M20 15v5h-5", "M9 20H4v-5"],
+    type: ["M5 19L12 5l7 14", "M8 14h8"],
+    eye: ["M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z", "f:M12 9.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 0 0 0-5z"],
+    fx: ["M12 3v5", "M12 16v5", "M3 12h5", "M16 12h5", "M6 6l3 3", "M15 15l3 3", "M18 6l-3 3", "M9 15l-3 3"],
+    layers: ["M12 4l9 5-9 5-9-5z", "M3 14l9 5 9-5"],
+    bolt: ["M13 3L5 14h6l-1 7 8-11h-6z"],
+    user: ["M12 4a4 4 0 1 0 0 8a4 4 0 0 0 0-8z", "M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"],
+    target: ["M12 5a7 7 0 1 0 0 14a7 7 0 0 0 0-14z", "M12 2v4", "M12 18v4", "M2 12h4", "M18 12h4"],
+    up: ["M12 19V7", "M6 12l6-6 6 6", "M5 21h14"],
+    search: ["M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14z", "M16.5 16.5L21 21"]
+  };
+  function catIcon(name) {
+    var s = svgEl("svg", { viewBox: "0 0 24 24", "aria-hidden": "true", focusable: "false" });
+    (ICONS[name] || []).forEach(function (d) {
+      var fill = d.charAt(0) === "f" && d.charAt(1) === ":";
+      s.appendChild(svgEl("path", { d: fill ? d.slice(2) : d, fill: fill ? "currentColor" : "none", stroke: "currentColor", "stroke-width": "1.8" }));
+    });
+    return s;
+  }
+
+  /* where something is, said the way the panel that is on screen says it ("група M" in the old one, „Профили и правила“ in the new one) */
+  function placeOf(key) {
+    var c = uiView === "new" ? CAT_OF[key] : null;
+    return c ? "„" + c.title + "“" : "група " + key;
+  }
+  function cardTitleOf(g) { return CARD_TITLES[g.key] || g.title; }
+  function noteTextOf(g) { return String(g.note || "").replace(/в група ([A-R])/g, function (m, k) { return "в " + placeOf(k); }); }
+  function itemTitle(it) { return it.kind === "scheme" ? "Цветова схема" : it.title; }
+
+  /* ---- the registry of controls, which updateUi() goes through: the same for both panels ---- */
+  function newUi() {
+    return { switches: {}, ranges: {}, colours: {}, rows: {}, schemes: {}, presets: {}, groups: {}, choices: {}, locks: {}, profRow: null, prof: null, rules: null, warn: null, verWarn: null, lite: null, health: null, fps: null, pick: null, skel: null, tour: null, auto: null, upd: null, updNote: null,
+      shown: {}, diag: null, viewBtn: null, failNote: null,
+      cats: {}, tabs: {}, itemEl: {}, quick: [], search: null, clear: null, pane: null, found: null, empty: null, notices: null, counts: {}, changed: null, changedDirty: true };
+  }
+
+  /* what a group does when it comes into view (the old panel: when it is opened; the new one: when its category is shown) */
+  function onShown(key, fn) {
+    if (!ui) return;
+    (ui.shown[key] = ui.shown[key] || []).push(fn);
+  }
+  function fireShown(key) {
+    var list = ui && ui.shown && ui.shown[key], i;
+    if (!list) return;
+    for (i = 0; i < list.length; i++) { try { list[i](); } catch (e) { /* one refresh that fails must not stop the others */ } }
+  }
+  function groupShown(key) {
+    var c, ce;
+    if (!ui || !ui.groups || !ui.groups[key]) return false;
+    if (uiView !== "new") return !!ui.groups[key].open;
+    c = CAT_OF[key]; ce = c && ui.cats[c.id];
+    return !!(ce && !ce.el.hidden && !ui.groups[key].hidden);
+  }
+  /* bring a group into view: unfold it (old panel) or go to its category (new panel) */
+  function revealGroup(key) {
+    var g = ui && ui.groups && ui.groups[key];
+    if (!g) return false;
+    if (uiView === "new") {
+      selectCat(CAT_OF[key].id);
+      try { g.scrollIntoView({ block: "nearest" }); } catch (e) { /* it is in view anyway */ }
+    } else g.open = true;
+    return true;
+  }
+  /* the old panel's way of asking a group whether it is open still works on the cards of the new one */
+  function defineOpen(card, key) {
+    try {
+      Object.defineProperty(card, "open", { configurable: true, get: function () { return groupShown(key); }, set: function (v) { if (v) revealGroup(key); } });
+    } catch (e) { /* only a courtesy to code that asks a group whether it is open */ }
+  }
+
+  /* ---- the two panels: which one is built, the switch, and the way back when the new one breaks ---- */
+  function buildPanel() {
+    if (uiPref === "new" && !uiFail) {
+      try {
+        buildPanelNew();
+        return;
+      } catch (e) {
+        uiFail = String((e && e.message) || e).slice(0, 140);
+        try { win.console.warn("[CYBERNETIC] the new panel could not be built, the classic one is shown:", e); } catch (x) { /* ignore */ }
+        if (panel) { try { panel.remove(); } catch (x2) { /* ignore */ } panel = null; }
+        ui = null; uiView = "";
+      }
+    }
+    buildPanelClassic();
+  }
+  function rebuildPanel(reopen) {
+    if (panel) { try { panel.remove(); } catch (e) { /* ignore */ } panel = null; }
+    ui = null; uiView = "";
+    isOpen = false;
+    if (btn) btn.setAttribute("aria-expanded", "false");
+    if (reopen && started) open();
+  }
+  function setView(v) {
+    var was = isOpen;
+    if (v !== "new" && v !== "classic") return false;
+    uiPref = v; uiTouched = true;
+    if (v === "new") uiFail = "";
+    scheduleSave();
+    if (started) {
+      rebuildPanel(was);
+      if (was && ui && ui.viewBtn) { try { ui.viewBtn.focus({ preventScroll: true }); } catch (e) { /* the panel has the focus */ } }
+    }
+    return true;
+  }
+  /* something in the new panel threw while it was in use: the classic panel takes over at once, and says why */
+  function newFailed(e) {
+    if (uiView !== "new") return;
+    uiFail = String((e && e.message) || e).slice(0, 140);
+    try { win.console.warn("[CYBERNETIC] the new panel failed, the classic one takes over:", e); } catch (x) { /* ignore */ }
+    win.setTimeout(function () {
+      if (!started || uiView !== "new") return;
+      rebuildPanel(isOpen);
+      toast("CYBERNETIC: новият панел се счупи, затова върнах класическия. Какво стана: Диагностика. Бутонът „Нов вид“ го пробва пак.", null, 12000);
+    }, 0);
+  }
+  function safe(fn) {
+    return function () {
+      try { return fn.apply(this, arguments); } catch (e) { newFailed(e); }
+    };
+  }
+
+  /* ---- search ---- */
+  function norm(s) { return String(s === undefined || s === null ? "" : s).toLowerCase().replace(/[„“"«»()\[\]:;,.!?\/\\|–—-]+/g, " ").replace(/\s+/g, " ").trim(); }
+  function tokensOf(q) { var t = norm(q); return t ? t.split(" ") : []; }
+  /* a word is found when it is in the text, or (for a word of five letters or more) when it is, without its last letter: "линия" finds "линии" */
+  function hasTok(hay, t) { return hay.indexOf(t) !== -1 || (t.length >= 5 && hay.indexOf(t.slice(0, -1)) !== -1); }
+  function hasAll(hay, toks) {
+    var i;
+    for (i = 0; i < toks.length; i++) if (!hasTok(hay, toks[i])) return false;
+    return true;
+  }
+  function itemHay(it, g, c) {
+    var extra = [];
+    if (it.kind === "choice") it.options.forEach(function (o) { extra.push(o.label); });
+    if (it.kind === "scheme") SCHEMES.forEach(function (s) { extra.push(s.name + " " + s.sub); });
+    return norm([itemTitle(it) || "", it.hint || "", KW[it.id] || "", extra.join(" "), cardTitleOf(g), c.title].join(" "));
+  }
+
+  /* shows the right categories, cards and rows for the search text (all of the one category when the text is empty) */
+  function applySearch() {
+    var toks = tokensOf(uiQuery), searching = toks.length > 0, found = 0, counts = {};
+    if (!ui || !ui.pane) return;
+    ui.pane.classList.toggle("cyb-ui-searching", searching);
+    CATS.forEach(function (c) {
+      var ce = ui.cats[c.id], hits = 0;
+      ce.cards.forEach(function (cd) {
+        var n = 0;
+        if (!searching) {
+          cd.el.hidden = false;
+          if (cd.items) cd.items.forEach(function (r) { r.el.hidden = false; });
+          return;
+        }
+        if (!cd.searchable) { cd.el.hidden = true; return; }
+        if (cd.items) {
+          cd.items.forEach(function (r) { var ok = hasAll(r.hay, toks); r.el.hidden = !ok; if (ok) n++; });
+          if (!n && hasAll(cd.hay, toks)) { cd.items.forEach(function (r) { r.el.hidden = false; }); n = cd.items.length; }
+        } else if (hasAll(cd.hay, toks)) n = 1;
+        cd.el.hidden = n === 0;
+        hits += n;
+      });
+      counts[c.id] = hits;
+      found += hits;
+      ce.el.hidden = searching ? hits === 0 : c.id !== uiCat;
+    });
+    ui.counts = counts;
+    ui.found.hidden = !searching || !found;
+    setText(ui.found, searching ? "Намерени: " + found + (found ? ". Esc изчиства търсенето." : "") : "");
+    ui.empty.hidden = !(searching && !found);
+    setText(ui.emptyText, searching && !found ? "Няма настройка за „" + uiQuery.trim() + "“. Опитай с друга дума, например Lite, шрифт, батерия, цвят." : "");
+  }
+  function setQuery(text, quiet) {
+    if (host.uiFail === "search" && text) throw new Error("test: the search is made to fail");
+    uiQuery = String(text || "");
+    if (ui.search.value !== uiQuery) ui.search.value = uiQuery;
+    ui.clear.hidden = !uiQuery;
+    if (quiet) return;
+    applySearch();
+    updateRail();
+    ui.pane.scrollTop = 0;
+  }
+
+  /* ---- categories ---- */
+  function selectCat(id) {
+    var c = CATBY[id];
+    if (!ui || !c || !ui.cats[id]) return;
+    uiCat = id;
+    if (uiQuery) setQuery("", true);
+    applySearch();
+    updateRail();
+    ui.pane.scrollTop = 0;
+    if (id === "home") renderChanged(true);
+    c.groups.forEach(fireShown);
+  }
+  function onTab(id) {
+    var ce = ui && ui.cats[id];
+    if (!ce) return;
+    if (tokensOf(uiQuery).length) {                      /* while searching, a category in the list scrolls to its results */
+      if (!ce.el.hidden) { try { ce.el.scrollIntoView({ block: "start" }); } catch (e) { /* it is in view */ } }
+      return;
+    }
+    selectCat(id);
+  }
+  function changedByCat() {
+    var o = { home: 0 };
+    ITEMS.forEach(function (it) {
+      var c;
+      if (state[it.id] === undefined || state[it.id] === DEFAULTS[it.id]) return;
+      c = CAT_OF[GROUP_OF[it.id]];
+      o[c.id] = (o[c.id] || 0) + 1;
+      o.home++;
+    });
+    return o;
+  }
+  function updateRail() {
+    var searching = tokensOf(uiQuery).length > 0, counts = searching ? ui.counts : changedByCat(), stop = "", news = "";
+    try { news = updNewer(); } catch (e) { news = ""; }
+    if (ui.tabs[uiCat] && !(searching && !counts[uiCat])) stop = uiCat;
+    CATS.forEach(function (c) { if (!stop && !(searching && !counts[c.id])) stop = c.id; });
+    CATS.forEach(function (c) {
+      var t = ui.tabs[c.id], n = counts[c.id] || 0, att = c.id === "update" && !!news, label = c.title;
+      setText(t.badge, n ? String(n) : "");
+      t.badge.hidden = !n;
+      t.dot.hidden = !att;
+      t.btn.disabled = searching && !n;
+      if (!searching && c.id === uiCat) t.btn.setAttribute("aria-current", "true"); else t.btn.removeAttribute("aria-current");
+      t.btn.tabIndex = c.id === stop ? 0 : -1;
+      if (n) label += searching ? ", намерени: " + n : ", променени: " + n;
+      if (att) label += ", има нова версия";
+      t.btn.setAttribute("aria-label", label);
+    });
+  }
+  function onRailKey(e) {
+    var tabs = [], i, k = e.key, order, next;
+    if (k !== "ArrowDown" && k !== "ArrowUp" && k !== "ArrowRight" && k !== "ArrowLeft" && k !== "Home" && k !== "End") return;
+    CATS.forEach(function (c) { if (!ui.tabs[c.id].btn.disabled) tabs.push(ui.tabs[c.id].btn); });
+    i = tabs.indexOf(doc.activeElement);
+    if (i < 0 || !tabs.length) return;
+    e.preventDefault();
+    e.stopPropagation();
+    order = k === "Home" ? 0 : k === "End" ? tabs.length - 1 : (k === "ArrowDown" || k === "ArrowRight") ? Math.min(tabs.length - 1, i + 1) : Math.max(0, i - 1);
+    next = tabs[order];
+    next.focus();
+    onTab(next.getAttribute("data-cat"));
+  }
+
+  /* ---- what you changed ---- */
+  function valueText(it, v) {
+    var o;
+    if (it.kind === "switch") return v ? "вкл" : "изкл";
+    if (it.kind === "range") return fmt(it, v);
+    if (it.kind === "colour") return v === null ? "авто" : String(v);
+    if (it.kind === "choice") { o = optionOf(it, v); return o ? o.label : String(v); }
+    if (it.kind === "scheme") return v + " · " + (SCHEMES[v - 1] ? SCHEMES[v - 1].name : "");
+    return String(v);
+  }
+  function gotoItem(id) {
+    var e = ui && ui.itemEl[id], key = GROUP_OF[id], c = key ? CAT_OF[key] : null;
+    if (!e || !c) return;
+    selectCat(c.id);
+    try { e.scrollIntoView({ block: "center" }); } catch (x) { /* it is in view */ }
+    e.classList.add("cyb-ui-flash");
+    win.setTimeout(function () { e.classList.remove("cyb-ui-flash"); }, 1600);
+  }
+  function chgRow(it) {
+    var li = el("li", "cyb-ui-chg"), name = el("button", "cyb-ui-chgname", itemTitle(it)), back = el("button", "cyb-ui-chip cyb-ui-chgback", "↺");
+    name.type = "button";
+    name.appendChild(el("span", "cyb-ui-chgcat", " · " + CAT_OF[GROUP_OF[it.id]].title));
+    name.setAttribute("aria-label", "Покажи: " + itemTitle(it));
+    name.addEventListener("click", safe(function () { gotoItem(it.id); }));
+    back.type = "button";
+    back.title = "Върни началната стойност";
+    back.setAttribute("aria-label", "Върни началната стойност: " + itemTitle(it));
+    back.addEventListener("click", safe(function () { delete state[it.id]; apply(true); }));
+    li.appendChild(name); li.appendChild(el("span", "cyb-ui-chgval", valueText(it, state[it.id]))); li.appendChild(back);
+    return li;
+  }
+  /* a preset writes every effect at the value the theme has anyway: those are listed apart (folded), so "changed" means changed */
+  function renderChanged(force) {
+    var c = ui && ui.changed, n = 0, m = 0;
+    if (!c) return;
+    if (!force && !ui.changedDirty) return;
+    ui.changedDirty = false;
+    c.list.textContent = "";
+    c.same.list.textContent = "";
+    ITEMS.forEach(function (it) {
+      if (state[it.id] === undefined) return;
+      if (state[it.id] === DEFAULTS[it.id]) { m++; c.same.list.appendChild(chgRow(it)); }
+      else { n++; c.list.appendChild(chgRow(it)); }
+    });
+    setText(c.count, n ? String(n) : "");
+    c.empty.hidden = n > 0;
+    c.list.hidden = !n;
+    c.same.box.hidden = !m;
+    setText(c.same.sum, "Зададени, но като в темата: " + m);
+    c.reset.hidden = !(n + m);
+  }
+
+  /* ---- building the new panel ---- */
+  function homeCard(title, hint) {
+    var card = el("section", "cyb-ui-card"), hd = el("header", "cyb-ui-cardh"), body = el("div", "cyb-ui-rows");
+    hd.appendChild(el("h3", "", title));
+    card.appendChild(hd);
+    if (hint) card.appendChild(el("div", "cyb-ui-cardn", hint));
+    card.appendChild(body);
+    return { card: card, body: body, head: hd };
+  }
+  /* a second switch for a setting that is also in its own category: the same state, so the two always agree */
+  function quickRow(id) {
+    var it = BY_ID[id], row = el("div", "cyb-ui-row"), main = el("label", "cyb-ui-main"), t = el("span", "cyb-ui-t", it.title), lock = el("span", "cyb-ui-lock"), b = el("button", "cyb-ui-sw"), bid = "cyb-q-" + id;
+    t.id = "cyb-qt-" + id;
+    main.setAttribute("for", bid);
+    main.appendChild(t);
+    if (it.hint) main.appendChild(el("span", "cyb-ui-h", it.hint));
+    main.appendChild(lock);
+    row.appendChild(main);
+    b.type = "button"; b.id = bid; b.setAttribute("role", "switch"); b.setAttribute("aria-labelledby", t.id);
+    b.appendChild(el("span", "cyb-ui-knob"));
+    b.addEventListener("click", function () { state[id] = val(id) ? 0 : 1; apply(true); });
+    row.appendChild(b);
+    ui.quick.push({ id: id, row: row, btn: b, lock: lock });
+    return row;
+  }
+  function buildHomeNew(sec, ce, c) {
+    var q, p, f, ch, row, armed = 0, armTimer = 0;
+    function add(h, searchable, words) { sec.appendChild(h.card); ce.cards.push({ el: h.card, searchable: searchable, items: null, hay: norm(h.title + " " + (words || "") + " " + c.title) }); }
+
+    q = homeCard("Бързо", "Двата превключвателя, които се ползват най-често. Същите са и в „" + CATBY.perf.title + "“.");
+    QUICK.forEach(function (id) { q.body.appendChild(quickRow(id)); });
+    q.title = "Бързо";
+    add(q, false);
+
+    p = homeCard("Комбинации", "Готови набори от ефекти. Пипат само ефектите, не цветовете, шрифтовете и формата.");
+    row = el("div", "cyb-ui-presets"); row.setAttribute("role", "group"); row.setAttribute("aria-label", "Готови комбинации");
+    PRESETS.forEach(function (pr) {
+      var b = el("button", "cyb-ui-chip", pr.name); b.type = "button"; b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", function () { applyPreset(pr); });
+      row.appendChild(b); ui.presets[pr.id] = b;
+    });
+    p.body.appendChild(row);
+    p.title = "Комбинации";
+    add(p, true, "готови комбинации набори пълен спокоен lite само линиите всичко изключено атмосфера preset");
+
+    f = homeCard("Профили", "Снимки на настройките. Запазването, презаписването и правилата за сървъри и по часове са в „" + CATBY.profiles.title + "“.");
+    ui.profRow = el("div", "cyb-ui-presets"); ui.profRow.setAttribute("role", "group"); ui.profRow.setAttribute("aria-label", "Профили");
+    f.body.appendChild(ui.profRow);
+    row = el("div", "cyb-ui-btns");
+    row.appendChild(chip("Управление на профилите", safe(function () { selectCat("profiles"); })));
+    f.body.appendChild(row);
+    f.title = "Профили";
+    add(f, true, "профили профил игра стрийм нощ спокойно приложи");
+
+    ch = homeCard("Променено от теб", "Само каквото се различава от темата. Натисни името, за да отидеш при настройката; ↺ връща началната стойност.");
+    ch.count = el("span", "cyb-ui-cnt", "");
+    ch.head.appendChild(ch.count);
+    ch.empty = el("div", "cyb-ui-small", "Още не си променял нищо.");
+    ch.list = el("ul", "cyb-ui-chglist");
+    ch.same = { box: el("details", "cyb-ui-diag cyb-ui-chgsame"), sum: el("summary", "", ""), list: el("ul", "cyb-ui-chglist") };
+    ch.same.box.appendChild(ch.same.sum); ch.same.box.appendChild(ch.same.list); ch.same.box.hidden = true;
+    ch.reset = chip("Върни началните настройки", safe(function () {
+      if (!armed) {
+        armed = 1;
+        ch.reset.textContent = "Сигурен ли си? Натисни пак";
+        armTimer = win.setTimeout(function () { armed = 0; ch.reset.textContent = "Върни началните настройки"; }, 4000);
+        return;
+      }
+      win.clearTimeout(armTimer); armed = 0;
+      ch.reset.textContent = "Върни началните настройки";
+      resetAll();
+    }));
+    row = el("div", "cyb-ui-btns"); row.appendChild(ch.reset);
+    ch.body.appendChild(ch.empty); ch.body.appendChild(ch.list); ch.body.appendChild(ch.same.box); ch.body.appendChild(row);
+    ui.changed = { list: ch.list, empty: ch.empty, count: ch.count, reset: ch.reset, same: ch.same };
+    ch.title = "Променено от теб";
+    add(ch, false);
+  }
+
+  function buildDiagNew() {
+    var card = el("section", "cyb-ui-card"), hd = el("header", "cyb-ui-cardh"), rows = el("div", "cyb-ui-rows"), dg = el("details", "cyb-ui-diag"), ta = el("textarea", "cyb-ui-ta"), cp = el("button", "cyb-ui-chip", "Копирай");
+    card.setAttribute("data-group", "~D");
+    hd.appendChild(el("h3", "", "Диагностика"));
+    card.appendChild(hd);
+    dg.appendChild(el("summary", "", "Текст за изпращане"));
+    dg.appendChild(el("div", "cyb-ui-small", "Ако иконата не е на мястото си, натисни „Копирай“ и прати текста."));
+    ta.readOnly = true; ta.rows = 8; ta.spellcheck = false; ta.setAttribute("aria-label", "Диагностичен текст");
+    cp.type = "button";
+    dg.addEventListener("toggle", function () { if (dg.open) ta.value = report(); });
+    cp.addEventListener("click", function () {
+      ta.value = report();
+      copyText(ta.value).then(function (ok) {
+        cp.textContent = ok ? "Копирано ✓" : "Маркирай и копирай ръчно";
+        if (!ok) { ta.focus(); ta.select(); }
+        setTimeout(function () { cp.textContent = "Копирай"; }, 2500);
+      });
+    });
+    dg.appendChild(ta); dg.appendChild(cp);
+    rows.appendChild(dg);
+    card.appendChild(rows);
+    ui.diag = { box: dg, area: ta, copy: cp };
+    return card;
+  }
+
+  /* one group as a card (what a folded group was) */
+  function buildCardNew(g, c) {
+    var card = el("section", "cyb-ui-card"), hd = el("header", "cyb-ui-cardh"), rows = el("div", "cyb-ui-rows"), entry = { el: card, searchable: true, items: null, hay: "" }, key = g.key;
+    card.setAttribute("data-group", key);
+    hd.appendChild(el("h3", "", cardTitleOf(g)));
+    card.appendChild(hd);
+    if (g.note) card.appendChild(el("div", "cyb-ui-cardn", noteTextOf(g)));
+    if (g.items.length) {
+      entry.items = [];
+      g.items.forEach(function (it) {
+        var e = buildItem(it);
+        rows.appendChild(e);
+        ui.itemEl[it.id] = e;
+        entry.items.push({ el: e, hay: itemHay(it, g, c) });
+      });
+    }
+    card.appendChild(rows);
+    ui.groups[key] = card;
+    defineOpen(card, key);
+    if (g.tool === "health") { buildHealthTool(rows); onShown("N", function () { if (!health) runHealth(); }); }
+    else if (g.tool === "pick") buildPickTool(rows);
+    else if (g.tool === "tour") buildTourTool(rows);
+    else if (g.tool === "auto") buildAutoTool(rows);
+    else if (g.tool === "profiles") buildProfilesTool(rows);
+    else if (g.tool === "rules") buildRulesTool(rows);
+    else if (g.tool === "update") buildUpdateTool(rows);
+    entry.hay = norm([cardTitleOf(g), g.note || "", TOOL_KW[key] || "", c.title].join(" "));
+    return entry;
+  }
+
+  function buildPanelNew() {
+    var head, mark, find, qi, q, x, split, rail, stage, pane, vb;
+    uiView = "new";
+    if (host.uiFail === "build") throw new Error("test: the new panel is made to fail");
+    ui = newUi();
+    panel = el("div", "cyb-ui-panel cyb-ui-v2");
+    panel.id = PANEL_ID;
+    panel.setAttribute("role", "dialog");
+    panel.setAttribute("aria-label", "CYBERNETIC настройки");
+    panel.setAttribute("data-view", "new");
+    panel.tabIndex = -1;
+    panel.hidden = true;
+
+    /* head: name, version, search, the way back to the classic panel, close */
+    head = el("div", "cyb-ui-head");
+    mark = el("span", "cyb-ui-mark"); mark.setAttribute("aria-hidden", "true");
+    find = el("div", "cyb-ui-find");
+    qi = catIcon("search"); qi.setAttribute("class", "cyb-ui-qi");
+    q = el("input", "cyb-ui-q"); q.type = "search"; q.placeholder = "Търси настройка…"; q.autocomplete = "off"; q.spellcheck = false;
+    q.setAttribute("aria-label", "Търси настройка"); q.setAttribute("aria-controls", "cyb-ui-pane");
+    q.addEventListener("input", safe(function () { setQuery(q.value); }));
+    ui.search = q;
+    ui.clear = el("button", "cyb-ui-qx", "✕"); ui.clear.type = "button"; ui.clear.hidden = true; ui.clear.setAttribute("aria-label", "Изчисти търсенето");
+    ui.clear.addEventListener("click", safe(function () { setQuery(""); q.focus(); }));
+    find.appendChild(qi); find.appendChild(q); find.appendChild(ui.clear);
+    vb = chip("Класически вид", function () { setView("classic"); });
+    vb.className += " cyb-ui-viewbtn"; vb.title = "Старият панел: същите настройки, подредени по групи A–R"; ui.viewBtn = vb;
+    x = el("button", "cyb-ui-x", "✕"); x.type = "button"; x.setAttribute("aria-label", "Затвори настройките");
+    x.addEventListener("click", function () { close(true); });
+    head.appendChild(mark); head.appendChild(el("span", "cyb-ui-title", "CYBERNETIC")); head.appendChild(el("span", "cyb-ui-ver", "v" + VERSION));
+    head.appendChild(find); head.appendChild(vb); head.appendChild(x);
+    panel.appendChild(head);
+
+    split = el("div", "cyb-ui-split");
+    rail = el("nav", "cyb-ui-rail"); rail.setAttribute("aria-label", "Категории");
+    rail.addEventListener("keydown", safe(onRailKey));
+    stage = el("div", "cyb-ui-stage");
+
+    /* what must be seen whatever the page: the theme is off, the versions differ, a newer theme is known, Lite is on */
+    ui.notices = el("div", "cyb-ui-notices");
+    ui.warn = el("div", "cyb-ui-note cyb-ui-warn", "Темата CYBERNETIC не е включена, затова промените няма да се виждат. Включи я в раздела Themes на настройките.");
+    ui.warn.setAttribute("role", "status");
+    ui.verWarn = el("div", "cyb-ui-note cyb-ui-warn", "");
+    ui.verWarn.setAttribute("role", "status");
+    ui.verWarn.hidden = true;
+    ui.updNote = el("div", "cyb-ui-note cyb-ui-upd", "");
+    ui.updNote.setAttribute("role", "status");
+    ui.updNote.appendChild(el("span", "", ""));
+    ui.updNote.appendChild(chip("Обнови", function () { updApply(false); }));
+    ui.updNote.hidden = true;
+    ui.lite = el("div", "cyb-ui-note", "Lite е включен: нищо не се движи, растерът и атмосферата са махнати. Бледите настройки са запазени, но сега не действат.");
+    ui.lite.setAttribute("role", "status");
+    [ui.warn, ui.verWarn, ui.updNote, ui.lite].forEach(function (n) { ui.notices.appendChild(n); });
+
+    pane = el("div", "cyb-ui-pane"); pane.id = "cyb-ui-pane"; pane.setAttribute("role", "region"); pane.setAttribute("aria-label", "Настройки");
+    ui.pane = pane;
+    ui.found = el("div", "cyb-ui-found"); ui.found.setAttribute("role", "status"); ui.found.hidden = true;
+    ui.empty = el("div", "cyb-ui-empty"); ui.empty.hidden = true; ui.empty.setAttribute("role", "status");
+    ui.emptyText = el("p", "", "");
+    ui.empty.appendChild(ui.emptyText);
+    ui.empty.appendChild(chip("Изчисти търсенето", safe(function () { setQuery(""); q.focus(); })));
+    pane.appendChild(ui.found); pane.appendChild(ui.empty);
+
+    CATS.forEach(function (c) {
+      var sec = el("section", "cyb-ui-cat"), hd = el("header", "cyb-ui-cath"), ce = { el: sec, cards: [] }, tab, ti, dot;
+      sec.setAttribute("data-cat", c.id);
+      sec.hidden = true;
+      hd.appendChild(el("h2", "", c.title)); hd.appendChild(el("p", "", c.sub));
+      sec.appendChild(hd);
+      if (c.id === "home") buildHomeNew(sec, ce, c);
+      else {
+        c.groups.forEach(function (k) {
+          var cd = buildCardNew(GBY[k], c);
+          sec.appendChild(cd.el); ce.cards.push(cd);
+        });
+        if (c.id === "tools") {
+          var dc = buildDiagNew();
+          sec.appendChild(dc);
+          ce.cards.push({ el: dc, searchable: true, items: null, hay: norm("Диагностика иконата не е на мястото си копирай текст report " + c.title) });
+        }
+      }
+      ui.cats[c.id] = ce;
+      pane.appendChild(sec);
+
+      if (c.cap) rail.appendChild(el("div", "cyb-ui-cap2", c.cap));
+      tab = el("button", "cyb-ui-tab"); tab.type = "button"; tab.setAttribute("data-cat", c.id);
+      ti = el("span", "cyb-ui-ti"); ti.appendChild(catIcon(c.icon)); ti.setAttribute("aria-hidden", "true");
+      dot = el("i", "cyb-ui-dot"); dot.hidden = true; ti.appendChild(dot);
+      tab.appendChild(ti); tab.appendChild(el("span", "cyb-ui-tl", c.title));
+      ui.tabs[c.id] = { btn: tab, badge: el("span", "cyb-ui-tb"), dot: dot };
+      tab.appendChild(ui.tabs[c.id].badge);
+      tab.addEventListener("click", safe(function () { onTab(c.id); }));
+      rail.appendChild(tab);
+    });
+    renderProfiles();
+    renderRules();
+    onShown("L", function () { if (ui && ui.prof) ui.prof.exp.value = exportText(); });
+
+    stage.appendChild(ui.notices); stage.appendChild(pane);
+    split.appendChild(rail); split.appendChild(stage);
+    panel.appendChild(split);
+    doc.body.appendChild(panel);
+    validateNew();
+    if (!CATBY[uiCat]) uiCat = "home";
+    setQuery("", true);
+    applySearch();
+    updateRail();
+    renderChanged(true);
+    CATBY[uiCat].groups.forEach(fireShown);
+    ui.ready = true;
+  }
+
+  /* every control of every setting, every tool and every note that updateUi() reaches must be there: otherwise the new panel is not used */
+  function validateNew() {
+    var miss = [];
+    ITEMS.forEach(function (it) {
+      var ok = it.kind === "scheme" ? !!(ui.schemes[1] && ui.locks[it.id]) : it.kind === "switch" ? !!ui.switches[it.id] : it.kind === "range" ? !!ui.ranges[it.id] : it.kind === "colour" ? !!ui.colours[it.id] : !!ui.choices[it.id];
+      if (!ok) miss.push(it.id);
+    });
+    GROUPS.forEach(function (g) { if (!ui.groups[g.key]) miss.push("group " + g.key); });
+    SCHEMES.forEach(function (s) { if (!ui.schemes[s.n]) miss.push("scheme " + s.n); });
+    PRESETS.forEach(function (p) { if (!ui.presets[p.id]) miss.push("preset " + p.id); });
+    ["warn", "verWarn", "updNote", "lite", "profRow", "prof", "rules", "health", "fps", "pick", "skel", "tour", "auto", "upd", "diag", "search", "pane", "changed"].forEach(function (k) { if (!ui[k]) miss.push(k); });
+    CATS.forEach(function (c) { if (!ui.cats[c.id] || !ui.tabs[c.id]) miss.push("category " + c.id); });
+    if (miss.length) throw new Error("missing: " + miss.slice(0, 6).join(", "));
+  }
+
+  /* what the new panel adds to updateUi(): the second switches, the numbers in the list of categories, the strip of notices, the list of what changed */
+  /* the notices strip is there only while one of its notes is */
+  function syncNotices() {
+    var anyNote = false, i;
+    for (i = 0; i < ui.notices.children.length; i++) if (!ui.notices.children[i].hidden) anyNote = true;
+    ui.notices.hidden = !anyNote;
+  }
+  /* what a change in the state of the update (a check that ended, an update applied) does to the new panel: the note above the settings and the dot on "Обновяване".
+     renderUpdate() calls it, since a check can end while the panel is open and nothing else would tell the strip and the list of categories */
+  function syncUpdateView() {
+    if (!ui || !ui.ready) return;
+    syncNotices();
+    updateRail();
+  }
+  function updateViewNew(inert) {
+    if (host.uiFail === "update") throw new Error("test: the new panel is made to fail while it is used");
+    ui.quick.forEach(function (qk) {
+      var lk = !!lockedBy(qk.id);
+      qk.btn.setAttribute("aria-checked", val(qk.id) ? "true" : "false");
+      qk.btn.disabled = lk;
+      qk.row.classList.toggle("cyb-ui-inert", !!inert[qk.id]);
+      qk.row.classList.toggle("cyb-ui-locked", lk);
+      setText(qk.lock, lockText(qk.id));
+    });
+    updateRail();
+    syncNotices();
+    ui.changedDirty = true;
+    if (!ui.cats.home.el.hidden) renderChanged(false);
+  }
+
+  /* ---- look of the new panel: everything is under #panel.cyb-ui-v2, so the old panel does not change by a single rule ---- */
+  function cssNew(out, P) {
+    var P2 = P + ".cyb-ui-v2", MONO = 'var(--cyb-font-mono,"JetBrains Mono",ui-monospace,Consolas,monospace)';
+    function r(sel, body) { out.push(sel + "{" + body + "}"); }
+    function d(suffix, body) { r(P2 + " " + suffix, body); }
+
+    r(P + " .cyb-ui-viewbtn", "flex:none;padding:3px 8px;font-size:10.5px;white-space:nowrap");      /* the button that switches between the two panels (both have it) */
+
+    r(P2, "width:min(780px,calc(100vw - 24px));height:min(640px,calc(100vh - 56px))");
+    d(".cyb-ui-head", "flex-wrap:wrap;gap:8px 12px");
+    d(".cyb-ui-title", "flex:0 0 auto");
+    d(".cyb-ui-find", "position:relative;flex:1 1 200px;min-width:140px;max-width:400px;margin-left:auto");
+    d(".cyb-ui-q", "-webkit-appearance:none;appearance:none;width:100%;height:30px;margin:0;padding:0 28px 0 31px;border:1px solid var(--c-line2);border-radius:3px;background:var(--c-void);color:var(--c-text);font-size:13.5px;font-weight:500;line-height:1.2");
+    d(".cyb-ui-q::placeholder", "color:var(--c-dim);opacity:1");
+    d(".cyb-ui-q::-webkit-search-cancel-button", "-webkit-appearance:none;display:none");
+    d(".cyb-ui-q:focus", "border-color:var(--c-cyan)");
+    d(".cyb-ui-qi", "position:absolute;left:9px;top:50%;width:15px;height:15px;margin-top:-7.5px;color:var(--c-dim);pointer-events:none");
+    d(".cyb-ui-qx", "position:absolute;right:3px;top:50%;width:24px;height:24px;margin-top:-12px;padding:0;border:0;border-radius:3px;background:transparent;color:var(--c-dim);cursor:pointer;font-size:12px;line-height:1");
+    d(".cyb-ui-qx:hover", "color:var(--c-cyan);background:color-mix(in srgb,var(--c-cyan) 12%,transparent)");
+
+    d(".cyb-ui-split", "flex:1 1 auto;min-height:0;display:flex");
+    d(".cyb-ui-rail", "flex:none;width:216px;display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto;padding:6px 0 12px;border-right:1px solid var(--c-line);background:color-mix(in srgb,var(--c-void) 62%,var(--c-panel))");
+    d(".cyb-ui-cap2", "padding:16px 16px 5px;font:700 10.5px/1 " + MONO + ";letter-spacing:.2em;text-transform:uppercase;color:var(--c-dim)");
+    d(".cyb-ui-tab", "position:relative;display:flex;align-items:center;gap:9px;width:100%;min-height:36px;margin:0;padding:6px 10px 6px 12px;border:0;border-left:2px solid transparent;border-radius:0;background:transparent;color:var(--c-strong);font-weight:600;font-size:13px;line-height:1.25;letter-spacing:0;text-align:left;cursor:pointer");
+    d(".cyb-ui-tab:hover:not(:disabled)", "background:color-mix(in srgb,var(--c-cyan) 7%,transparent);color:var(--c-cyan)");
+    d('.cyb-ui-tab[aria-current="true"]', "border-left-color:var(--c-cyan);background:color-mix(in srgb,var(--c-cyan) 13%,transparent);color:var(--c-cyan)");
+    d(".cyb-ui-tab:disabled", "opacity:.38;cursor:default");
+    d(".cyb-ui-tab:focus-visible", "outline-offset:-2px");
+    d(".cyb-ui-ti", "position:relative;flex:none;width:17px;height:17px;color:var(--c-dim)");
+    d(".cyb-ui-ti svg", "display:block;width:17px;height:17px");
+    d('.cyb-ui-tab[aria-current="true"] .cyb-ui-ti,' + P2 + " .cyb-ui-tab:hover:not(:disabled) .cyb-ui-ti", "color:var(--c-cyan)");
+    d(".cyb-ui-dot", "position:absolute;right:-4px;top:-3px;width:7px;height:7px;border-radius:50%;background:var(--cyb-online,#B6FF3C);box-shadow:0 0 0 2px var(--c-void)");
+    d(".cyb-ui-tl", "flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap");
+    d(".cyb-ui-tb", "flex:none;min-width:18px;padding:2px 4px;border:1px solid var(--c-line2);border-radius:2px;text-align:center;font:500 11px/1 " + MONO + ";color:var(--c-cyan)");
+
+    d(".cyb-ui-stage", "flex:1 1 auto;min-width:0;display:flex;flex-direction:column");
+    d(".cyb-ui-notices", "flex:none;display:grid;gap:8px;padding:12px 18px 0");
+    d(".cyb-ui-pane", "flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto;display:grid;gap:18px;align-content:start;padding:16px 18px 22px");
+    d(".cyb-ui-cat", "display:grid;gap:12px;align-content:start;min-width:0");
+    d(".cyb-ui-cath h2", "margin:0;font-weight:700;font-size:17px;line-height:1.2;letter-spacing:.16em;text-transform:uppercase;color:var(--c-strong)");
+    d(".cyb-ui-cath p", "margin:4px 0 0;font-size:13px;line-height:1.4;color:var(--c-dim)");
+    d(".cyb-ui-found", "font:500 12.5px/1.3 " + MONO + ";color:var(--c-dim)");
+    d(".cyb-ui-empty", "display:grid;gap:12px;justify-items:center;padding:34px 12px;text-align:center;color:var(--c-dim)");
+    d(".cyb-ui-empty p", "margin:0;max-width:34em;font-size:14px;line-height:1.45");
+
+    d(".cyb-ui-card", "min-width:0;border:1px solid var(--c-line);border-radius:4px;background:color-mix(in srgb,var(--c-raised) 55%,transparent)");
+    d(".cyb-ui-cardh", "display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--c-line)");
+    d(".cyb-ui-cardh h3", "position:relative;margin:0;padding-left:11px;font-weight:700;font-size:12.5px;line-height:1.2;letter-spacing:.15em;text-transform:uppercase;color:var(--c-strong)");
+    d(".cyb-ui-cardh h3::before", 'content:"";position:absolute;left:0;top:50%;width:3px;height:13px;margin-top:-6.5px;background:var(--c-cyan);box-shadow:0 0 8px -1px var(--c-cyan)');
+    d(".cyb-ui-cnt", "margin-left:auto;font:500 11.5px/1 " + MONO + ";color:var(--c-cyan)");
+    d(".cyb-ui-cardn", "padding:10px 14px 0;font-size:12.5px;line-height:1.4;color:var(--c-dim)");
+    d(".cyb-ui-card>.cyb-ui-rows", "margin-top:-1px;padding:0 14px 6px");
+    d(".cyb-ui-card .cyb-ui-row", "padding:11px 0;border-top:1px solid var(--c-line)");
+    d(".cyb-ui-card .cyb-ui-row:first-child", "border-top:1px solid var(--c-line)");
+    d(".cyb-ui-card>.cyb-ui-cardn+.cyb-ui-rows", "margin-top:8px");
+    d(".cyb-ui-schemes", "grid-template-columns:repeat(auto-fill,minmax(148px,1fr));margin:12px 0 8px");
+    d(".cyb-ui-presets .cyb-ui-cap", "display:none");
+    d(".cyb-ui-presets", "margin:12px 0 8px");
+    d(".cyb-ui-card .cyb-ui-btns", "margin:10px 0 8px");
+    d(".cyb-ui-flash", "outline:2px solid var(--c-cyan);outline-offset:3px;background:color-mix(in srgb,var(--c-cyan) 9%,transparent)");
+    d(".cyb-ui-chglist", "display:grid;gap:4px;margin:10px 0 4px;padding:0;list-style:none");
+    d(".cyb-ui-chg", "display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:4px 10px;padding:5px 6px 5px 10px;border:1px solid var(--c-line);border-radius:3px;font-size:13px;line-height:1.3");
+    d(".cyb-ui-chgname", "min-width:0;padding:0;border:0;background:transparent;color:var(--c-strong);font-weight:700;text-align:left;cursor:pointer");
+    d(".cyb-ui-chgname:hover", "color:var(--c-cyan)");
+    d(".cyb-ui-chgcat", "font-weight:500;color:var(--c-dim)");
+    d(".cyb-ui-chgval", "font:500 12px/1 " + MONO + ";color:var(--c-cyan)");
+    d(".cyb-ui-chgback", "padding:2px 8px;font-size:13px;letter-spacing:0");
+    d(".cyb-ui-card>.cyb-ui-rows>.cyb-ui-diag", "border-top:0;padding-top:10px");
+
+    out.push("@media (max-width:760px){" + [
+      P2 + "{height:calc(100vh - 56px)}",
+      P2 + " .cyb-ui-split{flex-direction:column}",
+      P2 + " .cyb-ui-rail{flex:none;width:auto;flex-direction:row;overflow-x:auto;overflow-y:hidden;padding:0;border-right:0;border-bottom:1px solid var(--c-line)}",
+      P2 + " .cyb-ui-cap2{display:none}",
+      P2 + " .cyb-ui-tab{flex:none;width:auto;min-height:40px;border-left:0;border-bottom:2px solid transparent;padding:6px 12px}",
+      P2 + ' .cyb-ui-tab[aria-current="true"]{border-bottom-color:var(--c-cyan)}',
+      P2 + " .cyb-ui-tl{flex:none;white-space:nowrap}",
+      P2 + " .cyb-ui-find{flex:1 1 100%;max-width:none;order:5;margin-left:0}"
+    ].join("") + "}");
+  }
+
+  /* ---------------------------------------------------------------------------------------------------------------
      Start / stop
      --------------------------------------------------------------------------------------------------------------- */
   function start() {
@@ -3894,6 +4674,7 @@ function createCyberneticSettings(host) {
     floating = false;
     floatTold = false;
     loadSaved();
+    uiView = ""; uiFail = ""; uiCat = "home"; uiQuery = "";
     ovl = {}; ovlWhy = {}; ovlSched = null; ovlServer = null; curGuild = ""; lastUndo = null;
     styleEl = doc.createElement("style"); styleEl.id = STYLE_ID; doc.head.appendChild(styleEl);
     uiStyleEl = doc.createElement("style"); uiStyleEl.id = UI_STYLE_ID; uiStyleEl.textContent = css(); doc.head.appendChild(uiStyleEl);
@@ -3920,6 +4701,7 @@ function createCyberneticSettings(host) {
     win.removeEventListener("resize", onResize);
     doc.removeEventListener("keydown", onKeydown, true);
     isOpen = false;
+    uiView = ""; uiQuery = "";
     synced = false;
     rootStyle = null;
     curStyle = null; curStyleEl = null;
@@ -3940,6 +4722,8 @@ function createCyberneticSettings(host) {
     profiles: function () { return copy(profiles); }, servers: function () { return copy(servers); }, schedule: function () { return copy(sched); },
     layers: function () { return { values: copy(ovl), why: copy(ovlWhy), guild: curGuild, schedule: ovlSched ? ovlSched.profile.id : "", server: !!ovlServer }; },
     cursorOn: function () { return !!cur; },
+    view: function () { return uiView; }, setView: setView, uiFail: function () { return uiFail; },
+    cat: function (id) { if (id && ui) selectCat(id); return uiCat; }, search: function (t) { if (t !== undefined && ui && ui.search) setQuery(t); return uiQuery; },
     upd: function () { return { saved: copy(upd), result: updRes ? copy(updRes) : null, live: updLive ? { url: updLive.url, ver: updLive.ver, off: updLive.off.length } : null, busy: updRun, mode: updMode(), newer: updNewer(), pluginNewer: updPluginNewer(), bak: updBak }; },
     updCheck: function (url) { return updCheck(false, url); }, updApply: function (force) { return updApply(!!force); }, updBack: updBack, updConnect: updConnect, updFile: updFromFile, updPlugin: updPluginUrl,
     updUrl: function (u) { var c = updCleanUrl(u); if (!c.url) return false; upd.u = c.url; updTouched = true; scheduleSave(); return true; },
@@ -3999,7 +4783,7 @@ let core = null;
 
 export default definePlugin({
     name: "CyberneticSettings",
-    description: "A settings panel for the CYBERNETIC theme: a button next to the inbox icon opens it. Seven colour schemes (one hue slider colours the whole palette), fonts, corners, contrast and focus, Lite mode and a switch for every effect (and four optional atmosphere effects: a nebula behind the chat, stardust behind the server icons, a runner on the window edge, a CRT roll; four that move only when something happens: the newest message arrives with a shake and a scan, a shock ring on press, classified hidden spoilers, a holo sheen and corner marks on pictures; and three HUD details: a radar in the call panel, a status ring on avatars, and a light with a fine grid that follows the mouse pointer), applied at once and remembered. Profiles you can export as text, a scheme per server, a schedule. Tools: theme check and frame measurement, show element, screen tour, automatic saving, update of the theme from an address you give.",
+    description: "A settings panel for the CYBERNETIC theme: a button next to the inbox icon opens it. Seven colour schemes (one hue slider colours the whole palette), fonts, corners, contrast and focus, Lite mode and a switch for every effect (and four optional atmosphere effects: a nebula behind the chat, stardust behind the server icons, a runner on the window edge, a CRT roll; four that move only when something happens: the newest message arrives with a shake and a scan, a shock ring on press, classified hidden spoilers, a holo sheen and corner marks on pictures; and three HUD details: a radar in the call panel, a status ring on avatars, and a light with a fine grid that follows the mouse pointer), applied at once and remembered. Profiles you can export as text, a scheme per server, a schedule. Tools: theme check and frame measurement, show element, screen tour, automatic saving, update of the theme from an address you give. A new panel (categories on the left, a search box, a page of what you changed) with the old one kept as „Класически вид“.",
     authors: [{ name: "CYBERNETIC", id: 0n }],
     enabledByDefault: true,
     settings,
