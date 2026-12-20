@@ -1,7 +1,7 @@
 /**
  * @name CYBERNETIC
  * @author CYBERNETIC
- * @version 2.0.0
+ * @version 2.1.0
  * @description A human-machine interface for Discord desktop. Near-black panels, thin circuit borders, neon accents, scanlines and moving light traces. Seven colour schemes (one with a hue of your own), a switch for every effect, corner, font and contrast settings, and a Lite mode for weak machines and streaming. Works with Vencord, Vesktop and BetterDiscord.
  */
 
@@ -40,7 +40,8 @@
 
    UPDATING
      With the settings plugin 1.9.0 or newer: panel > Обновяване (group R in the classic panel): paste the Raw address of this file, press
-     "Провери" and then "Обнови". Only the theme is updated that way; a new plugin file is still replaced by hand.
+     "Провери" and then "Обнови". With the plugin 2.1.0 or newer the same button also updates the plugin (no restart); with an older plugin
+     only the theme is updated that way and a new plugin file is replaced by hand, once.
 
    SETTINGS
      A theme file has no settings screen of its own, so the settings are CSS variables (section 2). To change one without
@@ -52,6 +53,13 @@
        :root { --fx-orbit: 0; }      switch one effect off (every effect has its own --fx-* switch, see section 2)
 
    CHANGES
+     2.1.0  The plugin updates itself. Nothing changes in the look of the theme. With the plugin 2.1.0 the same button "Обнови" (and the timer,
+            when "Обновявай сам" is on, which it is by default now) puts in place both the new theme and the new plugin, with no copying of
+            a file, no build and no restart of Discord: --cyb-plugin below says which plugin goes with this release, and when that is newer
+            than the one that runs the plugin fetches its new core from the repository of CYBERNETIC (plugin/core.css there), checks it (size,
+            SHA-256 sum, version) and starts it in place of the old one. The plugin file itself is replaced by hand this one last time (the
+            plugin before 2.1.0 has no code to change itself); after that it is automatic. A core that does not start is dropped for the one
+            in the plugin file, and "Върни вграденото" in the panel goes back to it at any time.
      2.0.0  A new settings panel. Nothing changes in the look of the theme: the plugin 2.0.0 holds the same settings in a window with the
             categories on the left (Начало, Цветове, Линии, Шрифт и форма, Достъпност, Ефекти, Атмосфера, Производителност, Профили и
             правила, Инструменти, Обновяване), a search box and a first page with the settings you have changed. The old panel stays as
@@ -456,9 +464,9 @@
   --cyb-loops: calc(var(--cyb-motion) * 100000);   /* 0 -> animations have no effect (static lines) */
   --cyb-play: running;                             /* flips to paused while the window is unfocused (the plugin also pauses it after minutes without movement) */
   --cyb-orbit-ease: var(--cyb-econ-ease, linear);   /* message box orbit: the plugin's economical mode sets --cyb-econ-ease to steps(N, end), about half the repaints */
-  --cyb-version: "2.0.0";                          /* read by the settings plugin (theme check); always equal to @version in the header */
-  --cyb-plugin: "2.0.0";                           /* the newest settings plugin that goes with this release: the plugin's update group says so when its own version is lower */
-  --cyb-news: "Нов панел с настройки: категории, търсене и „Класически вид“. Нужен е и новият плъгин 2.0.0. Във вида на темата нищо не се променя.";   /* one line for the update group of the plugin: what is new in this release (no quotes, at most 140 characters) */
+  --cyb-version: "2.1.0";                          /* read by the settings plugin (theme check); always equal to @version in the header */
+  --cyb-plugin: "2.1.0";                           /* the newest settings plugin that goes with this release: the plugin's update group says so when its own version is lower */
+  --cyb-news: "Плъгинът вече се обновява сам заедно с темата: едно копче, без рестарт. Новият плъгин 2.1.0 се слага на ръка още веднъж.";   /* one line for the update group of the plugin: what is new in this release (no quotes, at most 140 characters) */
   --cyb-orbit-t:   var(--line-speed);
   --cyb-bracket-t: calc(var(--line-speed) * 0.9);
   --cyb-scan-t:    calc(var(--line-speed) * 1.5);

@@ -5,8 +5,10 @@
  * The same entry is also in the Vencord Toolbox menu (the hammer and wrench icon).
  *
  * Install: put this file in  Vencord/src/userplugins/  and rebuild (pnpm build, then pnpm inject), then restart Discord.
- * The plugin writes CSS variables of the theme into one style element. Its one network request is the update check of the theme
- * (group R): a plain GET to the address of the theme file that you give, when you press "Провери" or leave the check at start on. Its tools (theme check, show
+ * Since 2.1.0 that is needed once more and then no more: the panel updates the plugin together with the theme (see the runner at the end).
+ * The plugin writes CSS variables of the theme into one style element. Its network requests are the update check of the theme
+ * (group R): a plain GET to the address of the theme file that you give, when you press "Провери" or leave the check at start on, and, when that check finds a
+ * newer plugin, one plain GET for the core of the plugin (plugin/core.css) from the repository of CYBERNETIC in GitHub. Its tools (theme check, show
  * element, screen tour) read the structure and style sheets of the page only when you press their button, and show the result
  * only to you; a text leaves the window only when you copy it yourself. No message text, name or picture goes into those texts.
  */
@@ -18,8 +20,8 @@ import definePlugin, { OptionType } from "@utils/types";
    Adds a button to Discord's title bar, next to the inbox icon, that opens a settings panel for the CYBERNETIC theme.
    The panel writes the theme's own CSS variables (--cyb-scheme, --lite-mode, --fx-*, ...) into one <style> element, so every
    change shows on the real Discord at once, and keeps the choices through the host (Vencord settings / BetterDiscord data).
-   Plain JavaScript, no dependencies, nothing leaves the window: no storage of its own, and the one network request is the update check of
-   group R (since 1.9.0, below). The tools of 1.4 read the
+   Plain JavaScript, no dependencies, nothing leaves the window: no storage of its own, and the network requests are the update check of
+   group R (since 1.9.0, below) and, since 2.1.0, the fetch of a newer core of the plugin (below). The tools of 1.4 read the
    structure and style sheets of the page, but only when you press their button, only to show it to you here, and a text
    leaves the window only when you copy it yourself. No message text, name or picture is ever read into those texts.
    The panel keeps only what you changed in it. Everything else is left to the theme file and to Quick CSS, and the panel shows
@@ -59,7 +61,11 @@ import definePlugin, { OptionType } from "@utils/types";
    file is loaded as a style sheet (what Online Themes does) and its version is read from the loaded sheet, with no fetch: Discord limits
    where the page may connect. It is switched on over the old theme, without a restart, and "Свържи линка" puts the address into Online
    Themes so that it stays. In BetterDiscord the host fetches the text and writes it over the theme file in the themes folder; the old file
-   stays as .bak. Only the theme is updated: the plugin is code, so a new plugin file is replaced by hand (the panel says when there is one).
+   stays as .bak. The plugin updates itself too (since 2.1.0): the same button and the same timer also fetch the newer core of the plugin from the repository of
+   CYBERNETIC (plugin/core.css there: the code as the text of a style sheet, the one kind of file Discord lets the page load from here), check it (size,
+   SHA-256 sum, version) and start it in place of the old one with no build and no restart, through the runner at the end of this file. A core that does
+   not start is dropped for the one in this file, which also runs when nothing newer is kept. This file has to be replaced by hand again only when a
+   new core needs a newer runner (the panel says so).
    Since 2.0.0 the panel has a new look: a window with the categories on the left (Начало, Цветове, Линии, Шрифт и форма, Достъпност, Ефекти,
    Атмосфера, Производителност, Профили и правила, Инструменти, Обновяване), a search box above that filters every setting by its name and
    its words, and a first page with the two most used switches, the ready combinations, the profiles and the list of what you have changed. It
@@ -77,7 +83,7 @@ import definePlugin, { OptionType } from "@utils/types";
 function createCyberneticSettings(host) {
   "use strict";
   host = host || {};
-  var VERSION = "2.0.0";
+  var VERSION = "2.1.0";
   var PANEL_ID = "cybernetic-settings-panel";
   var STYLE_ID = "cybernetic-settings-overrides";
   var UI_STYLE_ID = "cybernetic-settings-ui";
@@ -142,7 +148,7 @@ function createCyberneticSettings(host) {
      screens; exact = the theme matches the class name exactly (another class name ends the same). plugin/build.py rewrites
      this line from the theme build (data/hooks.json), so the plugin always checks the names its own theme version uses. */
   var HOOKS = /*HOOKS*/[["attachmentContainer",0,0],["autocomplete",0,0],["autocompleteRow",0,0],["autocompleteRowHeading",0,0],["avatarSpeakingOutline",0,0],["avatarStack",0,0],["bar",0,1],["barFill",0,0],["blobContainer",0,0],["blockquoteDivider",0,0],["button",0,0],["buttons",0,0],["channelTextArea",2,0],["chatContent",2,0],["checkbox",0,0],["codeInline",0,0],["colorBrand",0,0],["colorCustom",0,0],["colorDanger",0,0],["colorGreen",0,0],["colorInfo",0,0],["colorPrimary",0,0],["colorRed",0,0],["colorStreamerMode",0,0],["colorWarning",0,0],["connection",0,0],["contentRegion",0,0],["contentWrapper",0,0],["critical-primary",0,0],["critical-secondary",0,0],["divider",0,0],["drawerSizingWrapper",0,0],["edited",0,0],["embedAuthor",0,0],["embedFooter",0,0],["embedFull",0,0],["embedImage",0,0],["embedThumbnail",0,0],["embedTitle",0,0],["ephemeral",0,0],["expressive",0,0],["filenameLinkWrapper",0,0],["folderGroupBackground",0,0],["forumPost",0,0],["grabber",0,0],["groupStart",0,0],["guilds",1,0],["header",0,1],["headerContent",0,0],["hidden",0,0],["icon-only",0,0],["iconBadge",0,0],["iconWrapper",0,0],["imageWrapper",0,0],["inputDefault",0,0],["isUnread",0,0],["item",0,0],["jumpToPresentBar",0,0],["listItem",0,1],["lookFilled",0,0],["lookLink",0,0],["lookOutlined",0,0],["markup",0,0],["members",0,0],["membersGroup",0,0],["membersWrap",0,0],["mentioned",0,0],["message",0,0],["messageListItem",0,0],["modeMuted",0,0],["modeSelected",0,0],["nameTag",0,0],["navButton",0,0],["navButtonActive",0,0],["newMessagesBar",0,0],["notice",0,0],["numberBadge",0,0],["overlay-primary",0,0],["overlay-secondary",0,0],["panels",1,0],["popout",0,0],["popover",0,0],["postTitleText",0,0],["primary",0,1],["privateChannels",0,0],["reaction",0,0],["reactionCount",0,0],["reactionMe",0,0],["repliedMessage",0,0],["replying",0,0],["result",0,0],["rounded",0,0],["rtcConnectionQualityAverage",0,0],["rtcConnectionQualityBad",0,0],["rtcConnectionStatusConnecting",0,0],["rtcConnectionStatusError",0,0],["rtcConnectionStatusLabel",0,0],["scrollableContainer",2,0],["scrollbarDefault",0,0],["scrollbarGhost",0,0],["scrollbarGhostHairline",0,0],["searchBar",0,0],["secondary",0,1],["selectedSource",0,0],["side",0,1],["sidebar",1,0],["sidebarList",0,0],["sidebarListRounded",0,0],["sidebarRegion",0,0],["source",0,0],["sourceName",0,0],["sourcePreviewContainer",0,0],["sourceTypeButtons",0,0],["speaking",0,0],["spoilerContent",0,0],["spoilerWarning",0,0],["standardSidebarView",0,0],["systemMessage",0,0],["threadMessageAccessory",0,0],["threadName",0,0],["tile",0,0],["titleBar",1,0],["titleWrapper",2,1],["toolbar",2,0],["tooltipBrand",0,0],["tooltipGreen",0,0],["tooltipGrey",0,0],["tooltipPointer",0,0],["tooltipPointerBg",0,0],["tooltipPrimary",0,0],["tooltipRed",0,0],["tree",0,1],["unfocused",0,0],["unreadPill",0,0],["upperContainer",2,0],["username",0,0],["winButton",0,0],["winButtonClose",0,0],["winButtonMinMax",0,0],["winButtons",0,0],["wordmark",0,0],["wordmarkWindows",0,0]]/*END-HOOKS*/;
-  var HOOKS_THEME = /*HOOKS-VERSION*/"2.0.0"/*END-HOOKS-VERSION*/;
+  var HOOKS_THEME = /*HOOKS-VERSION*/"2.1.0"/*END-HOOKS-VERSION*/;
   var HOOK_LABELS = { titleBar: "заглавна лента", guilds: "списък със сървъри", sidebar: "колона с канали", panels: "панел на потребителя",
     chatContent: "чат", upperContainer: "заглавие на канала", titleWrapper: "име на канала", toolbar: "бутони в заглавието", channelTextArea: "поле за съобщения", scrollableContainer: "кутия на полето" };
 
@@ -323,7 +329,7 @@ function createCyberneticSettings(host) {
   var ovlSched = null, ovlServer = null, curGuild = "";
   var lastUndo = null;         /* one step back after "apply a profile" or "import": { state, profiles, touched, servers, sched } */
   /* the update of the theme (group R, 1.9.0) */
-  var upd = { u: "", c: 0, v: "", p: "", a: 1, x: 0, t: "", s: "" };   /* saved (~upd): address of the theme file, last check (ms), version and plugin version seen there, check at start, update by itself, version a message was shown for, version the person went back from */
+  var upd = { u: "", c: 0, v: "", p: "", a: 1, x: 1, t: "", s: "", q: "", m: 1 };   /* saved (~upd): address of the theme file, last check (ms), version and plugin version seen there, check at start, update by itself, version a message was shown for, version the person went back from, plugin version a message was shown for, m = the state is of 2.1.0 or later */
   var updTouched = false;      /* an address was saved or changed: only then is it written */
   var updRes = null;           /* the latest result of this run (never saved): { kind, version, news, plugin, why, text, at } */
   var updRun = "";             /* "check" | "apply" while one is under way */
@@ -1147,7 +1153,7 @@ function createCyberneticSettings(host) {
     ui.updNote = el("div", "cyb-ui-note cyb-ui-upd", "");
     ui.updNote.setAttribute("role", "status");
     ui.updNote.appendChild(el("span", "", ""));
-    ui.updNote.appendChild(chip("Обнови", function () { updApply(false); }));
+    ui.updNote.appendChild(chip("Обнови", function () { updAll(!!updNewer(true)); }));
     ui.updNote.hidden = true;
     body.appendChild(ui.updNote);
 
@@ -1256,7 +1262,7 @@ function createCyberneticSettings(host) {
     ui.verWarn.hidden = !(vs.kind === "old" || vs.kind === "mismatch");
     if (!ui.verWarn.hidden) {
       ui.verWarn.textContent = vs.kind === "old" ? "Темата е по-стара от плъгина (" + VERSION + "): няма маркер за версия. Замени файла на темата с най-новия."
-                                                  : "Плъгинът е " + VERSION + ", а темата е " + vs.themeVer + ". Обнови и двата файла от един пакет. Подробности: Проверка на темата.";
+                                                  : "Плъгинът е " + VERSION + ", а темата е " + vs.themeVer + ". " + (plugOffer() ? "„Обнови“ в „Обновяване“ ще смени и плъгина сам." : "Обнови и двата файла от един пакет. Подробности: Проверка на темата.");
     }
     renderAuto();
     renderUpdate();
@@ -1420,7 +1426,7 @@ function createCyberneticSettings(host) {
     b.setAttribute("title", "CYBERNETIC настройки");
     b.tabIndex = 0;
     b.appendChild(makeIcon());
-    if (updNewer()) { b.setAttribute("data-cyb-update", ""); b.setAttribute("title", "CYBERNETIC настройки · има нова версия на темата"); }
+    if (updAny()) { b.setAttribute("data-cyb-update", ""); b.setAttribute("title", "CYBERNETIC настройки · има нова версия на " + (updNewer() ? "темата" : "плъгина")); }
     b.addEventListener("click", function (e) { e.preventDefault(); toggle(); });
     b.addEventListener("keydown", function (e) {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
@@ -1563,6 +1569,7 @@ function createCyberneticSettings(host) {
     var W = win.innerWidth, lines = [], x, e, i, stack, has = function (sel) { return doc.querySelector(sel) ? "yes" : "no"; };
     lines.push("CYBERNETIC " + VERSION + " | theme " + (themeOn() ? "on" : "off") + " | button " + (btn && btn.isConnected ? "placed via " + via : "missing") + " | window " + W + "x" + win.innerHeight);
     lines.push("update: " + (upd.u ? shortLink(upd.u) : "no address") + " | seen " + (upd.v || "-") + " | check at start " + (upd.a ? "on" : "off") + ", by itself " + (upd.x ? "on" : "off") + " | " + (updLive ? "a file is switched on over the page" : "no file over the page"));
+    lines.push("plugin core: " + (function () { var i = plugInfo(); return i ? i.version + " from " + (i.src === "kept" ? "GitHub (the file has " + i.embedded + ")" : "the file") + ", new code " + (i.canSwap ? "allowed" : "not allowed") + (i.bad.length ? ", did not start before: " + i.bad.join(", ") : "") + (plugRes ? ", last: " + plugRes.kind + (plugRes.why ? " (" + plugRes.why + ")" : "") : "") : "no runner (the core was started by hand)"; })());
     lines.push("panel: " + (uiView || "-") + " (chosen: " + uiPref + (uiTouched ? "" : ", by default") + ")" + (uiFail ? " | the new one failed: " + uiFail : ""));
     lines.push("found: toolbox=" + has(".vc-toolbox-btn") + " inbox=" + has('[role="button"][aria-label="Inbox"]') + " winButtons=" + has('[class*="winButtons"]') + " trailing=" + has('[class*="trailing_"]'));
     if (btn && btn.isConnected && btn.parentElement) lines.push("button parent: " + describe(btn.parentElement) + " (" + btn.parentElement.children.length + " children)");
@@ -2013,11 +2020,12 @@ function createCyberneticSettings(host) {
     } else if (v.kind === "old") {
       out.push({ bad: 1, text: "Темата е по-стара от плъгина: няма маркер за версия. Плъгинът е " + VERSION + ". Замени файла на темата с най-новия." });
     } else if (v.kind === "mismatch") {
-      out.push({ bad: 1, text: "Плъгинът е " + VERSION + ", а заредената тема е " + v.themeVer + ". Обнови и двата файла от един пакет." });
+      out.push({ bad: 1, text: "Плъгинът е " + VERSION + ", а заредената тема е " + v.themeVer + ". " + (plugOffer() ? "„Обнови“ в „Обновяване“ ще смени и плъгина сам." : "Обнови и двата файла от един пакет.") });
     } else {
       out.push({ ok: 1, text: "Плъгинът " + VERSION + " и темата " + v.themeVer + " съвпадат." });
     }
     if (v.kind !== "off" && updNewer()) out.push({ note: 1, text: "На адреса за обновяване има по-нова версия на темата: " + updNewer() + ". " + (uiView === "new" ? "Виж „Обновяване“." : "Група R „Обновяване“.") });
+    if (plugOffer()) out.push({ note: 1, text: "На адреса за обновяване има по-нов плъгин: " + plugOffer() + ". „Обнови“ го сменя сам, без рестарт." });
     if (info && file && info.version && v.themeVer && v.kind !== "off" && info.version !== v.themeVer) {
       out.push({ bad: 1, text: "Файлът на диска е " + info.version + ", а в страницата е заредена " + v.themeVer + ". Презареди Discord (Ctrl+R)." });
     }
@@ -3202,8 +3210,8 @@ function createCyberneticSettings(host) {
   /* ---------------------------------------------------------------------------------------------------------------
      Update of the theme from the panel (group R, 1.9.0)
      What it does: it asks the address of the theme file (the one the person gave) which version is there and, when that is newer than the
-     theme on the page, puts the new file in place. It changes the theme only, never the plugin (a plugin is code: Vencord compiles it, so
-     it is replaced by hand) and never writes into Quick CSS.
+     theme on the page, puts the new file in place. This part changes the theme only and never writes into Quick CSS; the plugin has its own
+     part further down (2.1.0), which the same button and the same timer use.
      What it sends: one plain GET to that address, without cookies and without anything about the person, and only when "Провери" is pressed
      or, once an address has been checked, by the timer that can be switched off. Nothing about the settings or the page goes anywhere.
      Two ways to ask, because what a page may do differs by host:
@@ -3271,16 +3279,17 @@ function createCyberneticSettings(host) {
   /* what is saved (the key ~upd): the address, when it was last checked, the version and the plugin version seen there, the two switches, the version
      a message was shown for and the version the person went back from */
   function cleanUpd(x) {
-    var o = { u: "", c: 0, v: "", p: "", a: 1, x: 0, t: "", s: "" };
+    var o = { u: "", c: 0, v: "", p: "", a: 1, x: 1, t: "", s: "", q: "", m: 1 };
     if (!x || typeof x !== "object") return o;
     o.u = updCleanUrl(x.u).url;
     o.c = typeof x.c === "number" && isFinite(x.c) && x.c > 0 && x.c < 4e12 ? Math.floor(x.c) : 0;
     o.v = verParts(x.v) ? String(x.v) : "";
     o.p = verParts(x.p) ? String(x.p) : "";
     o.a = x.a === 0 || x.a === false ? 0 : 1;
-    o.x = x.x === 1 || x.x === true ? 1 : 0;
+    o.x = x.m !== 1 || x.x === undefined || x.x === 1 || x.x === true ? 1 : 0;
     o.t = verParts(x.t) ? String(x.t) : "";
     o.s = verParts(x.s) ? String(x.s) : "";
+    o.q = verParts(x.q) ? String(x.q) : "";
     return o;
   }
 
@@ -3686,9 +3695,9 @@ function createCyberneticSettings(host) {
   function updBadge() {
     var v;
     if (!btn) return;
-    v = (upd.v || updRes) ? updNewer() : "";
+    v = (upd.v || updRes) ? updAny() : "";
     if (v) {
-      if (!btn.hasAttribute("data-cyb-update")) { btn.setAttribute("data-cyb-update", ""); btn.setAttribute("title", "CYBERNETIC настройки · има нова версия на темата"); }
+      if (!btn.hasAttribute("data-cyb-update")) { btn.setAttribute("data-cyb-update", ""); btn.setAttribute("title", "CYBERNETIC настройки · има нова версия на " + (updNewer() ? "темата" : "плъгина")); }
     } else if (btn.hasAttribute("data-cyb-update")) { btn.removeAttribute("data-cyb-update"); btn.setAttribute("title", "CYBERNETIC настройки"); }
   }
   function updShowGroup() {
@@ -3707,15 +3716,22 @@ function createCyberneticSettings(host) {
   }
   /* after a check that nobody asked for just now (the timer): once per version, a message with the buttons; or the update itself when the person allowed it */
   function updNotify(res) {
-    var v = res && res.version, acts;
-    if (!started || !res || res.kind !== "new" || upd.s === v) return;
-    if (upd.x && updCompat(v)) { updApply(false).then(updToastApplied); return; }
-    if (upd.t === v) return;
-    upd.t = v; updTouched = true; scheduleSave();
+    var v = res && res.version, tn = "", pn, ok, acts, quiet;
+    if (!started || !res) return;
+    pn = plugOffer();
+    if (res.kind === "new" && upd.s !== v) tn = v;
+    if (!tn && !pn) return;
+    ok = !tn || updCompat(tn) || !!pn;                                  /* a theme for a newer plugin goes together with the plugin, when this core can take it */
+    if (upd.x && ok) { quiet = !!pn && upd.q === pn; updAll(!!tn).then(function (r) { updToastAll(r, quiet); }); return; }
+    if ((!tn || upd.t === tn) && (!pn || upd.q === pn)) return;        /* the person was told about exactly this already */
+    if (tn) upd.t = tn;
+    if (pn) upd.q = pn;
+    updTouched = true; scheduleSave();
     acts = [];
-    if (updCompat(v)) acts.push({ label: "Обнови", run: function () { updApply(false).then(updToastApplied); } });
+    if (ok) acts.push({ label: "Обнови", run: function () { updAll(!!tn).then(updToastAll); } });
     acts.push({ label: "Отвори панела", run: updShowGroup });
-    toast("Има нова версия на темата CYBERNETIC: " + v + "." + (updCompat(v) ? "" : " Тя е за по-нов плъгин: първо смени плъгина.") + (res.news ? " " + res.news : ""), acts, 30000);
+    toast(pn ? "Има нова версия на CYBERNETIC: " + (tn ? "тема " + tn + ", " : "") + "плъгин " + pn + "." + (res.news ? " " + res.news : "")
+             : "Има нова версия на темата CYBERNETIC: " + tn + "." + (updCompat(tn) ? "" : " Тя е за по-нов плъгин: първо смени плъгина.") + (res.news ? " " + res.news : ""), acts, 30000);
   }
   function updErrText(res) {
     var w = res.why;
@@ -3805,9 +3821,324 @@ function createCyberneticSettings(host) {
   }
 
   /* ---- the group ---- */
+  /* ---------------------------------------------------------------------------------------------------------------
+     The plugin updates itself (2.1.0)
+     The theme is updated above. This is the plugin: the same "Обнови" button, and the timer when "Обновявай сам" is on, put the new core in place too.
+     What it does: when the file of the theme at the address says (--cyb-plugin) that there is a newer plugin than the one that runs, it downloads the core
+     from ONE fixed place, the repository of CYBERNETIC (plugin/core.css), checks it, and hands it to the runner (the part of the plugin file that stays as it
+     is), which stops this core and starts the new one in its place: no build, no new file, no restart of Discord. The theme goes first, then the plugin.
+     Where the code comes from: only from the address below, which is in this file and not in any box of the panel, so no text that is typed or pasted
+     into the panel can ever bring code in. It is a file of your own repository: whoever can write to that repository can change what this plugin runs
+     (the same as with any plugin that updates itself), so keep two-factor sign-in on the account.
+     How it is checked: the file is a style sheet in form (what Discord allows the page to load: a fetch is refused here), and its code is text in custom
+     properties, in base64, in pieces. Before anything runs: the size, the SHA-256 sum of the code, that it is a core and that the version it says is the
+     version in its code. The runner then builds it and starts it; if it throws, the old one is started again and that version is not tried again.
+     What it sends: one plain GET for that file, only when there is a newer plugin to take, and nothing about you or the page.
+     What it needs from the runner (host.core): api, canSwap (this page allows new code), info(), swap({ version, text, say }), forget(), give(), take(), takeNote().
+     Without them (a core that is started by hand, a test) none of this shows, and the panel says, as before, that a new plugin file is replaced by hand.
+     --------------------------------------------------------------------------------------------------------------- */
+  var PLUG_URL = typeof host.plugUrl === "string" && host.updAllowLocal ? host.plugUrl : "https://raw.githubusercontent.com/DiscordThemeMaker-x/cybernetic/main/plugin/core.css";
+  var PLUG_MIN = 20000, PLUG_MAX = 3000000;                                           /* the size of the code, in bytes */
+  var PLUG_PROBE_ID = "cybernetic-settings-core-probe";
+  var plugRes = null;                                                                 /* the latest result about the plugin in this run (never saved): { kind, version, from, why, text, want, at } */
+
+  /* ---- SHA-256 of bytes, as 64 hex characters (the same on every page: no Web Crypto needed, so it also works where that is not there) ---- */
+  var SHA_K = [0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2];
+  function ror32(x, n) { return (x >>> n) | (x << (32 - n)); }
+  function sha256Hex(bytes) {
+    var n = bytes.length, total = ((n + 9 + 63) >> 6) << 6, buf = new Uint8Array(total), dv, w = new Int32Array(64), hs = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19],
+        o, i, a, b, c, d, e, f, g, h, s0, s1, t1, t2, hex = "";
+    buf.set(bytes);
+    buf[n] = 0x80;
+    dv = new DataView(buf.buffer);
+    dv.setUint32(total - 8, Math.floor(n / 536870912));            /* the length in bits (n * 8) in 64 bits: the high half is n / 2^29 */
+    dv.setUint32(total - 4, (n * 8) >>> 0);
+    for (o = 0; o < total; o += 64) {
+      for (i = 0; i < 16; i++) w[i] = dv.getInt32(o + i * 4);
+      for (i = 16; i < 64; i++) {
+        s0 = ror32(w[i - 15], 7) ^ ror32(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+        s1 = ror32(w[i - 2], 17) ^ ror32(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+      }
+      a = hs[0]; b = hs[1]; c = hs[2]; d = hs[3]; e = hs[4]; f = hs[5]; g = hs[6]; h = hs[7];
+      for (i = 0; i < 64; i++) {
+        s1 = ror32(e, 6) ^ ror32(e, 11) ^ ror32(e, 25);
+        t1 = (h + s1 + ((e & f) ^ (~e & g)) + SHA_K[i] + w[i]) | 0;
+        s0 = ror32(a, 2) ^ ror32(a, 13) ^ ror32(a, 22);
+        t2 = (s0 + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+      }
+      hs[0] = (hs[0] + a) | 0; hs[1] = (hs[1] + b) | 0; hs[2] = (hs[2] + c) | 0; hs[3] = (hs[3] + d) | 0;
+      hs[4] = (hs[4] + e) | 0; hs[5] = (hs[5] + f) | 0; hs[6] = (hs[6] + g) | 0; hs[7] = (hs[7] + h) | 0;
+    }
+    for (i = 0; i < 8; i++) hex += ("00000000" + (hs[i] >>> 0).toString(16)).slice(-8);
+    return hex;
+  }
+
+  /* ---- what the file says: --cyb-core-version, -host (the API of the runner it needs), -bytes, -sha256, -parts and -0, -1, ... (base64 of the code) ---- */
+  function plugClean(s) { return String(s === undefined || s === null ? "" : s).trim().replace(/^["']|["']$/g, ""); }
+  /* get(name) gives the value of one custom property. { state: "ok", cap } | { state: "nover" } (not a core file) | { state: "bad", why } */
+  function plugProps(get) {
+    var v = plugClean(get("--cyb-core-version")), n, i, p, b = "";
+    if (!v) return { state: "nover" };
+    n = parseInt(plugClean(get("--cyb-core-parts")), 10);
+    if (!(n >= 1 && n <= 400)) return { state: "bad", why: "format" };
+    for (i = 0; i < n; i++) {
+      p = plugClean(get("--cyb-core-" + i));
+      if (!p) return { state: "bad", why: "format" };
+      b += p;
+    }
+    return { state: "ok", cap: { version: v, host: parseInt(plugClean(get("--cyb-core-host")), 10) || 0, bytes: parseInt(plugClean(get("--cyb-core-bytes")), 10) || 0, sha: plugClean(get("--cyb-core-sha256")).toLowerCase(), b64: b } };
+  }
+  function plugPropsOfText(text) {
+    var map = {}, re = /(--cyb-core-[a-z0-9]+)\s*:\s*"([^"]*)"/g, m;
+    if (typeof text !== "string" || text.length > 6000000) return { state: "bad", why: "format" };
+    if (/^\s*<(?:!doctype|html)/i.test(text)) return { state: "bad", why: "page" };
+    while ((m = re.exec(text)) !== null) map[m[1]] = m[2];
+    return plugProps(function (name) { return map[name]; });
+  }
+  /* the checks, in this order: a version, the size and the shape of the text, the sum, that it is a core and that its own version is the one the file says */
+  function plugVerify(c) {
+    var bin, bytes, i, text, vm;
+    if (!verParts(c.version)) return { ok: false, why: "format" };
+    if (!(c.bytes >= PLUG_MIN && c.bytes <= PLUG_MAX) || !/^[0-9a-f]{64}$/.test(c.sha) || !/^[A-Za-z0-9+\/]+={0,2}$/.test(c.b64) || c.b64.length !== Math.ceil(c.bytes / 3) * 4) return { ok: false, why: "format" };
+    try { bin = win.atob(c.b64); } catch (e) { return { ok: false, why: "format" }; }
+    if (bin.length !== c.bytes) return { ok: false, why: "hash" };
+    bytes = new Uint8Array(bin.length);
+    for (i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    if (sha256Hex(bytes) !== c.sha) return { ok: false, why: "hash" };
+    try { text = new win.TextDecoder("utf-8", { fatal: true }).decode(bytes); } catch (e2) { return { ok: false, why: "format" }; }
+    if (!/^\s*function createCyberneticSettings\(host\)\s*\{/.test(text)) return { ok: false, why: "format" };
+    vm = /var VERSION = "(\d+\.\d+\.\d+)";/.exec(text);
+    if (!vm || vm[1] !== c.version) return { ok: false, why: "format" };
+    return { ok: true, version: c.version, text: text };
+  }
+
+  /* ---- loading the file. Both routes always answer: { state: "ok", cap } | "nover" | "bad" (why) | "blind" | "load" | "timeout" ---- */
+  function plugLoadLink(url) {
+    return new Promise(function (resolve) {
+      var link = null, done = false, timer = 0, poll = 0, second = false;
+      function fin(res) {
+        if (done) return;
+        done = true;
+        win.clearTimeout(timer);
+        win.clearInterval(poll);
+        if (link) { link.onload = null; link.onerror = null; link.remove(); link = null; }
+        resolve(res);
+      }
+      /* ev: "" while polling, or the event that came: a sheet that is empty or may not be read counts only together with the event that says what happened */
+      function judge(l, ev) {
+        var sh = null, rules = null, i, st = null;
+        if (done || link !== l) return true;
+        try { sh = l.sheet; rules = sh ? sh.cssRules : null; } catch (e) { if (ev !== "load") return false; fin({ state: "blind" }); return true; }
+        if (!sh) return false;
+        if (!rules || !rules.length) { if (!ev) return false; fin({ state: "load" }); return true; }
+        for (i = 0; i < rules.length; i++) {
+          st = rules[i].style;
+          if (st && st.getPropertyValue && plugClean(st.getPropertyValue("--cyb-core-version"))) break;
+          st = null;
+        }
+        if (!st) { fin({ state: "nover" }); return true; }
+        fin(plugProps(function (name) { return st.getPropertyValue(name); }));
+        return true;
+      }
+      function attempt(anon) {
+        var l;
+        win.clearInterval(poll);
+        if (link) { link.onload = null; link.onerror = null; link.remove(); }
+        l = doc.createElement("link");
+        link = l;
+        l.id = PLUG_PROBE_ID;
+        l.rel = "stylesheet";
+        l.media = "not all";                                    /* loaded, but it never applies */
+        l.referrerPolicy = "no-referrer";
+        if (anon) l.crossOrigin = "anonymous";                  /* the request carries no cookies, and the page may read a sheet that allows it */
+        l.onload = function () { if (!judge(l, "load")) fin({ state: "load" }); };
+        l.onerror = function () {
+          if (judge(l, "error")) return;
+          if (anon && !second) { second = true; attempt(false); return; }
+          fin({ state: "load" });
+        };
+        poll = win.setInterval(function () { judge(l, ""); }, UPD_POLL);
+        l.href = updBust(url);
+        doc.head.appendChild(l);
+      }
+      timer = win.setTimeout(function () { fin({ state: "timeout" }); }, UPD_WAIT * 2);
+      attempt(true);
+    });
+  }
+  function plugLoadText(url) {
+    return new Promise(function (resolve) {
+      var done = false, timer = 0;
+      function fin(r) { if (done) return; done = true; win.clearTimeout(timer); resolve(r); }
+      timer = win.setTimeout(function () { fin({ state: "timeout" }); }, UPD_WAIT * 2);
+      try {
+        Promise.resolve(host.fetchText(updBust(url))).then(function (text) { fin(plugPropsOfText(text)); }, function (e) { fin({ state: "load", text: e && e.message ? String(e.message).slice(0, 120) : "" }); });
+      } catch (e2) { fin({ state: "load" }); }
+    });
+  }
+  /* the core at the address, checked: { state: "ok", version, need, text } or { state, why? (a code, with "bad"), text? (a detail) } */
+  function plugFetch() {
+    return (host.fetchText ? plugLoadText(PLUG_URL) : plugLoadLink(PLUG_URL)).then(function (r) {
+      var v;
+      if (r.state !== "ok") return r;
+      v = plugVerify(r.cap);
+      return v.ok ? { state: "ok", version: v.version, need: r.cap.host, text: v.text } : { state: "bad", why: v.why };
+    });
+  }
+
+  /* ---- what the runner says ---- */
+  function plugInfo() {
+    var c = host.core, i = null;
+    if (!c || typeof c.info !== "function") return null;
+    try { i = c.info(); } catch (e) { i = null; }
+    return i && typeof i === "object" ? i : null;
+  }
+  /* the plugin version seen at the address, when this core can take it by itself: newer than the one that runs, and not one that failed on this computer before */
+  function plugOffer() {
+    var p = updPluginNewer(), i = plugInfo();
+    if (!p || !i || !i.canSwap) return "";
+    if (i.bad && i.bad.indexOf(p) !== -1) return "";
+    return p;
+  }
+  /* the newest version, of the theme or of the plugin, that "Обнови" can put in place: for the dot on the button and on "Обновяване" */
+  function updAny() { return updNewer() || plugOffer(); }
+
+  function plugErrText(res) {
+    var w = res.why;
+    if (w === "noswap") return "Този Discord не позволява на плъгина да смени кода си сам. Смени файла на плъгина на ръка.";
+    if (w === "eval") return "Този Discord не пуска нов код. Смени файла на плъгина на ръка.";
+    if (w === "load") return "Не успях да заредя файла на плъгина от GitHub: няма интернет или адресът не отговаря." + (res.text ? " (" + res.text + ")" : "");
+    if (w === "timeout") return "Няма отговор от GitHub за " + Math.round(UPD_WAIT * 2 / 1000) + " секунди.";
+    if (w === "blind") return "Файлът на плъгина се зарежда, но Discord не ми позволява да го чета.";
+    if (w === "nover" || w === "format" || w === "page") return "Файлът на плъгина не е какъвто трябва: не го слагам.";
+    if (w === "hash") return "Файлът на плъгина е повреден (контролната сума не съвпада): не го слагам.";
+    if (w === "host") return "Новото ядро иска по-нова обвивка на плъгина: смени файла на плъгина на ръка още веднъж (после пак е автоматично).";
+    if (w === "bad") return "Ядро " + (res.version || "") + " не тръгна на този компютър и не го пробвам пак. Следващата версия ще се пробва.";
+    if (w === "skew") return "Темата казва, че плъгинът е " + (res.want || "по-нов") + ", а файлът на плъгина още е " + (res.version || "?") + ". GitHub обновява с забавяне: опитай пак след няколко минути.";
+    if (w === "start") return "Новото ядро не тръгна" + (res.text ? " (" + res.text + ")" : "") + ": остава старото.";
+    if (w === "compile") return "Новото ядро не се зареди" + (res.text ? " (" + res.text + ")" : "") + ": остава старото.";
+    if (w === "busy") return "Вече сменям ядрото. Изчакай малко.";
+    return "Нещо не се получи.";
+  }
+  /* what the status line adds about the plugin ("" when there is nothing to say) */
+  function plugStatusText() {
+    var r = plugRes, o;
+    if (r) {
+      if (r.kind === "swapped") return "Плъгинът е обновен: " + r.from + " → " + r.version + ", без рестарт.";
+      if (r.kind === "back") return "Върнато е вграденото ядро на плъгина (" + r.version + ").";
+      if (r.kind === "err") return "Плъгинът не се обнови: " + plugErrText(r);
+    }
+    o = plugOffer();
+    return o ? "Има нов плъгин: " + o + " (сега е " + VERSION + "). „Обнови“ го сменя сам, без рестарт." : "";
+  }
+  function plugSet(res) {
+    res.at = Date.now();
+    plugRes = res;
+    renderUpdate();
+    updBadge();
+    return res;
+  }
+
+  /* ---- the actions ---- */
+  /* downloads the core, checks it and hands it to the runner. Resolves { kind: "swapped" | "same" | "old" | "err", version, why, text }. When the swap went through this core
+     has been stopped, and the new one tells the person. say = a sentence the new core adds to its message (what happened to the theme just before). */
+  function plugApply(say) {
+    var i = plugInfo(), tok;
+    if (!i || !i.canSwap || typeof host.core.swap !== "function") return Promise.resolve(plugSet({ kind: "err", why: "noswap" }));
+    if (updRun) return Promise.resolve(plugRes);
+    tok = ++updToken;
+    updRun = "plug";
+    renderUpdate();
+    return plugFetch().then(function (r) {
+      var c, up;
+      if (!started || tok !== updToken) return plugRes;
+      if (r.state !== "ok") { updRun = ""; return plugSet({ kind: "err", why: r.state === "bad" ? r.why : r.state, text: r.text || "" }); }
+      c = verCmp(r.version, VERSION);
+      if (c === 0 || c === -1) { updRun = ""; return plugSet({ kind: c === 0 ? "same" : "old", version: r.version }); }
+      if ((r.need || 0) > (i.api || 0)) { updRun = ""; return plugSet({ kind: "err", why: "host", version: r.version }); }
+      if (i.bad && i.bad.indexOf(r.version) !== -1) { updRun = ""; return plugSet({ kind: "err", why: "bad", version: r.version }); }
+      up = updPluginNewer();
+      if (up && verCmp(r.version, up) === -1) { updRun = ""; return plugSet({ kind: "err", why: "skew", version: r.version, want: up }); }
+      return host.core.swap({ version: r.version, text: r.text, say: say || "" }).then(function (s) {
+        if (!started || tok !== updToken) return plugRes;                       /* it went through: this core is stopped */
+        updRun = "";
+        return plugSet(s && s.ok ? { kind: "swapped", version: r.version, from: VERSION } : { kind: "err", why: (s && s.why) || "swap", version: r.version, text: (s && s.text) || "" });
+      });
+    }, function () {
+      if (!started || tok !== updToken) return plugRes;
+      updRun = "";
+      return plugSet({ kind: "err", why: "load" });
+    });
+  }
+  /* "Обнови": the theme when there is a newer one (withTheme), then the plugin when there is one that this core can take by itself. Resolves { theme, plug }, each a result or null */
+  function updAll(withTheme) {
+    var out = { theme: null, plug: null };
+    if (updRun) return Promise.resolve(out);
+    return (withTheme ? updApply(false) : Promise.resolve(null)).then(function (res) {
+      var pn;
+      out.theme = res;
+      if (!started) return out;
+      if (res && res.kind === "err" && (res.why === "load" || res.why === "timeout")) return out;      /* no network: the plugin would only wait just as long */
+      pn = plugOffer();                                                /* after the theme: the check that the theme made may have found a newer plugin */
+      if (!pn) return out;
+      return plugApply(res && (res.kind === "applied" || res.kind === "written") ? "Темата е обновена до " + res.version + "." : "").then(function (pr) { out.plug = pr; return out; });
+    });
+  }
+  /* back to the core of the plugin file (the one that runs is not offered again until a newer one comes) */
+  function plugBack() {
+    var i = plugInfo();
+    if (!i || !host.core || typeof host.core.forget !== "function" || updRun || i.src !== "kept") return Promise.resolve(null);
+    return host.core.forget().then(function (r) {
+      if (!started) return plugRes;
+      return plugSet(r && r.ok ? { kind: "back", version: i.embedded } : { kind: "err", why: (r && r.why) || "swap", text: (r && r.text) || "" });
+    });
+  }
+  /* the message after "Обнови" or the timer, once the theme and the plugin are done (a theme alone is said as before) */
+  function updToastAll(r, quiet) {
+    var say = [], ms = 8000, pv;
+    if (!r || !started) return;
+    if (!r.plug) { if (r.theme) updToastApplied(r.theme); return; }
+    if (r.theme && r.theme.kind === "applied") say.push("Темата е обновена до " + r.theme.version + ".");
+    else if (r.theme && r.theme.kind === "written") say.push("Файлът на темата е записан (" + r.theme.version + "). Натисни Ctrl+R, за да се види.");
+    else if (r.theme && r.theme.kind === "err") say.push("Темата не се обнови: " + updErrText(r.theme));
+    if (r.plug.kind === "err") {
+      if (quiet && !say.length) return;                              /* the timer found the same plugin that failed before: the panel still shows why, no new message every time */
+      say.push("Плъгинът не се обнови: " + plugErrText(r.plug)); ms = 14000;
+      pv = plugOffer();
+      if (pv && upd.q !== pv) { upd.q = pv; updTouched = true; scheduleSave(); }
+    }
+    if (say.length) toast(say.join(" "), null, ms);
+  }
+
+  /* ---- at the start: what the core that was stopped before this one (a swap) left, and what the runner says about it ---- */
+  function plugAdoptLive(x) {
+    if (!x || !x.el || x.el.nodeType !== 1 || x.el.id !== UPD_LIVE_ID || !x.el.parentNode) return;
+    updLive = { el: x.el, url: String(x.url || ""), ver: String(x.ver || ""), off: Array.isArray(x.off) ? x.off.filter(function (s) { return s && typeof s === "object"; }) : [] };
+  }
+  function plugStart() {
+    var g = null, n = null, say = "";
+    plugRes = null;
+    try {
+      g = host.core && typeof host.core.take === "function" ? host.core.take() : null;
+      n = host.core && typeof host.core.takeNote === "function" ? host.core.takeNote() : null;
+    } catch (e) { g = null; n = null; }
+    if (g && g.live) plugAdoptLive(g.live);
+    if (n) {
+      if (n.ok && !n.back) { plugRes = { kind: "swapped", version: n.to, from: n.from, at: Date.now() }; say = "Плъгинът е обновен: " + n.from + " → " + n.to + ", без рестарт."; }
+      else if (n.ok) { plugRes = { kind: "back", version: n.to, from: n.from, at: Date.now() }; say = "Върнах вграденото ядро на плъгина (" + n.to + ")."; }
+      else { plugRes = { kind: "err", why: "start", version: n.to, text: n.why || "", at: Date.now() }; say = "Ядро " + n.to + " не тръгна" + (n.why ? " (" + n.why + ")" : "") + ": остава " + n.from + "."; }
+      toast((g && g.say ? g.say + " " : "") + say, null, n.ok ? 9000 : 16000);
+    }
+    if (g && g.open) win.setTimeout(function () { if (started) updShowGroup(); }, 150);
+  }
+
   function buildUpdateTool(rows) {
-    var f = { touched: false }, row, row2, row3;
-    rows.appendChild(el("div", "cyb-ui-small", "Обновява само темата, не плъгина. Адресът е на файла на темата (в GitHub: отваряш файла, натискаш „Raw“ и копираш адреса от лентата). Заявка се праща само когато натиснеш „Провери“ или когато проверката при стартиране е включена."));
+    var f = { touched: false }, row, row2, row3, rowc;
+    rows.appendChild(el("div", "cyb-ui-small", (plugInfo() ? "Обновява темата и плъгина с един бутон. " : "Обновява само темата, не плъгина. ") + "Адресът е на файла на темата (в GitHub: отваряш файла, натискаш „Raw“ и копираш адреса от лентата). Заявка се праща само когато натиснеш „Провери“ или когато проверката при стартиране е включена." + (plugInfo() ? " Плъгинът се сваля само от репото на CYBERNETIC в GitHub (един фиксиран адрес) и се проверява, преди да се сложи." : "")));
     f.url = el("input", "cyb-ui-in cyb-ui-grow");
     f.url.type = "text"; f.url.spellcheck = false; f.url.autocomplete = "off"; f.url.placeholder = "https://raw.githubusercontent.com/…/CYBERNETIC.theme.css"; f.url.setAttribute("aria-label", "Адрес на файла на темата");
     f.url.addEventListener("input", function () { f.touched = true; });
@@ -3817,7 +4148,7 @@ function createCyberneticSettings(host) {
     f.kv = el("div", "cyb-ui-kv", "");
     f.stat = el("div", "cyb-ui-status", ""); f.stat.setAttribute("role", "status");
     f.news = el("div", "cyb-ui-small", "");
-    f.apply = chip("Обнови", function () { updApply(false); });
+    f.apply = chip("Обнови", function () { updAll(!!updNewer(true)); });
     f.force = chip("Презареди от линка", function () { updApply(true); });
     f.back = chip("Върни предишната", function () { updBack(); });
     f.link = chip("Свържи линка", function () { updConnect(); });
@@ -3828,6 +4159,12 @@ function createCyberneticSettings(host) {
     f.plugText = el("span", "", "");
     f.plugCopy = copyChip("Копирай адреса на плъгина", function () { return updPluginUrl(); });
     f.plug.appendChild(f.plugText); f.plug.appendChild(f.plugCopy);
+    if (plugInfo()) {                                                    /* only where a runner brings the core: without one the card is the one of 2.0.0, element for element */
+      f.core = el("div", "cyb-ui-small", "");
+      f.coreBack = chip("Върни вграденото", function () { plugBack(); });
+      f.coreBack.title = "Връща ядрото от файла на плъгина; това, което работи сега, не се предлага пак, докато не излезе по-ново";
+      rowc = el("div", "cyb-ui-btns"); rowc.appendChild(f.coreBack);
+    }
     f.pick = el("input"); f.pick.type = "file"; f.pick.accept = ".css,text/css"; f.pick.hidden = true;
     f.pick.setAttribute("aria-label", "Файл с тема CYBERNETIC");
     f.pick.addEventListener("change", function () { var fl = f.pick.files && f.pick.files[0]; if (fl) updFromFile(fl); try { f.pick.value = ""; } catch (e) { /* the box is the same next time */ } });
@@ -3842,18 +4179,27 @@ function createCyberneticSettings(host) {
     row3 = el("div", "cyb-ui-btns");
     [f.autoCheck, f.autoApply, f.file, f.pick].forEach(function (b) { row3.appendChild(b); });
     rows.appendChild(row); rows.appendChild(f.kv); rows.appendChild(f.stat); rows.appendChild(f.news); rows.appendChild(row2);
-    rows.appendChild(f.plug); rows.appendChild(f.mode); rows.appendChild(row3);
-    rows.appendChild(el("div", "cyb-ui-small", "„Обновявай сам“ слага новата версия веднага щом я намери (само ако е за този плъгин). Иначе получаваш съобщение с бутон „Обнови“."));
+    rows.appendChild(f.plug); rows.appendChild(f.mode); if (f.core) { rows.appendChild(f.core); rows.appendChild(rowc); } rows.appendChild(row3);
+    rows.appendChild(el("div", "cyb-ui-small", plugInfo() ? "„Обновявай сам“ слага новата версия на темата и на плъгина веднага щом я намери, без рестарт. Иначе получаваш съобщение с бутон „Обнови“." : "„Обновявай сам“ слага новата версия веднага щом я намери (само ако е за този плъгин). Иначе получаваш съобщение с бутон „Обнови“."));
     ui.upd = f;
     onShown("R", function () { updInfoRefresh(); renderUpdate(); });
     renderUpdate();
   }
+  /* the orange note "the plugin is older than the theme" (panel and notices): its last sentence follows what the last check found */
+  function refreshVerWarn() {
+    var vs;
+    if (!ui || !ui.verWarn || ui.verWarn.hidden) return;
+    vs = versionStatus();
+    if (vs.kind === "mismatch") ui.verWarn.textContent = "Плъгинът е " + VERSION + ", а темата е " + vs.themeVer + ". " + (plugOffer() ? "„Обнови“ в „Обновяване“ ще смени и плъгина сам." : "Обнови и двата файла от един пакет. Подробности: Проверка на темата.");
+  }
+
   function renderUpdate() {
-    var f = ui && ui.upd, n = ui && ui.updNote, newer = updNewer(), offer = updNewer(true), busy = !!updRun, now = themeVersion(), c, known, plug, want;
+    var f = ui && ui.upd, n = ui && ui.updNote, newer = updNewer(), offer = updNewer(true), busy = !!updRun, now = themeVersion(), c, known, plug, want, pinfo = plugInfo(), pnew = plugOffer(), st, ptxt, pkind;
+    refreshVerWarn();
     if (n) {
-      n.hidden = !newer;
-      if (newer) {
-        setText(n.firstChild, "Има нова версия на темата: " + newer + (updCompat(newer) ? "." : ". Тя е за по-нов плъгин."));
+      n.hidden = !(newer || pnew);
+      if (newer || pnew) {
+        setText(n.firstChild, pnew ? "Има нова версия: " + (newer ? "тема " + newer + ", " : "") + "плъгин " + pnew + "." : "Има нова версия на темата: " + newer + (updCompat(newer) ? "." : ". Тя е за по-нов плъгин."));
         n.lastChild.disabled = busy;
       }
       if (ui.ready) safe(syncUpdateView)();            /* the new panel: the strip of notices and the dot on "Обновяване" follow it */
@@ -3863,14 +4209,16 @@ function createCyberneticSettings(host) {
     want = upd.u || updSuggest();
     if (!f.touched && f.url.value !== want && doc.activeElement !== f.url) f.url.value = want;
     known = (updRes && !updRes.from && updRes.version) || upd.v;
-    setText(f.kv, "Плъгин " + VERSION + " · тема " + (now || "не е заредена") + (known ? " · на адреса " + known : "") + (upd.c ? " · проверено " + updAgo(Date.now() - upd.c) : ""));
-    var st = updStatus();
-    setStatus(f.stat, st.text, st.kind);
+    setText(f.kv, "Плъгин " + VERSION + (pinfo && pinfo.src === "kept" ? " (свален от GitHub)" : "") + " · тема " + (now || "не е заредена") + (known ? " · на адреса " + known + (pinfo && upd.p ? " (плъгин " + upd.p + ")" : "") : "") + (upd.c ? " · проверено " + updAgo(Date.now() - upd.c) : ""));
+    st = updStatus();
+    ptxt = pinfo && !busy ? plugStatusText() : "";
+    pkind = plugRes && plugRes.kind === "err" ? "bad" : (plugRes && (plugRes.kind === "swapped" || plugRes.kind === "back")) || pnew ? "ok" : "";
+    setStatus(f.stat, ptxt ? (st.text ? st.text + " " : "") + ptxt : st.text, ptxt ? (st.kind === "bad" || pkind === "bad" ? "bad" : (st.kind || pkind)) : st.kind);
     setText(f.news, updRes && updRes.news && (updRes.kind === "new" || updRes.kind === "applied") ? "Ново: " + updRes.news : "");
     f.news.hidden = !f.news.textContent;
     f.check.disabled = busy;
-    f.apply.hidden = !offer;
-    if (offer) setText(f.apply, "Обнови до " + offer);
+    f.apply.hidden = !(offer || pnew);
+    if (offer || pnew) setText(f.apply, offer && pnew ? "Обнови всичко" : offer ? "Обнови до " + offer : "Обнови плъгина до " + pnew);
     f.apply.disabled = busy;
     f.force.hidden = !(updRes && updRes.kind === "err" && updRes.why === "blind");
     f.force.disabled = busy;
@@ -3880,11 +4228,22 @@ function createCyberneticSettings(host) {
     f.link.disabled = busy;
     f.file.disabled = busy;
     plug = updPluginNewer();
-    f.plug.hidden = !plug;
-    if (plug) {
-      setText(f.plugText, "Има и нов плъгин: " + plug + " (този е " + VERSION + "). Той не се сменя от тук: свали го от същото място като темата, замени стария файл и " +
-        (host.writeTheme ? "презареди BetterDiscord (Ctrl+R)." : "пусни pnpm build, pnpm inject и рестартирай Discord."));
-      f.plugCopy.hidden = !updPluginUrl();
+    f.plug.hidden = !plug || !!pnew;
+    if (plug && !pnew) {
+      if (pinfo && pinfo.bad && pinfo.bad.indexOf(plug) !== -1) {
+        setText(f.plugText, "Плъгин " + plug + " е пропуснат (не тръгна на този компютър или си го върнал): остава " + VERSION + ". Следващата версия ще се предложи сама.");
+        f.plugCopy.hidden = true;
+      } else {
+        setText(f.plugText, "Има и нов плъгин: " + plug + " (този е " + VERSION + "). " + (pinfo ? "Този Discord не позволява на плъгина да смени кода си сам. Свали го" : "Той не се сменя от тук: свали го") + " от същото място като темата, замени стария файл и " +
+          (host.writeTheme ? "презареди BetterDiscord (Ctrl+R)." : "пусни pnpm build, pnpm inject и рестартирай Discord."));
+        f.plugCopy.hidden = !updPluginUrl();
+      }
+    }
+    if (f.core) {
+      f.core.hidden = !pinfo;
+      f.coreBack.hidden = !(pinfo && pinfo.src === "kept");
+      f.coreBack.disabled = busy;
+      if (pinfo) setText(f.core, "Ядро на плъгина: " + (pinfo.version || VERSION) + (pinfo.src === "kept" ? " (свалено от GitHub; във файла на плъгина е " + pinfo.embedded + ")." : " (от файла на плъгина)."));
     }
     setText(f.mode, updModeText());
     f.autoCheck.setAttribute("aria-pressed", upd.a ? "true" : "false");
@@ -3912,19 +4271,23 @@ function createCyberneticSettings(host) {
   }
   function startUpd() {
     updRes = null; updRun = ""; updLive = null; updInfo = null; updBak = false;
+    plugStart();                                  /* what the core that was replaced left, and what the runner says about it */
     updInfoRefresh();
     updSchedule();
     updBadge();
   }
-  function stopUpd() {
+  function stopUpd(swap) {
     var p;
     updUnschedule();
     updToken++;
     updRun = "";
-    updUndoLive();
+    if (swap && updLive && host.core && typeof host.core.give === "function") { host.core.give({ live: updLive }); updLive = null; }       /* a swap: the theme file that was switched on stays, the next core takes it */
+    else updUndoLive();
     p = doc.getElementById(UPD_PROBE_ID);
     if (p) p.remove();
-    updRes = null; updInfo = null; updBak = false;
+    p = doc.getElementById(PLUG_PROBE_ID);
+    if (p) p.remove();
+    updRes = null; updInfo = null; updBak = false; plugRes = null;
   }
 
   /* ---------------------------------------------------------------------------------------------------------------
@@ -3948,10 +4311,10 @@ function createCyberneticSettings(host) {
     { id: "perf", title: "Производителност", sub: "Lite режим, движение на линиите и автоматично пестене.", icon: "bolt", groups: ["B", "Q"] },
     { id: "profiles", cap: "Управление", title: "Профили и правила", sub: "Снимки на настройките, схема за всеки сървър и график.", icon: "user", groups: ["L", "M"] },
     { id: "tools", title: "Инструменти", sub: "Проверка на темата, покажи елемент, обиколка на екраните, диагностика.", icon: "target", groups: ["N", "O", "P"] },
-    { id: "update", title: "Обновяване", sub: "Нова версия на темата от адрес, без ръчно теглене.", icon: "up", groups: ["R"] }
+    { id: "update", title: "Обновяване", sub: "Нова версия на темата и на плъгина с един бутон, без ръчно теглене.", icon: "up", groups: ["R"] }
   ];
   /* a group's title inside its category, where the old title would repeat the category's name or say too little */
-  var CARD_TITLES = { C: "Кои линии светят", G: "Вид на линиите", K: "Контраст и фокус", R: "Обновяване на темата" };
+  var CARD_TITLES = { C: "Кои линии светят", G: "Вид на линиите", K: "Контраст и фокус", R: "Обновяване на темата и плъгина" };
   /* words that people look for and that the texts of a setting do not hold (only the search reads them) */
   var KW = {
     "cyb-scheme": "палитра цветове цвят тема схеми colour color scheme",
@@ -4209,7 +4572,7 @@ function createCyberneticSettings(host) {
   }
   function updateRail() {
     var searching = tokensOf(uiQuery).length > 0, counts = searching ? ui.counts : changedByCat(), stop = "", news = "";
-    try { news = updNewer(); } catch (e) { news = ""; }
+    try { news = updAny(); } catch (e) { news = ""; }
     if (ui.tabs[uiCat] && !(searching && !counts[uiCat])) stop = uiCat;
     CATS.forEach(function (c) { if (!stop && !(searching && !counts[c.id])) stop = c.id; });
     CATS.forEach(function (c) {
@@ -4473,7 +4836,7 @@ function createCyberneticSettings(host) {
     ui.updNote = el("div", "cyb-ui-note cyb-ui-upd", "");
     ui.updNote.setAttribute("role", "status");
     ui.updNote.appendChild(el("span", "", ""));
-    ui.updNote.appendChild(chip("Обнови", function () { updApply(false); }));
+    ui.updNote.appendChild(chip("Обнови", function () { updAll(!!updNewer(true)); }));
     ui.updNote.hidden = true;
     ui.lite = el("div", "cyb-ui-note", "Lite е включен: нищо не се движи, растерът и атмосферата са махнати. Бледите настройки са запазени, но сега не действат.");
     ui.lite.setAttribute("role", "status");
@@ -4688,12 +5051,12 @@ function createCyberneticSettings(host) {
     startUpd();
   }
 
-  function stop() {
+  function stop(opts) {
     if (!started) return;
     flushSave();
     started = false;
     stopCursor();
-    stopUpd();
+    stopUpd(!!(opts && opts.swap));
     stopAuto();
     stopPick(true);
     stopTour();
@@ -4724,10 +5087,266 @@ function createCyberneticSettings(host) {
     cursorOn: function () { return !!cur; },
     view: function () { return uiView; }, setView: setView, uiFail: function () { return uiFail; },
     cat: function (id) { if (id && ui) selectCat(id); return uiCat; }, search: function (t) { if (t !== undefined && ui && ui.search) setQuery(t); return uiQuery; },
-    upd: function () { return { saved: copy(upd), result: updRes ? copy(updRes) : null, live: updLive ? { url: updLive.url, ver: updLive.ver, off: updLive.off.length } : null, busy: updRun, mode: updMode(), newer: updNewer(), pluginNewer: updPluginNewer(), bak: updBak }; },
+    upd: function () { return { saved: copy(upd), result: updRes ? copy(updRes) : null, live: updLive ? { url: updLive.url, ver: updLive.ver, off: updLive.off.length } : null, busy: updRun, mode: updMode(), newer: updNewer(), pluginNewer: updPluginNewer(), bak: updBak, pluginOffer: plugOffer() }; },
+    plug: function () { return { res: plugRes ? copy(plugRes) : null, info: plugInfo(), offer: plugOffer(), url: PLUG_URL, status: plugStatusText() }; },
+    plugApply: function () { return plugApply(""); }, plugBack: plugBack, updAll: function (withTheme) { return updAll(!!withTheme); }, sha256: function (bytes) { return sha256Hex(bytes); },
     updCheck: function (url) { return updCheck(false, url); }, updApply: function (force) { return updApply(!!force); }, updBack: updBack, updConnect: updConnect, updFile: updFromFile, updPlugin: updPluginUrl,
     updUrl: function (u) { var c = updCleanUrl(u); if (!c.url) return false; upd.u = c.url; updTouched = true; scheduleSave(); return true; },
     exportText: exportText, importText: importText, refresh: function () { refreshLayers(); }, applyProfile: function (id) { var p = profileById(id); if (p) applyProfile(p); return !!p; }
+  };
+}
+/*CYBERNETIC-CORE-END*/
+
+/* ---------------------------------------------------------------------------------------------------------------
+   The runner (2.1.0)
+   This is the part of the plugin file that is meant to stay as it is. It starts the newest good core. The core (createCyberneticSettings, above)
+   is the panel and everything else the plugin does; this file brings one, and the panel can fetch a newer one from the repository of CYBERNETIC
+   (a file in plugin/ that is a style sheet in form and holds the code), check it and hand it to the runner, which keeps it and starts it in place of
+   the old one: no build, no new file, no restart of Discord.
+   The rules, so that this can never leave you with no panel:
+     - a core newer than the one in this file, that has not failed, is the one that runs; otherwise the core of this file;
+     - a core that throws while it is built or started is never started again: its version is written down as bad and the core of this file runs;
+     - the core of this file can always be brought back by hand ("Върни вграденото" in the panel);
+     - a new core is taken only if this runner is new enough for it (a core says which API of the runner it needs);
+     - nothing here fetches anything: the core downloads and checks the code (size, check sum, version) and only hands over the text.
+   What is kept between two runs (in the same place as the settings, under the key "kept"): the code of the newer core, its sum (a damaged copy is
+   not run) and the versions that did not start.
+   env = { core: the core of this file, version: its version, host: the adapters of the wrapper, load(): the kept object, save(object) }
+   --------------------------------------------------------------------------------------------------------------- */
+function createCyberneticRunner(env) {
+  "use strict";
+  var API = 1;                              /* what the cores may ask of this runner (host.core) */
+  var KEEP_MIN = 20000, KEEP_MAX = 3000000, BAD_MAX = 12;
+  var embedded = { factory: env.core, version: String(env.version), src: "embedded" };
+  var cur = null;                           /* the core that runs: { factory, version, src, inst } */
+  var started = false, busy = false;
+  var note = null;                          /* what the core that starts next tells the person: { ok, from, to, why, back } */
+  var gift = null;                          /* what the core that is being stopped leaves for the next one: { open, say, live } */
+  var stored = { v: "", t: "", h: 0, bad: [] };
+  var evalOk = null;
+
+  function parts(v) {
+    var m = /^(\d{1,4})\.(\d{1,4})\.(\d{1,4})$/.exec(String(v === undefined || v === null ? "" : v));
+    return m ? [+m[1], +m[2], +m[3]] : null;
+  }
+  /* -1, 0 or 1; 2 when one of them is not a version */
+  function cmp(a, b) {
+    var x = parts(a), y = parts(b), i;
+    if (!x || !y) return 2;
+    for (i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] < y[i] ? -1 : 1;
+    return 0;
+  }
+  function msg(e) { return String((e && e.message) || e || "").replace(/[\u0000-\u001f]+/g, " ").slice(0, 160); }
+  /* a sum of the text (FNV-1a over its UTF-16 units): it only has to tell a damaged copy from a whole one */
+  function sum(t) {
+    var h = 0x811c9dc5, i;
+    for (i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+    return h >>> 0;
+  }
+  /* may this page run code that was fetched (Discord's rule about scripts allows eval in Vencord and BetterDiscord)? */
+  function canEval() {
+    if (evalOk === null) { try { evalOk = (0, eval)("1+1") === 2; } catch (e) { evalOk = false; } }
+    return evalOk;
+  }
+  function compile(text, version) {
+    var f, x;
+    if (!canEval()) { x = new Error("this page does not allow new code"); x.name = "EvalError"; throw x; }
+    f = (0, eval)("(function () {\n" + text + "\n;return createCyberneticSettings;\n})()\n//# sourceURL=cybernetic-core-" + version + ".js");
+    if (typeof f !== "function") throw new Error("the code is not a core");
+    return f;
+  }
+
+  /* ---- what is kept ---- */
+  function readStore() {
+    var s = null, o = { v: "", t: "", h: 0, bad: [] }, i, b;
+    try { s = env.load(); } catch (e) { s = null; }
+    if (!s || typeof s !== "object") return o;
+    try {
+      if (s.bad && typeof s.bad.length === "number") {
+        for (i = 0; i < s.bad.length && o.bad.length < BAD_MAX; i++) { b = String(s.bad[i]); if (parts(b) && o.bad.indexOf(b) === -1) o.bad.push(b); }
+      }
+      if (typeof s.t === "string" && parts(s.v) && s.t.length >= KEEP_MIN && s.t.length <= KEEP_MAX && typeof s.h === "number" && sum(s.t) === s.h) { o.v = String(s.v); o.t = s.t; o.h = s.h; }
+    } catch (e2) { /* what cannot be read is not kept */ }
+    return o;
+  }
+  function writeStore() {
+    try { env.save({ v: stored.v, t: stored.t, h: stored.h, bad: stored.bad.slice() }); } catch (e) { /* it is kept for this run only */ }
+  }
+  function dropKept() { stored.v = ""; stored.t = ""; stored.h = 0; }
+  /* a version that did not start: it is not offered and not started again (a newer one is) */
+  function addBad(v) {
+    v = String(v);
+    if (!parts(v)) return;
+    if (stored.bad.indexOf(v) === -1) stored.bad.push(v);
+    while (stored.bad.length > BAD_MAX) stored.bad.shift();
+    if (stored.v === v) dropKept();
+  }
+
+  /* ---- what a core is given ---- */
+  function info() {
+    return { api: API, src: cur ? cur.src : "", version: cur ? cur.version : "", embedded: embedded.version, kept: stored.t ? stored.v : "", bad: stored.bad.slice(), canSwap: canEval() };
+  }
+  function give(o) {
+    var k;
+    if (!o || typeof o !== "object") return;
+    gift = gift || {};
+    for (k in o) if (Object.prototype.hasOwnProperty.call(o, k)) gift[k] = o[k];
+  }
+  function take() { var g = gift; gift = null; return g; }
+  function takeNote() { var n = note; note = null; return n; }
+  function hostFor(entry) {
+    var h = Object.create(env.host || {});    /* the adapters of the wrapper stay where they are (a getter on them keeps working) */
+    h.core = { api: API, src: entry.src, version: entry.version, embedded: embedded.version, canSwap: canEval(), info: info, swap: swap, forget: forget, give: give, take: take, takeNote: takeNote };
+    return h;
+  }
+
+  /* builds and starts a core; when that fails, what was started of it is stopped and the error goes up */
+  function run(entry) {
+    var inst = null;
+    try {
+      inst = entry.factory(hostFor(entry));
+      if (!inst || typeof inst.start !== "function" || typeof inst.stop !== "function") throw new Error("the core has no start and stop");
+      if (entry.src !== "embedded" && String(inst.version) !== entry.version) throw new Error("the core says " + inst.version + ", not " + entry.version);
+      inst.start();
+    } catch (e) {
+      try { if (inst && typeof inst.stop === "function") inst.stop({ swap: true }); } catch (e2) { /* it never started */ }      /* as in a swap: what it took over is left for the next core, not thrown away */
+      throw e;
+    }
+    cur = { factory: entry.factory, version: entry.version, src: entry.src, inst: inst };
+  }
+
+  /* ---- the replacement ---- */
+  /* The core that runs is stopped (it leaves its gift: the theme file it switched on, whether the panel was open) and the new one is built and
+     started in its place. If that fails, the old one is built and started again and the version that failed is written down as bad. */
+  function doSwap(cand) {
+    var old = cur, wasOpen = false, say = cand.say ? String(cand.say).slice(0, 300) : "", left = null;
+    if (!cand.closed) { try { wasOpen = !!(old && old.inst.isOpen && old.inst.isOpen()); } catch (e) { wasOpen = false; } }
+    gift = { open: wasOpen, say: say };
+    note = cand.why ? { ok: false, from: cand.version, to: old ? old.version : "", why: String(cand.why), at: Date.now() }     /* a kept core was given up: "to" is the one that failed, "from" the one that runs now */
+                    : { ok: true, from: old ? old.version : "", to: cand.version, back: cand.src === "embedded", at: Date.now() };
+    try { if (old) old.inst.stop({ swap: true }); } catch (e1) { /* it is going away anyway */ }
+    cur = null;
+    left = gift && gift.live ? gift.live : null;                       /* the theme file the old core switched on: it goes to whatever core runs next */
+    try {
+      run(cand);
+      if (cand.src === "embedded") { dropKept(); if (cand.bad) addBad(cand.bad); }
+      else { stored.v = cand.version; stored.t = cand.text; stored.h = sum(cand.text); }
+      writeStore();
+      return { ok: true };
+    } catch (e2) {
+      if (cand.src !== "embedded") addBad(cand.version);
+      note = { ok: false, from: old ? old.version : "", to: cand.version, why: msg(e2), at: Date.now() };
+      gift = { open: wasOpen, say: say };
+      if (left) gift.live = left;
+      try { run(old || embedded); }
+      catch (e3) { try { run(embedded); } catch (e4) { /* nothing runs: there is nothing more to do here */ } }
+      writeStore();
+      return { ok: false, why: "start", text: msg(e2) };
+    }
+  }
+  /* cand = { version, text, say }: the code a core has fetched and checked. Resolves { ok } or { ok: false, why: "off" | "busy" | "format" | "bad" | "same" | "eval" | "compile" | "start", text } */
+  function swap(cand) {
+    return new Promise(function (resolve) {
+      var v = cand && cand.version, t = cand && cand.text, f;
+      if (!started || !cur) { resolve({ ok: false, why: "off" }); return; }
+      if (busy) { resolve({ ok: false, why: "busy" }); return; }
+      if (!parts(v) || typeof t !== "string" || t.length < KEEP_MIN || t.length > KEEP_MAX) { resolve({ ok: false, why: "format" }); return; }
+      v = String(v);
+      if (stored.bad.indexOf(v) !== -1) { resolve({ ok: false, why: "bad" }); return; }
+      if (cmp(v, cur.version) === 0) { resolve({ ok: false, why: "same" }); return; }
+      try { f = compile(t, v); }
+      catch (e) {
+        if (e && e.name === "EvalError") { resolve({ ok: false, why: "eval", text: msg(e) }); return; }            /* the page does not allow new code: nothing is wrong with the code */
+        addBad(v); writeStore();                                          /* a text that does not compile will not compile the next time either */
+        resolve({ ok: false, why: "compile", text: msg(e) });
+        return;
+      }
+      busy = true;
+      setTimeout(function () {                    /* after the call that asked has come back */
+        var r;
+        if (!started || !cur) { busy = false; resolve({ ok: false, why: "off" }); return; }       /* the plugin was stopped in the meantime */
+        try { r = doSwap({ factory: f, version: v, src: "kept", text: t, say: cand.say }); } catch (e5) { r = { ok: false, why: "start", text: msg(e5) }; }
+        busy = false;
+        resolve(r);
+      }, 40);
+    });
+  }
+  /* back to the core of this file; the version that was running is written down as bad, so it is not offered again until a newer one comes */
+  function forget() {
+    return new Promise(function (resolve) {
+      var gone;
+      if (!started || !cur || busy) { resolve({ ok: false, why: busy ? "busy" : "off" }); return; }
+      if (cur.src === "embedded") { if (stored.t) { dropKept(); writeStore(); } resolve({ ok: true, same: true }); return; }
+      gone = cur.version;
+      busy = true;
+      setTimeout(function () {
+        var r;
+        if (!started || !cur) { busy = false; resolve({ ok: false, why: "off" }); return; }
+        try { r = doSwap({ factory: embedded.factory, version: embedded.version, src: "embedded", text: "", bad: gone }); } catch (e) { r = { ok: false, why: "start", text: msg(e) }; }
+        busy = false;
+        resolve(r);
+      }, 40);
+    });
+  }
+  /* the wrapper called the core and it threw: a kept core is given up at once for the one of this file */
+  function recover(e) {
+    var gone;
+    if (!cur || cur.src === "embedded" || busy) return;
+    gone = cur.version;
+    busy = true;
+    try { doSwap({ factory: embedded.factory, version: embedded.version, src: "embedded", text: "", bad: gone, why: msg(e) || "error", closed: true }); } catch (e2) { /* nothing more to do */ }
+    busy = false;
+  }
+  /* what the wrapper asks of the core (open, close, toggle); when the core throws, the one of this file takes over and, for open and toggle, the click is not lost */
+  function call(name) {
+    var c = cur, e1 = null;
+    if (!c) return undefined;
+    try { return c.inst[name](); } catch (e) { e1 = e; }
+    recover(e1);
+    if (cur && cur !== c && (name === "open" || name === "toggle")) {
+      try { return cur.inst[name](); } catch (e3) { /* the core of the file failed as well: there is nothing more to try */ }
+    }
+    return undefined;
+  }
+
+  /* ---- start and stop ---- */
+  function start() {
+    var pick = embedded, kv;
+    if (started) return;
+    started = true;
+    stored = readStore();
+    if (stored.t && cmp(stored.v, embedded.version) !== 1) { dropKept(); writeStore(); }        /* this file is newer than the kept core (or the same): the kept one is of no use */
+    if (stored.t && stored.bad.indexOf(stored.v) === -1) {
+      kv = stored.v;                                                   /* (writing a version down as bad drops the kept copy, so it is read first) */
+      try { pick = { factory: compile(stored.t, kv), version: kv, src: "kept" }; }
+      catch (e) {
+        pick = embedded;
+        if (!(e && e.name === "EvalError")) { addBad(kv); note = { ok: false, from: embedded.version, to: kv, why: msg(e), at: Date.now() }; writeStore(); }     /* a page that does not allow new code says nothing about the code: it stays kept, for a page that does */
+      }
+    }
+    try { run(pick); }
+    catch (e2) {
+      if (pick === embedded) { started = false; throw e2; }              /* nothing runs: the error goes up as it would without a runner, and a new start is a new try */
+      addBad(pick.version);
+      note = { ok: false, from: embedded.version, to: pick.version, why: msg(e2), at: Date.now() };
+      writeStore();
+      try { run(embedded); } catch (e3) { started = false; throw e3; }
+    }
+  }
+  function stop() {
+    var c = cur;
+    started = false; busy = false; cur = null; gift = null; note = null;
+    if (c) { try { c.inst.stop(); } catch (e) { /* it is gone either way */ } }
+  }
+
+  return {
+    start: start, stop: stop,
+    toggle: function () { return call("toggle"); },
+    open: function () { return call("open"); },
+    close: function () { return call("close"); },
+    isOpen: function () { try { return !!(cur && cur.inst.isOpen && cur.inst.isOpen()); } catch (e) { return false; } },
+    core: function () { return cur ? cur.inst : null; },
+    info: info
   };
 }
 
@@ -4777,39 +5396,46 @@ async function cybSaveThemeFile(fileName: string, text: string) {
 
 const settings = definePluginSettings({
     overrides: { type: OptionType.CUSTOM, default: {} },
+    kept: { type: OptionType.CUSTOM, default: {} },     /* the runner's: the code of a newer core of the plugin, kept between runs */
 });
 
-let core = null;
+let runner = null;
 
 export default definePlugin({
     name: "CyberneticSettings",
-    description: "A settings panel for the CYBERNETIC theme: a button next to the inbox icon opens it. Seven colour schemes (one hue slider colours the whole palette), fonts, corners, contrast and focus, Lite mode and a switch for every effect (and four optional atmosphere effects: a nebula behind the chat, stardust behind the server icons, a runner on the window edge, a CRT roll; four that move only when something happens: the newest message arrives with a shake and a scan, a shock ring on press, classified hidden spoilers, a holo sheen and corner marks on pictures; and three HUD details: a radar in the call panel, a status ring on avatars, and a light with a fine grid that follows the mouse pointer), applied at once and remembered. Profiles you can export as text, a scheme per server, a schedule. Tools: theme check and frame measurement, show element, screen tour, automatic saving, update of the theme from an address you give. A new panel (categories on the left, a search box, a page of what you changed) with the old one kept as „Класически вид“.",
+    description: "A settings panel for the CYBERNETIC theme: a button next to the inbox icon opens it. Seven colour schemes (one hue slider colours the whole palette), fonts, corners, contrast and focus, Lite mode and a switch for every effect (and four optional atmosphere effects: a nebula behind the chat, stardust behind the server icons, a runner on the window edge, a CRT roll; four that move only when something happens: the newest message arrives with a shake and a scan, a shock ring on press, classified hidden spoilers, a holo sheen and corner marks on pictures; and three HUD details: a radar in the call panel, a status ring on avatars, and a light with a fine grid that follows the mouse pointer), applied at once and remembered. Profiles you can export as text, a scheme per server, a schedule. Tools: theme check and frame measurement, show element, screen tour, automatic saving, update of the theme from an address you give. A new panel (categories on the left, a search box, a page of what you changed) with the old one kept as „Класически вид“. Since 2.1.0 the plugin updates itself together with the theme (one button, no restart).",
     authors: [{ name: "CYBERNETIC", id: 0n }],
     enabledByDefault: true,
     settings,
 
     toolboxActions: {
         "CYBERNETIC настройки"() {
-            core?.toggle();
+            runner?.toggle();
         },
     },
 
     start() {
-        core = createCyberneticSettings({
-            load: () => settings.store.overrides,
-            save: overrides => { settings.store.overrides = overrides; },
-            themeInfo: cybThemeInfo,
-            themeCss: cybThemeCss,
-            toolbox: true,
-            addThemeLink: cybAddThemeLink,
-            saveThemeFile: cybSaveThemeFile,
-            pluginFile: "cyberneticSettings.ts",
+        runner = createCyberneticRunner({
+            core: createCyberneticSettings,
+            version: "2.1.0",
+            load: () => settings.store.kept,
+            save: kept => { settings.store.kept = kept; },
+            host: {
+                load: () => settings.store.overrides,
+                save: overrides => { settings.store.overrides = overrides; },
+                themeInfo: cybThemeInfo,
+                themeCss: cybThemeCss,
+                toolbox: true,
+                addThemeLink: cybAddThemeLink,
+                saveThemeFile: cybSaveThemeFile,
+                pluginFile: "cyberneticSettings.ts",
+            },
         });
-        core.start();
+        runner.start();
     },
 
     stop() {
-        core?.stop();
-        core = null;
+        runner?.stop();
+        runner = null;
     },
 });
