@@ -1,7 +1,7 @@
 /**
  * @name CyberneticSettings
  * @author CYBERNETIC
- * @version 2.1.0
+ * @version 2.1.1
  * @description A settings panel for the CYBERNETIC theme: a button next to the inbox icon opens it. Seven colour schemes (one hue slider colours the whole palette), fonts, corners, contrast and focus, Lite mode and a switch for every effect (and four optional atmosphere effects: a nebula behind the chat, stardust behind the server icons, a runner on the window edge, a CRT roll; four that move only when something happens: the newest message arrives with a shake and a scan, a shock ring on press, classified hidden spoilers, a holo sheen and corner marks on pictures; and three HUD details: a radar in the call panel, a status ring on avatars, and a light with a fine grid that follows the mouse pointer), applied at once and remembered. Profiles you can export as text, a scheme per server, a schedule. Tools: theme check and frame measurement, show element, screen tour, automatic saving, update of the theme from an address you give. A new panel (categories on the left, a search box, a page of what you changed) with the old one kept as „Класически вид“. Since 2.1.0 the plugin updates itself together with the theme (one button, no restart).
  */
 
@@ -72,7 +72,7 @@
 function createCyberneticSettings(host) {
   "use strict";
   host = host || {};
-  var VERSION = "2.1.0";
+  var VERSION = "2.1.1";
   var PANEL_ID = "cybernetic-settings-panel";
   var STYLE_ID = "cybernetic-settings-overrides";
   var UI_STYLE_ID = "cybernetic-settings-ui";
@@ -5472,7 +5472,7 @@ function cybSaveKept(kept) {
 module.exports = class CyberneticSettings {
   start() {
     this.runner = createCyberneticRunner({
-      core: createCyberneticSettings, version: "2.1.0", load: cybLoadKept, save: cybSaveKept,
+      core: createCyberneticSettings, version: "2.1.1", load: cybLoadKept, save: cybSaveKept,
       host: { load: cybLoad, save: cybSave, themeInfo: cybThemeInfo, fetchText: cybFetchText, writeTheme: cybWriteTheme, restoreTheme: cybRestoreTheme, pluginFile: "CyberneticSettings.plugin.js" },
     });
     this.runner.start();

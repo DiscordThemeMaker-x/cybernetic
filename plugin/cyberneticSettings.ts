@@ -83,7 +83,7 @@ import definePlugin, { OptionType } from "@utils/types";
 function createCyberneticSettings(host) {
   "use strict";
   host = host || {};
-  var VERSION = "2.1.0";
+  var VERSION = "2.1.1";
   var PANEL_ID = "cybernetic-settings-panel";
   var STYLE_ID = "cybernetic-settings-overrides";
   var UI_STYLE_ID = "cybernetic-settings-ui";
@@ -5417,7 +5417,7 @@ export default definePlugin({
     start() {
         runner = createCyberneticRunner({
             core: createCyberneticSettings,
-            version: "2.1.0",
+            version: "2.1.1",
             load: () => settings.store.kept,
             save: kept => { settings.store.kept = kept; },
             host: {
