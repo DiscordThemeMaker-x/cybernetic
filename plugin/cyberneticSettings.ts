@@ -72,6 +72,16 @@ import definePlugin, { OptionType } from "@utils/types";
    holds exactly the same controls as before (the groups A-R became cards in the categories), made by the same code and kept in the same
    state, so both panels write the same values. The old panel stays as "Класически вид": a button in each panel switches and the choice is
    remembered (the saved key ~ui). If the new panel cannot be built, or throws while it is used, the classic one takes its place at once.
+   Since 2.2.0 the category "Инструменти" is "Диагностика": a table of states (plugin, theme, parts of the theme, update, frames, motion, styles, environment,
+   connection, settings, self-test, log) with a button that checks everything at once; the tools of 1.4 (theme check, frame test, show element, screen tour);
+   a live monitor of the frames, of the long tasks and of the animations (only while its card is on screen and the panel is open, ten minutes at most);
+   a view of the style sheets and fonts on the page (the names of other sheets and of the theme variables they change, never their rules or text);
+   the environment (versions of Discord, of the mod and of Chromium, what this Discord supports, graphics and refresh rate); tests of the three addresses
+   that the update uses (a plain GET, only when you press their button); the settings that are saved (counts, not values); a self-test of the code of the
+   plugin; and a log of the plugin's own events. The log lives in memory only (300 events, nothing is written to disk) and holds what the plugin did, never
+   a message, a name or a picture; the plugin listens for errors of the page, but keeps only those whose file or stack says CYBERNETIC. The report is made
+   when you press the button and leaves the window only when you copy it or save it as a file yourself; paths and addresses of the computer are cut out of
+   it and web addresses are shortened to the host and the name of the file.
    host = { load(): object | null, save(overrides: object): void,
             themeInfo?(): Promise<{ file, name, version, enabled, links? } | null>,   the theme file the host knows about, and the Online Themes links that look like it
             themeCss?(): Promise<string | null>,                              its text, for hosts whose imported sheet cannot be read
@@ -83,7 +93,7 @@ import definePlugin, { OptionType } from "@utils/types";
 function createCyberneticSettings(host) {
   "use strict";
   host = host || {};
-  var VERSION = "2.1.1";
+  var VERSION = "2.2.0";
   var PANEL_ID = "cybernetic-settings-panel";
   var STYLE_ID = "cybernetic-settings-overrides";
   var UI_STYLE_ID = "cybernetic-settings-ui";
@@ -148,7 +158,7 @@ function createCyberneticSettings(host) {
      screens; exact = the theme matches the class name exactly (another class name ends the same). plugin/build.py rewrites
      this line from the theme build (data/hooks.json), so the plugin always checks the names its own theme version uses. */
   var HOOKS = /*HOOKS*/[["attachmentContainer",0,0],["autocomplete",0,0],["autocompleteRow",0,0],["autocompleteRowHeading",0,0],["avatarSpeakingOutline",0,0],["avatarStack",0,0],["bar",0,1],["barFill",0,0],["blobContainer",0,0],["blockquoteDivider",0,0],["button",0,0],["buttons",0,0],["channelTextArea",2,0],["chatContent",2,0],["checkbox",0,0],["codeInline",0,0],["colorBrand",0,0],["colorCustom",0,0],["colorDanger",0,0],["colorGreen",0,0],["colorInfo",0,0],["colorPrimary",0,0],["colorRed",0,0],["colorStreamerMode",0,0],["colorWarning",0,0],["connection",0,0],["contentRegion",0,0],["contentWrapper",0,0],["critical-primary",0,0],["critical-secondary",0,0],["divider",0,0],["drawerSizingWrapper",0,0],["edited",0,0],["embedAuthor",0,0],["embedFooter",0,0],["embedFull",0,0],["embedImage",0,0],["embedThumbnail",0,0],["embedTitle",0,0],["ephemeral",0,0],["expressive",0,0],["filenameLinkWrapper",0,0],["folderGroupBackground",0,0],["forumPost",0,0],["grabber",0,0],["groupStart",0,0],["guilds",1,0],["header",0,1],["headerContent",0,0],["hidden",0,0],["icon-only",0,0],["iconBadge",0,0],["iconWrapper",0,0],["imageWrapper",0,0],["inputDefault",0,0],["isUnread",0,0],["item",0,0],["jumpToPresentBar",0,0],["listItem",0,1],["lookFilled",0,0],["lookLink",0,0],["lookOutlined",0,0],["markup",0,0],["members",0,0],["membersGroup",0,0],["membersWrap",0,0],["mentioned",0,0],["message",0,0],["messageListItem",0,0],["modeMuted",0,0],["modeSelected",0,0],["nameTag",0,0],["navButton",0,0],["navButtonActive",0,0],["newMessagesBar",0,0],["notice",0,0],["numberBadge",0,0],["overlay-primary",0,0],["overlay-secondary",0,0],["panels",1,0],["popout",0,0],["popover",0,0],["postTitleText",0,0],["primary",0,1],["privateChannels",0,0],["reaction",0,0],["reactionCount",0,0],["reactionMe",0,0],["repliedMessage",0,0],["replying",0,0],["result",0,0],["rounded",0,0],["rtcConnectionQualityAverage",0,0],["rtcConnectionQualityBad",0,0],["rtcConnectionStatusConnecting",0,0],["rtcConnectionStatusError",0,0],["rtcConnectionStatusLabel",0,0],["scrollableContainer",2,0],["scrollbarDefault",0,0],["scrollbarGhost",0,0],["scrollbarGhostHairline",0,0],["searchBar",0,0],["secondary",0,1],["selectedSource",0,0],["side",0,1],["sidebar",1,0],["sidebarList",0,0],["sidebarListRounded",0,0],["sidebarRegion",0,0],["source",0,0],["sourceName",0,0],["sourcePreviewContainer",0,0],["sourceTypeButtons",0,0],["speaking",0,0],["spoilerContent",0,0],["spoilerWarning",0,0],["standardSidebarView",0,0],["systemMessage",0,0],["threadMessageAccessory",0,0],["threadName",0,0],["tile",0,0],["titleBar",1,0],["titleWrapper",2,1],["toolbar",2,0],["tooltipBrand",0,0],["tooltipGreen",0,0],["tooltipGrey",0,0],["tooltipPointer",0,0],["tooltipPointerBg",0,0],["tooltipPrimary",0,0],["tooltipRed",0,0],["tree",0,1],["unfocused",0,0],["unreadPill",0,0],["upperContainer",2,0],["username",0,0],["winButton",0,0],["winButtonClose",0,0],["winButtonMinMax",0,0],["winButtons",0,0],["wordmark",0,0],["wordmarkWindows",0,0]]/*END-HOOKS*/;
-  var HOOKS_THEME = /*HOOKS-VERSION*/"2.1.0"/*END-HOOKS-VERSION*/;
+  var HOOKS_THEME = /*HOOKS-VERSION*/"2.2.0"/*END-HOOKS-VERSION*/;
   var HOOK_LABELS = { titleBar: "заглавна лента", guilds: "списък със сървъри", sidebar: "колона с канали", panels: "панел на потребителя",
     chatContent: "чат", upperContainer: "заглавие на канала", titleWrapper: "име на канала", toolbar: "бутони в заглавието", channelTextArea: "поле за съобщения", scrollableContainer: "кутия на полето" };
 
@@ -265,7 +275,15 @@ function createCyberneticSettings(host) {
       pl(sw("hotkey-lite", "Клавиш Ctrl+Shift+L за Lite", "Включва и изключва Lite отвсякъде в Discord.")),
       pl(sw("econ-orbit", "Икономична орбита", "Кометата около полето за съобщения се прерисува около 30 пъти в секунда вместо на всеки кадър.", 0))
     ] },
-    { key: "R", title: "Обновяване", tool: "update", items: [] }
+    { key: "R", title: "Обновяване", tool: "update", items: [] },
+    { key: "S", title: "Състояние", tool: "dstatus", note: "Една таблица с всичко важно: ✓ е наред, ! иска внимание, ✕ е счупено, – няма данни. „Виж“ те води до картата с подробностите.", items: [] },
+    { key: "T", title: "Производителност и анимации", tool: "dperf", items: [] },
+    { key: "U", title: "Теми и стилове", tool: "dstyles", note: "Какво друго е заредено в Discord освен CYBERNETIC: други теми и скриптове със стилове и чужди промени на променливите на темата. Така се намира нещо, което се бие с нея.", items: [] },
+    { key: "V", title: "Среда и съвместимост", tool: "denv", note: "Версиите на Discord, на мода и на Chromium, какво от нужното на темата поддържа този Discord, графиката и честотата на екрана.", items: [] },
+    { key: "W", title: "Връзка и адреси", tool: "dnet", note: "Проверява дали отговарят адресите, които ползва обновяването: файлът на темата, ядрото на плъгина в GitHub и шрифтовете от Google. Нещо се тегли само когато натиснеш бутон.", items: [] },
+    { key: "X", title: "Настройки и съхранение", tool: "dstore", note: "Какво е запазено на диска за този плъгин и дали съвпада с това, което плъгинът държи в паметта. Показва се само броят, не самите стойности.", items: [] },
+    { key: "Y", title: "Самопроверка на плъгина", tool: "dself", note: "Плъгинът проверява сам себе си: контролните суми, разчитането на версии и адреси, запазването и вноса на настройки, текстът на стиловете, които пише, и дали темата знае всяка променлива на панела. Нищо не променя.", items: [] },
+    { key: "Z", title: "Дневник и доклад", tool: "dlog", items: [] }
   ];
 
   var ITEMS = [], BY_ID = {};
@@ -973,6 +991,7 @@ function createCyberneticSettings(host) {
     r(P + " .cyb-ui-upd", "display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-color:var(--cyb-online,#B6FF3C);background:color-mix(in srgb,var(--cyb-online,#B6FF3C) 9%,var(--c-panel))");
     r(P + " .cyb-ui-upd>span", "flex:1 1 12em;min-width:0");
 
+    try { cssDiag(out, P, MONO); } catch (e0) { /* the diagnostics go without their look */ }
     try { cssNew(out, P); } catch (e) { /* the classic panel does not need it */ }
     out.push("@media (prefers-reduced-motion:reduce){" + P + " .cyb-ui-knob{transition:none}}");
     r(P + "[hidden]," + P + " [hidden]", "display:none!important");   /* the panel's own display:flex must not defeat its hidden attribute */
@@ -1189,6 +1208,7 @@ function createCyberneticSettings(host) {
       else if (g.tool === "profiles") buildProfilesTool(rows);
       else if (g.tool === "rules") buildRulesTool(rows);
       else if (g.tool === "update") buildUpdateTool(rows);
+      else buildDiagTool(g.tool, rows);
     });
     renderProfiles();
     renderRules();
@@ -1203,7 +1223,7 @@ function createCyberneticSettings(host) {
 
     /* a text that shows where the button sits and what the title bar looks like, to send when the icon is not where it should be */
     var dg = el("details", "cyb-ui-diag");
-    dg.appendChild(el("summary", "", "Диагностика"));
+    dg.appendChild(el("summary", "", "Иконата в заглавната лента (диагностика)"));
     dg.appendChild(el("div", "cyb-ui-small", "Ако иконата не е на мястото си, натисни „Копирай“ и прати текста."));
     var ta = el("textarea", "cyb-ui-ta"); ta.readOnly = true; ta.rows = 8; ta.spellcheck = false; ta.setAttribute("aria-label", "Диагностичен текст");
     var cp = el("button", "cyb-ui-chip", "Копирай"); cp.type = "button";
@@ -1314,12 +1334,14 @@ function createCyberneticSettings(host) {
     updateUi();
     position();
     if (groupShown("N")) runHealth();
+    try { diagOnOpen(); } catch (eD) { /* the diagnostics must not stop the panel from opening */ }
     try { panel.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
   }
   function close(refocus) {
     if (!panel || !isOpen) return;
     panel.hidden = true;
     isOpen = false;
+    try { diagOnClose(); } catch (eD) { /* the diagnostics must not stop the panel from closing */ }
     if (btn) {
       btn.setAttribute("aria-expanded", "false");
       if (refocus) { try { btn.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
@@ -1465,6 +1487,7 @@ function createCyberneticSettings(host) {
     if (toastEl) { toastEl.remove(); toastEl = null; }
   }
   function toast(text, actions, ms) {
+    try { dlog("info", "съобщение", /^CYBERNETIC: профил „/.test(String(text)) ? "Приложен е профил" : text); } catch (eL) { /* the log must not stop a message */ }
     try {
       hideToast();
       toastEl = el("div", "", text);
@@ -1540,6 +1563,7 @@ function createCyberneticSettings(host) {
   function ensure() {
     var loc;
     if (!started) return;
+    try { diagWatch(); } catch (eW) { /* a diagnostic must never stop this loop */ }
     refreshLayers();                                                      /* the server you are in and the clock: the rules above your settings */
     syncCursor();                                                         /* Quick CSS and the system settings change the page without a word to us */
     if (updLive) updKeep();                                               /* Vencord builds its theme element again after a change in its settings: the older copy is switched off again */
@@ -1711,7 +1735,8 @@ function createCyberneticSettings(host) {
     function finishTest(reason) {
       testForce = null;
       testRun = null;
-      fpsResult = { reason: reason, results: results, env: envInfo(), overrides: overrides() };
+      fpsResult = { reason: reason, results: results, env: envInfo(), overrides: overrides(), at: Date.now() };
+      dlog(reason === "done" ? "info" : "warn", "кадри", "Измерването на кадрите: " + (reason === "done" ? "готово" : reason) + (results.on && results.on.fps ? ", " + fmt1(results.on.fps) + " к/с" : ""));
       if (started) applyAuto();
       renderFps();
     }
@@ -1794,6 +1819,7 @@ function createCyberneticSettings(host) {
     if (on) beforeForce();
     auto[kind] = !!on;
     autoWhy[kind] = on ? why : "";
+    dlog("info", "авто", "Lite заради " + (kind === "battery" ? "батерията" : "ниските кадри") + (on ? " е включен (" + why + ")" : " е изключен"));
     applyAuto();
     if (kind === "battery") {
       toast(on ? "CYBERNETIC: батерията е на " + why + ", включих Lite. Ще се изключи, щом заредиш." : "CYBERNETIC: батерията е заредена, ефектите са пак включени.");
@@ -1851,6 +1877,7 @@ function createCyberneticSettings(host) {
       if (!started) return;
       if (!r.aborted) {
         lastSample = r;
+        lastSample.at = Date.now();
         if (r.fps < val("auto-fps-min")) {
           fpsBad++;
           if (fpsBad >= 2) { fpsBad = 0; setAuto("fps", true, "≈" + Math.round(r.fps) + " к/с"); }
@@ -2744,7 +2771,7 @@ function createCyberneticSettings(host) {
   }
 
   function buildHealthTool(rows) {
-    var h = {}, f = {}, det, row, head, thead, tr;
+    var h = {}, det, row;
     rows.appendChild(el("div", "cyb-ui-small", "Показва версиите на плъгина и на темата, кои части на темата не намират елементите си на този екран (така се познава, че Discord е преименувал нещо) и колко кадъра в секунда има с ефектите и без тях."));
     h.stat = el("div", "cyb-ui-kv", "");
     h.list = el("ul", "cyb-ui-list");
@@ -2758,8 +2785,12 @@ function createCyberneticSettings(host) {
     row.appendChild(copyChip("Копирай отчета", function () { if (!health) runHealth(); return h.area.value; }, h.area));
     rows.appendChild(h.stat); rows.appendChild(h.list); rows.appendChild(row); rows.appendChild(det);
     ui.health = h;
+    renderHealth();
+  }
 
-    rows.appendChild(el("hr", "cyb-ui-hr"));
+  /* the frame test: it was the second part of the theme check, and is now the first part of "Производителност и анимации" */
+  function buildFpsPart(rows) {
+    var f = {}, row, head, thead, tr;
     rows.appendChild(el("div", "cyb-ui-kv", "Кадри в секунда"));
     rows.appendChild(el("div", "cyb-ui-small", "Три измервания, около 10 секунди общо: с ефектите както си ги настроил, с икономичната орбита и с Lite. Не мърдай мишката и не сменяй прозореца, докато върви."));
     f.start = chip("Измери (10 с)", runFpsTest);
@@ -2778,7 +2809,6 @@ function createCyberneticSettings(host) {
     rows.appendChild(row); rows.appendChild(f.stat); rows.appendChild(f.table); rows.appendChild(f.verdict); rows.appendChild(f.copy);
     rows.appendChild(f.area);
     ui.fps = f;
-    renderHealth();
     renderFps();
   }
 
@@ -3476,6 +3506,7 @@ function createCyberneticSettings(host) {
   function updSet(res) {
     res.at = Date.now();
     updRes = res;
+    dlog(res.kind === "err" ? "warn" : "info", "обновяване", "тема: " + res.kind + (res.version ? " " + res.version : "") + (res.why ? " (" + res.why + ")" : ""));
     renderUpdate();
     updBadge();
     return res;
@@ -4038,6 +4069,7 @@ function createCyberneticSettings(host) {
   function plugSet(res) {
     res.at = Date.now();
     plugRes = res;
+    dlog(res.kind === "err" ? "warn" : "info", "плъгин", "ядро: " + res.kind + (res.version ? " " + res.version : "") + (res.why ? " (" + res.why + ")" : ""));
     renderUpdate();
     updBadge();
     return res;
@@ -4299,7 +4331,1774 @@ function createCyberneticSettings(host) {
      (~ui), and the new one is dropped for the old one by itself when it cannot be built or when it throws while you use it.
      --------------------------------------------------------------------------------------------------------------- */
 
-  /* which of the groups A-R each category holds (every group is in exactly one). cap = a caption above the category in the list. */
+  /* ===== Диагностика (2.2.0) ===== *//* ---------------------------------------------------------------------------------------------------------------
+   Diagnostics (2.2.0)
+   The category "Диагностика" gathers every check and every measurement the plugin can make, in eight cards (S status, N theme check, T performance and
+   animations, U themes and styles, V environment and support, W connection, X settings and storage, Y self-test of the plugin, Z log and report), and
+   keeps what was already there (O show element, P tour, and the text for the icon in the title bar).
+   What it reads: the page (style sheets, fonts, animations, timing), what the host says (the theme file, the saved settings, the kept core) and the
+   browser's own answers (versions, media settings, what CSS and scripts it supports). Every collector answers "няма данни" instead of throwing: a Discord
+   or a host that lacks a thing must not break a panel that exists to find faults.
+   What leaves the computer: nothing, except the tests of the connection that the person starts with a button (the file of the theme and the file of the
+   plugin at their own addresses, and one style sheet of Google Fonts, which the theme loads anyway). The log is in the memory of this run only. The report is
+   text that the person copies or saves; it holds no messages, no names of people, servers or channels, no pictures and no Discord numbers (ID), and an
+   address is cut to its host and the name of its file.
+   --------------------------------------------------------------------------------------------------------------- */
+  var LOG_MAX = 300;                    /* the log keeps the last 300 events */
+  var MON_MAX_MS = 600000;              /* the live monitor stops by itself after 10 minutes */
+  var NET_ID = "cybernetic-settings-net-probe";
+  var dlogBuf = [];                     /* the log of this run: [{ t: ms, l: "info" | "warn" | "error", g: tag, x: text }]; never saved, never sent */
+  var dlogLast = {};                    /* the last text of a message that is written only when it changes: key -> text */
+  var dlogTimer = 0;
+  var DG = {
+    status: null, statusAt: 0, issues: 0,         /* "Състояние": the rows of the last count, when, how many of them want attention */
+    env: null, gpu: null, hz: null,               /* the environment, the graphics probe and the refresh rate of the screen */
+    styles: null, store: null, self: null,        /* what the style sheets, the saved settings and the self-test found */
+    net: { theme: null, core: null, fonts: null, at: 0, busy: {}, seq: { theme: 0, core: 0, fonts: 0 } },     /* the tests of the connection: { ok: true | false | null, text, ms }; busy = which run now; seq = the number of the last run of each */
+    mon: null, monLast: null, anim: null,         /* the live monitor while it runs, how the last run ended, the last snapshot of the animations */
+    run: 0, token: 0, gen: 0, timers: [], hzCancel: null, netProbe: null, info: null, qcss: null, errOn: false     /* gen: goes up at every stop, so what comes back late from an earlier run is dropped */
+  };
+  var DW = { theme: null, ver: "", via: null };   /* what the watcher saw the last time: the theme is on, its version, where the button sits */
+
+  /* the one guard that every text of the diagnostics passes: paths and addresses of the computer (they hold the name of the Windows user) are taken out */
+  function dscrub(t) {
+    return String(t === undefined || t === null ? "" : t)
+      .replace(/(?:file|vencord|vesktop|betterdiscord|app|chrome-extension|devtools):\/\/[^\s)'"]*/gi, "<адрес>")
+      .replace(/\b[A-Za-z]:[\\\/][^\s)'"]*/g, "<път>")
+      .replace(/(?:\/Users|\/home)\/[^\s)'"\/]+/g, "<път>");
+  }
+
+  /* ---- the log ---- */
+  function dlog(level, tag, text, onceKey) {
+    var t = dscrub(text).replace(/\s+/g, " ").trim().slice(0, 300);
+    if (!t) return;
+    if (onceKey) {
+      if (dlogLast[onceKey] === t) return;
+      dlogLast[onceKey] = t;
+    }
+    dlogBuf.push({ t: Date.now(), l: level === "error" || level === "warn" ? level : "info", g: String(tag || "").slice(0, 24), x: t });
+    if (dlogBuf.length > LOG_MAX) dlogBuf.splice(0, dlogBuf.length - LOG_MAX);
+    if (started && ui && ui.dx && ui.dx.Z && !dlogTimer) {
+      dlogTimer = win.setTimeout(function () { dlogTimer = 0; try { if (started && ui) renderLog(); } catch (e) { /* the log is not worth a failure */ } }, 150);
+    }
+  }
+  function logCounts() {
+    var c = { info: 0, warn: 0, error: 0 };
+    dlogBuf.forEach(function (e) { c[e.l]++; });
+    return c;
+  }
+
+  /* ---- small things the cards share ---- */
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function clockText(ms) { var d = new Date(ms); return pad2(d.getHours()) + ":" + pad2(d.getMinutes()) + ":" + pad2(d.getSeconds()); }
+  function stampText(ms) { var d = new Date(ms); return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()) + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes()); }
+  function fileStamp(ms) { var d = new Date(ms); return d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + "-" + pad2(d.getHours()) + pad2(d.getMinutes()); }
+  function offsetText(d) { var o = -d.getTimezoneOffset(), a = Math.abs(o); return "UTC" + (o < 0 ? "-" : "+") + pad2(Math.floor(a / 60)) + ":" + pad2(a % 60); }
+  function kbText(n) { return n >= 1048576 ? fmt1(n / 1048576) + " МБ" : n > 0 ? Math.max(1, Math.round(n / 1024)) + " КБ" : "0 Б"; }
+  function secText(ms) { return fmt1(ms / 1000) + " с"; }
+  function msText(ms) { return ms < 1000 ? Math.round(ms) + " мс" : secText(ms); }
+  function medianOf(a) {
+    var s = a.slice().sort(num), n = s.length;
+    return n ? (n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2) : 0;
+  }
+  function nowMs() { try { return win.performance.now(); } catch (e) { return Date.now(); } }
+  /* runs fn; a failure is written to the log and the fallback is what the caller gets (the cards go on without that one answer) */
+  function dtry(what, fn, fallback) {
+    try { return fn(); } catch (e) { dlog("error", what, String((e && e.message) || e)); return fallback; }
+  }
+  /* a function for a button or a timer of the diagnostics: it never throws into the page, and a failure is in the log, not in a fall back to the classic panel */
+  function guard(what, fn) {
+    return function () {
+      try { return fn.apply(this, arguments); } catch (e) { dlog("error", what, String((e && e.message) || e)); }
+      return undefined;
+    };
+  }
+  function later(ms, fn) {
+    var id = win.setTimeout(function () {
+      var i = DG.timers.indexOf(id);
+      if (i !== -1) DG.timers.splice(i, 1);
+      if (started) guard("диагностика", fn)();
+    }, ms);
+    DG.timers.push(id);
+    return id;
+  }
+  function clearLater() { DG.timers.forEach(function (id) { win.clearTimeout(id); }); DG.timers = []; }
+
+  /* which mod hosts the plugin (what the wrapper gave the core, then what the page has) */
+  function hostKind() {
+    var k = "";
+    try {
+      if (host.toolbox) k = "Vencord";
+      else if (host.writeTheme || host.fetchText) k = "BetterDiscord";
+      if (k === "Vencord" && win.VesktopNative) k = "Vesktop (Vencord)";
+      if (!k) k = win.Vencord ? "Vencord" : win.BdApi ? "BetterDiscord" : "";
+    } catch (e) { /* the globals are not readable */ }
+    return k || "не познавам";
+  }
+  function isVencordHost() { return hostKind().indexOf("Vencord") !== -1 || hostKind().indexOf("Vesktop") !== -1; }
+
+  /* ---------------------------------------------------------------------------------------------------------------
+     What the hosts and the browser say about themselves. Each reader is guarded: a missing or changed API gives "няма данни", never a failure.
+     --------------------------------------------------------------------------------------------------------------- */
+  function vencordInfo() {
+    var V = null, S = null, o = { present: false, plugins: -1, themes: -1, links: -1, quick: null, frameless: null, nativeBar: null }, n = 0, k, p;
+    try { V = win.Vencord; S = V ? V.Settings : null; } catch (e) { V = null; }
+    if (!V) return null;
+    o.present = true;
+    if (!S) return o;
+    function get(key) { try { return S[key]; } catch (e2) { return undefined; } }
+    if (Array.isArray(get("enabledThemes"))) o.themes = get("enabledThemes").length;
+    if (Array.isArray(get("themeLinks"))) o.links = get("themeLinks").length;
+    if (typeof get("useQuickCss") === "boolean") o.quick = get("useQuickCss");
+    if (typeof get("frameless") === "boolean") o.frameless = get("frameless");
+    if (typeof get("winNativeTitleBar") === "boolean") o.nativeBar = get("winNativeTitleBar");
+    try {
+      p = S.plugins;
+      if (p && typeof p === "object") { for (k in p) if (p[k] && p[k].enabled === true) n++; o.plugins = n; }
+    } catch (e3) { o.plugins = -1; }
+    return o;
+  }
+  function bdInfo() {
+    var B = null, o = { present: false, plugins: -1, pluginsOn: -1, themes: -1, themesOn: -1, version: "" }, list, n;
+    try { B = win.BdApi; } catch (e) { B = null; }
+    if (!B) return null;
+    o.present = true;
+    try { if (typeof B.version === "string" && /^\d+\.\d+/.test(B.version)) o.version = B.version.slice(0, 20); } catch (e1) { /* not told */ }
+    function count(api) {
+      var all = api && typeof api.getAll === "function" ? api.getAll() : null, on = 0, i, a;
+      if (!Array.isArray(all)) return null;
+      for (i = 0; i < all.length; i++) {
+        a = all[i];
+        try { if (api.isEnabled(a.id || a.name)) on++; } catch (e2) { /* not told */ }
+      }
+      return { all: all.length, on: on };
+    }
+    try { list = count(B.Plugins); if (list) { o.plugins = list.all; o.pluginsOn = list.on; } } catch (e3) { /* not told */ }
+    try { n = count(B.Themes); if (n) { o.themes = n.all; o.themesOn = n.on; } } catch (e4) { /* not told */ }
+    return o;
+  }
+  /* Vencord only: what the person's own Quick CSS says about this theme (counts, never the text). Resolves with null when it cannot be read. */
+  function quickCssInfo() {
+    return new Promise(function (resolve) {
+      var q = null, p, done = false, timer;
+      function fin(v) { if (done) return; done = true; win.clearTimeout(timer); resolve(v); }
+      try { q = win.VencordNative ? win.VencordNative.quickCss : null; } catch (e) { q = null; }
+      if (!q || typeof q.get !== "function") { resolve(null); return; }
+      timer = win.setTimeout(function () { fin(null); }, 3000);
+      try { p = Promise.resolve(q.get()); } catch (e2) { fin(null); return; }
+      p.then(function (t) {
+        var s = typeof t === "string" ? t : "", names = {}, found = s.match(/--[a-z0-9-]+\s*:/gi) || [], i, nm, mine = [];
+        for (i = 0; i < found.length; i++) {
+          nm = found[i].replace(/\s*:$/, "");
+          if (nm.indexOf("--cyb-") === 0 || BY_ID[nm.slice(2)]) names[nm] = 1;
+        }
+        mine = Object.keys(names);
+        fin({ lines: s ? s.split("\n").length : 0, bytes: s.length, mine: mine.length, names: mine.slice(0, 8), mentions: /cybernetic/i.test(s) });
+      }, function () { fin(null); });
+    });
+  }
+
+  var PREFS = [
+    ["prefers-reduced-motion: reduce", "Намалено движение в системата", "reduced"],
+    ["forced-colors: active", "Принудителни цветове (висок контраст на Windows)", "forced"],
+    ["prefers-contrast: more", "По-висок контраст в системата", "contrast"],
+    ["prefers-color-scheme: dark", "Тъмна тема на системата", "dark"],
+    ["prefers-reduced-transparency: reduce", "Намалена прозрачност в системата", ""],
+    ["hover: hover", "Посочване с мишка", ""],
+    ["pointer: fine", "Точна показалка (мишка)", ""],
+    ["color-gamut: p3", "Широка цветова гама (P3)", ""],
+    ["dynamic-range: high", "Екран с висок динамичен обхват (HDR)", ""]
+  ];
+  function mqOn(q) { try { return !!win.matchMedia("(" + q + ")").matches; } catch (e) { return false; } }
+
+  /* the environment: { app, sys, prefs: [[label, value]], flags } (the graphics and the refresh rate come from their own buttons) */
+  function collectEnv() {
+    var n = win.navigator, ua = "", e = { at: Date.now(), app: [], sys: [], prefs: [], flags: {}, chrome: 0, electron: "", os: "" }, m, ge = null, ch = "", build = "", scr = null, conn = null, vi, bi, dpr = 1, lang = "", b = "няма данни";
+    try { ua = String(n.userAgent || ""); } catch (x) { ua = ""; }
+    e.app.push(["Мод", hostKind()]);
+    m = /discord\/(\d+(?:\.\d+){1,3})/i.exec(ua);
+    e.app.push(["Приложение Discord", m ? m[1] : "не се чете"]);
+    try { ge = win.GLOBAL_ENV; } catch (x1) { ge = null; }
+    try { if (ge && typeof ge.RELEASE_CHANNEL === "string" && /^[a-z]{3,12}$/i.test(ge.RELEASE_CHANNEL)) ch = ge.RELEASE_CHANNEL; } catch (x2) { ch = ""; }
+    try { if (ge && ge.SENTRY_TAGS && typeof ge.SENTRY_TAGS.buildId === "string" && /^[0-9a-f]{6,40}$/i.test(ge.SENTRY_TAGS.buildId)) build = ge.SENTRY_TAGS.buildId.slice(0, 12); } catch (x3) { build = ""; }
+    e.app.push(["Канал и build на Discord", ch ? ch + (build ? " · " + build : "") : "не се чете"]);
+    m = /Electron\/(\d+(?:\.\d+)*)/.exec(ua);
+    e.electron = m ? m[1] : "";
+    e.app.push(["Electron", e.electron || "не се чете"]);
+    m = /Chrome\/(\d+)/.exec(ua);
+    e.chrome = m ? parseInt(m[1], 10) : 0;
+    e.app.push(["Chromium", e.chrome ? String(e.chrome) : "не се чете"]);
+    m = /Windows NT (\d+\.\d+)/.exec(ua);
+    e.os = m ? (m[1] === "10.0" ? "Windows 10/11 (NT 10.0)" : "Windows (NT " + m[1] + ")") : /Mac OS X/.test(ua) ? "macOS" : /Linux/.test(ua) ? "Linux" : "не се чете";
+    e.app.push(["Система", e.os]);
+    vi = dtry("vencord", vencordInfo, null);
+    if (vi) {
+      e.app.push(["Vencord", "намерен" + (vi.plugins >= 0 ? " · включени плъгини: " + vi.plugins : "")]);
+      if (vi.themes >= 0 || vi.links >= 0) e.app.push(["Vencord: теми", (vi.themes >= 0 ? "файлове: " + vi.themes : "") + (vi.themes >= 0 && vi.links >= 0 ? " · " : "") + (vi.links >= 0 ? "линкове (Online Themes): " + vi.links : "")]);
+      e.app.push(["Vencord: Quick CSS", vi.quick === true ? "включен" : vi.quick === false ? "изключен" : "не се чете"]);
+      if (vi.frameless !== null || vi.nativeBar !== null) e.app.push(["Vencord: заглавна лента", vi.frameless ? "без рамка (frameless)" : vi.nativeBar ? "собствена на Windows" : "стандартна"]);
+    }
+    bi = dtry("betterdiscord", bdInfo, null);
+    if (bi) {
+      e.app.push(["BetterDiscord", "намерен" + (bi.version ? " " + bi.version : "")]);
+      if (bi.plugins >= 0) e.app.push(["BetterDiscord: плъгини", bi.pluginsOn + " включени от " + bi.plugins]);
+      if (bi.themes >= 0) e.app.push(["BetterDiscord: теми", bi.themesOn + " включени от " + bi.themes]);
+    }
+
+    try { dpr = win.devicePixelRatio || 1; } catch (x4) { dpr = 1; }
+    e.sys.push(["Прозорец", win.innerWidth + " × " + win.innerHeight + " CSS пиксела"]);
+    e.sys.push(["Мащаб на екрана (DPR)", String(dpr)]);
+    try { scr = win.screen; } catch (x5) { scr = null; }
+    if (scr && scr.width) e.sys.push(["Екран", scr.width + " × " + scr.height + (dpr !== 1 ? " (≈ " + Math.round(scr.width * dpr) + " × " + Math.round(scr.height * dpr) + " физически)" : "")]);
+    e.sys.push(["Нишки на процесора", n.hardwareConcurrency ? String(n.hardwareConcurrency) : "не се чете"]);
+    e.sys.push(["Памет (приблизително)", n.deviceMemory ? n.deviceMemory + " ГБ" : "не се чете"]);
+    if (battery) b = Math.round(battery.level * 100) + "% · " + (battery.charging ? "зарежда" : "не зарежда");
+    e.sys.push(["Батерия", b]);
+    try { conn = n.connection; } catch (x6) { conn = null; }
+    e.sys.push(["Мрежа", (n.onLine === false ? "няма връзка" : "има връзка") + (conn && conn.effectiveType ? " · " + conn.effectiveType + (conn.rtt ? ", " + conn.rtt + " мс" : "") : "")]);
+    try { lang = String(n.language || ""); } catch (x7) { lang = ""; }
+    e.sys.push(["Език и часова зона", (lang || "?") + " · " + offsetText(new Date())]);
+
+    PREFS.forEach(function (p) {
+      var on = mqOn(p[0]);
+      e.prefs.push([p[1], on ? "да" : "не"]);
+      if (p[2]) e.flags[p[2]] = on;
+    });
+    return e;
+  }
+
+  /* ---- support: what the theme and the plugin need, and what happens without it ---- */
+  function cssOk(prop, value) { try { return !!(win.CSS && typeof win.CSS.supports === "function" && win.CSS.supports(prop, value)); } catch (e) { return false; } }
+  function selOk(sel) { try { return !!(win.CSS && typeof win.CSS.supports === "function" && win.CSS.supports("selector(" + sel + ")")); } catch (e) { return false; } }
+  function evalOk() {
+    var i = plugInfo();
+    if (i) return !!i.canSwap;
+    try { return (0, win.eval)("1+1") === 2; } catch (e) { return false; }
+  }
+  var FEATS = [
+    { id: "mix", label: "color-mix()", use: "почти всички цветове и светене на темата", crit: true, ok: function () { return cssOk("color", "color-mix(in srgb, red 50%, blue)"); } },
+    { id: "has", label: ":has()", use: "състоянията на съобщения, канали и менюта", crit: true, ok: function () { return selOk(":has(a)"); } },
+    { id: "prop", label: "@property", use: "въртящите се линии (орбитата и ъгълът)", crit: true, ok: function () { return !!(win.CSS && typeof win.CSS.registerProperty === "function"); } },
+    { id: "offset", label: "offset-path", use: "бегачът по ръба на прозореца", ok: function () { return cssOk("offset-path", "inset(0)"); } },
+    { id: "mask", label: "mask-image", use: "линиите и скосените краища", ok: function () { return cssOk("mask-image", "linear-gradient(#000,transparent)") || cssOk("-webkit-mask-image", "linear-gradient(#000,transparent)"); } },
+    { id: "clip", label: "clip-path", use: "скосените ъгли на малките елементи", ok: function () { return cssOk("clip-path", "polygon(0 0,100% 0,100% 100%)"); } },
+    { id: "cq", label: "@container", use: "подредбата на тесните панели", ok: function () { return cssOk("container-type", "inline-size"); } },
+    { id: "conic", label: "conic-gradient()", use: "въртящото се светене", ok: function () { return cssOk("background-image", "conic-gradient(red,blue)"); } },
+    { id: "oklab", label: "цветове в oklab", use: "смесването на цветовете", ok: function () { return cssOk("color", "oklab(0.7 0 0)"); } },
+    { id: "anim", label: "Web Animations (getAnimations)", use: "броенето на анимациите в тази диагностика", ok: function () { return typeof doc.getAnimations === "function"; } },
+    { id: "lt", label: "Long Tasks (PerformanceObserver)", use: "заетостта на страницата на живо", ok: function () { var s = win.PerformanceObserver && win.PerformanceObserver.supportedEntryTypes; return !!s && s.indexOf("longtask") !== -1; } },
+    { id: "mem", label: "performance.memory", use: "паметта на скриптовете на живо", ok: function () { return !!(win.performance && win.performance.memory); } },
+    { id: "fonts", label: "document.fonts", use: "проверката на шрифтовете", ok: function () { return !!(doc.fonts && typeof doc.fonts.forEach === "function"); } },
+    { id: "eval", label: "нов код (eval)", use: "обновяването на плъгина без рестарт (иначе файлът се сменя на ръка)", ok: evalOk },
+    { id: "clipb", label: "клипборд (navigator.clipboard)", use: "бутоните „Копирай“ (има запасен начин)", ok: function () { return !!(win.navigator.clipboard && win.navigator.clipboard.writeText); } },
+    { id: "blob", label: "запис на файл (Blob)", use: "„Запази като файл“ в дневника", ok: function () { return typeof win.Blob === "function" && !!(win.URL && typeof win.URL.createObjectURL === "function"); } }
+  ];
+  function featRows() {
+    return FEATS.map(function (f) {
+      var ok = false;
+      try { ok = !!f.ok(); } catch (e) { ok = false; }
+      return { id: f.id, label: f.label, use: f.use, crit: !!f.crit, ok: ok };
+    });
+  }
+
+  /* the graphics: a WebGL context is made (and given back at once) to read the name of the renderer: a software one (SwiftShader, llvmpipe, Basic Render Driver)
+     means no graphics card does the work, which alone explains slow frames */
+  function probeGpu() {
+    var r = { at: Date.now(), ok: false, renderer: "", vendor: "", soft: false, hw: null, why: "" }, c, gl = null, ext, lose, g2;
+    try {
+      c = doc.createElement("canvas");
+      try { g2 = c.getContext("webgl", { failIfMajorPerformanceCaveat: true }); r.hw = !!g2; } catch (e0) { g2 = null; }
+      if (!g2) {
+        c = doc.createElement("canvas");
+        gl = c.getContext("webgl") || c.getContext("experimental-webgl");
+      } else gl = g2;
+      if (!gl) { r.why = "няма WebGL"; return r; }
+      ext = gl.getExtension("WEBGL_debug_renderer_info");
+      r.renderer = String(ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)).replace(/\s+/g, " ").slice(0, 90);
+      r.vendor = String(ext ? gl.getParameter(ext.UNMASKED_VENDOR_WEBGL) : gl.getParameter(gl.VENDOR)).replace(/\s+/g, " ").slice(0, 60);
+      r.soft = r.hw === false || /swiftshader|llvmpipe|softpipe|software|basic render|microsoft basic|mesa offscreen/i.test(r.renderer + " " + r.vendor);
+      r.ok = true;
+      lose = gl.getExtension("WEBGL_lose_context");
+      if (lose) lose.loseContext();
+    } catch (e) { r.why = "не се чете"; }
+    return r;
+  }
+
+  /* the refresh rate of the screen: the typical gap between two frames for one second */
+  function measureHz(ms) {
+    return new Promise(function (resolve) {
+      var last = 0, gaps = [], t0 = 0, raf = 0, done = false;
+      function fin(res) {
+        if (done) return;
+        done = true;
+        try { win.cancelAnimationFrame(raf); } catch (e) { /* gone already */ }
+        DG.hzCancel = null;
+        resolve(res);
+      }
+      DG.hzCancel = function () { fin({ ok: false, why: "cancel" }); };
+      if (!win.requestAnimationFrame || doc.visibilityState !== "visible") { fin({ ok: false, why: "background" }); return; }
+      function frame(ts) {
+        var med, hz, snap = [30, 48, 50, 60, 72, 75, 90, 100, 120, 144, 165, 180, 240, 360], best = 0, i;
+        if (done) return;
+        if (!t0) t0 = ts;
+        if (last) gaps.push(ts - last);
+        last = ts;
+        if (ts - t0 < (ms || 1000)) { raf = win.requestAnimationFrame(frame); return; }
+        gaps = gaps.slice(3);                      /* the first frames come late while the page wakes up */
+        if (gaps.length < 6) { fin({ ok: false, why: "few" }); return; }
+        med = medianOf(gaps);
+        hz = 1000 / med;
+        for (i = 0; i < snap.length; i++) if (Math.abs(snap[i] - hz) / snap[i] < 0.06) best = snap[i];
+        fin({ ok: true, at: Date.now(), hz: best || Math.round(hz), raw: hz, n: gaps.length });
+      }
+      raf = win.requestAnimationFrame(frame);
+    });
+  }
+
+  /* ---------------------------------------------------------------------------------------------------------------
+     Style sheets: where the theme and the other styles on the page come from, what changes the variables of the theme from outside, and the fonts
+     --------------------------------------------------------------------------------------------------------------- */
+  function sheetKind(sh) {
+    var o = null, id = "", href = "", origin = "";
+    try { o = sh.ownerNode; id = o && o.id ? String(o.id) : ""; } catch (e) { o = null; }
+    try { href = sh.href ? String(sh.href) : ""; } catch (e1) { href = ""; }
+    try { origin = win.location.origin || ""; } catch (e2) { origin = ""; }
+    if (id.indexOf("cybernetic-settings") === 0) return "ours";
+    if (/^vencord/i.test(id)) return "vencord";
+    try { if (/^(bd-|betterdiscord|customcss$)/i.test(id) || (o && o.closest && o.closest("bd-head,bd-themes,bd-styles,bd-scripts"))) return "bd"; } catch (e3) { /* it is not a sheet of BetterDiscord */ }
+    if (href && ((origin && origin !== "null" && href.indexOf(origin) === 0) || /^https:\/\/([a-z0-9-]+\.)*(discord|discordapp)\.(com|net)\//i.test(href))) return "discord";
+    return "other";
+  }
+  var KIND_NAMES = { ours: "този плъгин", vencord: "Vencord", bd: "BetterDiscord", discord: "Discord", other: "друг", "import": "@import" };
+  /* looks at one sheet and, through its @import rules, at the sheets it brings: the kind, the size, whether it is the theme (it says --cyb-version), and which
+     variables of the theme or of this panel it sets from outside (a rule on :root, html or body). budget.n bounds the rules looked at, so a very big sheet cannot hold the page. */
+  function inspectSheet(sh, parentKind, depth, out, budget) {
+    var kind = depth ? (parentKind === "discord" ? "discord" : "import") : sheetKind(sh), rules = null, rec, vars = {}, ver = false, names, id = "", href = "";
+    function walk(list, d) {
+      var i, r, st, j, nm, sel;
+      for (i = 0; i < list.length && budget.n > 0; i++) {
+        r = list[i];
+        budget.n--;
+        if (r.styleSheet && depth < 3) { inspectSheet(r.styleSheet, kind, depth + 1, out, budget); continue; }
+        st = r.style;
+        if (st && typeof st.length === "number" && typeof r.selectorText === "string") {
+          sel = r.selectorText;
+          if (st.getPropertyValue("--cyb-version")) ver = true;
+          if (/(^|[\s,>+~])(?::root|html|body)(?![\w-])/.test(sel)) {
+            for (j = 0; j < st.length; j++) {
+              nm = st[j];
+              if (nm.indexOf("--cyb-") === 0 || BY_ID[nm.slice(2)]) vars[nm] = st.getPropertyPriority(nm) === "important" ? "!" : "";
+            }
+          }
+        } else if (d < 3 && r.cssRules && !r.styleSheet) walk(r.cssRules, d + 1);
+      }
+    }
+    try { id = sh.ownerNode && sh.ownerNode.id ? dscrub(String(sh.ownerNode.id).slice(0, 40)) : ""; } catch (e0) { id = ""; }
+    try { href = sh.href ? dscrub(shortLink(sh.href)) : ""; } catch (e1) { href = ""; }
+    out.by[kind] = (out.by[kind] || 0) + 1;
+    out.sheets++;
+    if (depth) out.imports++;
+    rec = { kind: kind, id: id, href: href, rules: -1, off: !!sh.disabled, imp: depth > 0, theme: false, blocked: false };
+    if (sh.disabled) out.off++;
+    try { rules = sh.cssRules; rec.rules = rules.length; } catch (e2) { rules = null; rec.blocked = true; out.blocked++; }
+    if (kind !== "discord" && out.list.length < 40) out.list.push(rec);
+    if (rules && kind !== "ours" && kind !== "discord") {
+      try { walk(rules, 0); } catch (e3) { /* a rule that cannot be read */ }
+    }
+    rec.theme = ver;
+    if (ver) out.themeSheets++;
+    names = Object.keys(vars);
+    if (!ver && names.length) out.foreign.push({ src: id || href || "style", kind: kind, vars: names.slice(0, 8), n: names.length, important: names.filter(function (k) { return vars[k] === "!"; }).length });
+  }
+  var FONT_FAMS = ["Rajdhani", "Exo 2", "Inter", "JetBrains Mono"];
+  function collectStyles() {
+    var out = { at: Date.now(), sheets: 0, blocked: 0, off: 0, imports: 0, by: {}, list: [], themeSheets: 0, foreign: [], inline: [], fonts: [], fontsOk: false, partial: false, ms: 0 }, t0 = nowMs(), all = null, i, budget = { n: 24000 }, counts = {}, st, nm;
+    try { all = doc.styleSheets; } catch (e) { all = null; }
+    if (all) {
+      for (i = 0; i < all.length; i++) { try { inspectSheet(all[i], "", 0, out, budget); } catch (e2) { dlog("error", "стилове", String((e2 && e2.message) || e2)); } }
+      out.partial = budget.n <= 0;
+    }
+    try {
+      st = doc.documentElement.style;
+      for (i = 0; i < st.length; i++) { nm = st[i]; if (nm.indexOf("--cyb-") === 0 || BY_ID[nm.slice(2)]) out.inline.push(nm); }
+      out.inline = out.inline.slice(0, 12);
+    } catch (e3) { out.inline = []; }
+    try {
+      if (doc.fonts && typeof doc.fonts.forEach === "function") {
+        out.fontsOk = true;
+        FONT_FAMS.forEach(function (f) { counts[f] = { fam: f, loaded: 0, unloaded: 0, loading: 0, error: 0 }; });
+        doc.fonts.forEach(function (ff) {
+          var fam = String(ff.family || "").replace(/^["']|["']$/g, "");
+          if (counts[fam] && counts[fam][ff.status] !== undefined) counts[fam][ff.status]++;
+        });
+        out.fonts = FONT_FAMS.map(function (f) { return counts[f]; });
+      }
+    } catch (e4) { out.fontsOk = false; }
+    out.ms = nowMs() - t0;
+    return out;
+  }
+
+  /* ---------------------------------------------------------------------------------------------------------------
+     What is saved: what the host gives back, against what the plugin holds in memory
+     --------------------------------------------------------------------------------------------------------------- */
+  function collectStore() {
+    var r = { at: Date.now(), has: false, why: "", keys: 0, bytes: 0, items: 0, badValues: 0, unknown: [], unknownN: 0, profiles: -1, servers: 0, sched: 0, hasUpd: false, ui: "", hello: false, dirty: dirty, same: null, mem: {}, core: null }, saved = null, special = {}, k, json = "", cl, it, ids = 0;
+    special[HELLO_KEY] = 1; special[PROFILES_KEY] = 1; special[SERVERS_KEY] = 1; special[SCHED_KEY] = 1; special[UPD_KEY] = 1; special[UI_KEY] = 1;
+    try { saved = host.load ? host.load() : null; } catch (e) { r.why = "read"; saved = null; }
+    if (typeof saved === "string") { try { saved = JSON.parse(saved); } catch (e1) { r.why = "json"; saved = null; } }
+    r.has = !!saved && typeof saved === "object";
+    if (r.has) {
+      try {
+        for (k in saved) {
+          if (!Object.prototype.hasOwnProperty.call(saved, k)) continue;
+          r.keys++;
+          if (special[k]) continue;
+          it = BY_ID[k];
+          if (!it) { r.unknownN++; if (r.unknown.length < 6) r.unknown.push(clip(k, 24)); continue; }
+          ids++;
+          if (!valid(it, saved[k])) r.badValues++;
+        }
+        r.items = ids - r.badValues;
+        json = JSON.stringify(saved);
+        r.bytes = json.length;
+        r.profiles = Array.isArray(saved[PROFILES_KEY]) ? saved[PROFILES_KEY].length : -1;
+        r.servers = saved[SERVERS_KEY] && typeof saved[SERVERS_KEY] === "object" ? Object.keys(saved[SERVERS_KEY]).length : 0;
+        r.sched = Array.isArray(saved[SCHED_KEY]) ? saved[SCHED_KEY].length : 0;
+        r.hasUpd = !!(saved[UPD_KEY] && saved[UPD_KEY].u);
+        r.ui = saved[UI_KEY] === "new" || saved[UI_KEY] === "classic" ? saved[UI_KEY] : "";
+        r.hello = !!saved[HELLO_KEY];
+        if (!dirty) { cl = cleanState(saved); r.same = JSON.stringify(cl) === JSON.stringify(overrides()); }
+      } catch (e2) { r.why = "scan"; }
+    }
+    r.mem = { items: Object.keys(state).length, profiles: profiles.length, servers: Object.keys(servers).length, sched: sched.length };
+    r.core = plugInfo();
+    return r;
+  }
+
+  /* ---------------------------------------------------------------------------------------------------------------
+     The self-test of the plugin: the parts that updating depends on (the checksum, the decoding, the rules for versions and addresses), the settings
+     (cleaning, export), the style text the panel writes, and whether the theme knows every variable that the panel sets. Each check answers true or a text.
+     --------------------------------------------------------------------------------------------------------------- */
+  var SHA_VECTORS = [
+    ["t", "", "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"],
+    ["t", "abc", "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"],
+    ["t", "abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq", "248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1"],
+    ["a", 55, "9f4390f8d30c2dd92ec9f095b65e2b9ae9b0a925a5258e241c9f1e910f734318"],
+    ["a", 56, "b35439a4ac6f0948b6d6f9e3c6af0f5f590ce20f1bde7090ef7970686ec6738a"],
+    ["a", 64, "ffe054fe7ae0cb6dc65c3af9b61d5209f439851db43d0ba5997337df154668eb"],
+    ["a", 119, "31eba51c313a5c08226adf18d4a359cfdfd8d2e816b13f4af952f7ea6584dcfb"],
+    ["a", 120, "2f3d335432c70b580af0e8e1b3674a7c020d683aa5f73aaaedfdc55af904c21c"],
+    ["a", 1000, "41edece42d63e8d9bf515a9ba6932e1c20cbc9f5a5d134645adb5db1b9737ea3"]
+  ];
+  function repeatText(ch, n) { var s = "", i; for (i = 0; i < n; i++) s += ch; return s; }
+  function utf8(s) { return new win.TextEncoder().encode(s); }
+  /* a core file made here out of a small piece of text: the whole path of verifying a downloaded core runs on it (the sum, the decoding, the checks of the code) */
+  function fakeCapsule(version, corrupt) {
+    /* the two names are put together here: the tool that makes core.css wants each of them exactly once in the plugin file */
+    var text = "function createCybernetic" + "Settings(host) {\n  var VERSION = \"" + version + "\";\n  /* " + repeatText("x", PLUG_MIN + 64) + " */\n  return { version: VERSION };\n}\n/*CYBERNETIC-CORE-" + "END*/\n", bytes = utf8(text), bin = "", i, b64, sha, parts, css = "";
+    for (i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    b64 = win.btoa(bin);
+    sha = sha256Hex(bytes);
+    if (corrupt) sha = (sha.charAt(0) === "0" ? "1" : "0") + sha.slice(1);
+    parts = [];
+    for (i = 0; i < b64.length; i += 60000) parts.push(b64.slice(i, i + 60000));
+    css = ".cybernetic-core-capsule{--cyb-core-version:\"" + version + "\";--cyb-core-host:\"1\";--cyb-core-bytes:\"" + bytes.length + "\";--cyb-core-sha256:\"" + sha + "\";--cyb-core-parts:\"" + parts.length + "\";";
+    parts.forEach(function (p, k) { css += "--cyb-core-" + k + ":\"" + p + "\";"; });
+    return css + "}";
+  }
+  function selfChecks() {
+    return [
+      ["SHA-256 на известни текстове", function () {
+        var i, v, bytes, got;
+        for (i = 0; i < SHA_VECTORS.length; i++) {
+          v = SHA_VECTORS[i];
+          bytes = utf8(v[0] === "t" ? v[1] : repeatText("a", v[1]));
+          got = sha256Hex(bytes);
+          if (got !== v[2]) return "дължина " + bytes.length + ": " + got.slice(0, 12) + "… вместо " + v[2].slice(0, 12) + "…";
+        }
+        return true;
+      }],
+      ["Base64 и UTF-8 (кирилица, символи)", function () {
+        var s = "Привет, CYBERNETIC ✓ 𝄞";
+        if (fromB64(toB64(s)) !== s) return "текстът не се връща такъв, какъвто е";
+        if (win.atob(win.btoa("abc")) !== "abc") return "atob/btoa не работят";
+        return true;
+      }],
+      ["Сравняване на версии", function () {
+        if (verCmp("2.1.1", "2.2.0") !== -1 || verCmp("2.10.0", "2.9.9") !== 1 || verCmp("2.2.0", "2.2.0") !== 0) return "verCmp греши";
+        if (verCmp("x", "2.2.0") !== 2) return "verCmp не познава грешна версия";
+        if (minor("2.2.0") !== "2.2" || minor("zz") !== "") return "minor греши";
+        if (!updCompat(VERSION) || updCompat("99.0.0")) return "updCompat греши";
+        return true;
+      }],
+      ["Кои адреси приема обновяването", function () {
+        var ok = updCleanUrl("https://raw.githubusercontent.com/o/r/main/x.css").url;
+        if (!ok) return "добър адрес е отказан";
+        if (updCleanUrl("http://raw.githubusercontent.com/o/r/main/x.css").url) return "прие адрес без https";
+        if (updCleanUrl("javascript:alert(1)").url) return "прие javascript:";
+        if (updCleanUrl("https://github.com/o/r/blob/main/x.css").url) return "прие страница на GitHub";
+        if (!host.updAnyHost && updCleanUrl("https://example.com/x.css").url) return "прие непознат хост";
+        return true;
+      }],
+      ["Проверка на изтеглено ядро (цял път, на пробен файл)", function () {
+        var p = plugPropsOfText(fakeCapsule("9.9.9", false)), v, bad, p2;
+        if (p.state !== "ok") return "файлът не се чете: " + p.state + (p.why ? " (" + p.why + ")" : "");
+        v = plugVerify(p.cap);
+        if (!v.ok) return "верният файл е отказан: " + v.why;
+        p2 = plugPropsOfText(fakeCapsule("9.9.9", true));
+        bad = p2.state === "ok" ? plugVerify(p2.cap) : { ok: false };
+        if (bad.ok) return "файл с грешна контролна сума е приет";
+        return true;
+      }],
+      ["Чистене на запазеното", function () {
+        var o = cleanState({ "lite-mode": 1, "fx-orbit": 7, "no-such-setting": 1, "line-speed": "fast" });
+        if (JSON.stringify(Object.keys(o)) !== '["lite-mode"]') return "ключове: " + Object.keys(o).join(",");
+        if (cleanTime("07:30") !== "07:30" || cleanTime("25:00") !== "" || cleanTime("7:30") !== "") return "cleanTime греши";
+        if (!inWindow("22:00", "07:00", 23 * 60) || inWindow("22:00", "07:00", 12 * 60) || !inWindow("09:00", "17:00", 12 * 60)) return "inWindow греши";
+        return true;
+      }],
+      ["Износ и внос на настройките (кръг)", function () {
+        var t = exportText(), r = parseImport(t), bad = parseImport(t.replace(/.$/, function (c) { return c === "0" ? "1" : "0"; }));
+        if (!r.ok) return "собственият износ не се чете: " + (r.error || "");
+        if (JSON.stringify(r.set) !== JSON.stringify(cleanState(state))) return "настройките се връщат различни";
+        if (bad.ok) return "текст с развалена контролна сума е приет";
+        if (parseImport("нещо друго").ok) return "прие непознат текст";
+        return true;
+      }],
+      ["Списъкът с настройки: стойности по подразбиране и имена", function () {
+        var bad = [], seen = {}, miss = [];
+        ITEMS.forEach(function (it) {
+          if (seen[it.id]) bad.push(it.id + " (два пъти)");
+          seen[it.id] = 1;
+          if (it.kind !== "colour" && !valid(it, DEFAULTS[it.id])) bad.push(it.id);
+        });
+        Object.keys(KW).forEach(function (k) { if (!BY_ID[k]) miss.push(k); });
+        if (bad.length) return "грешни: " + bad.slice(0, 4).join(", ");
+        if (miss.length) return "думи за търсене без настройка: " + miss.slice(0, 4).join(", ");
+        return true;
+      }],
+      ["Стилът, който панелът пише (краища и без NaN)", function () {
+        var keepState = state, keepOvl = ovl, lo = {}, hi = {}, a, b, bad = /NaN|undefined|\[object|Infinity/;
+        ITEMS.forEach(function (it) {
+          if (it.plugin) return;
+          if (it.kind === "range") { lo[it.id] = it.min; hi[it.id] = it.max; }
+          else if (it.kind === "switch") { lo[it.id] = 0; hi[it.id] = 1; }
+          else if (it.kind === "choice") { lo[it.id] = it.options[0].v; hi[it.id] = it.options[it.options.length - 1].v; }
+          else if (it.kind === "scheme") { lo[it.id] = 1; hi[it.id] = 7; }
+        });
+        try { state = lo; ovl = {}; a = cssText(); state = hi; b = cssText(); } finally { state = keepState; ovl = keepOvl; }
+        if (bad.test(a) || bad.test(b)) return "в текста има " + (bad.exec(a) || bad.exec(b))[0];
+        if (a.indexOf(":root:root{") === -1 || b.indexOf(":root:root{") === -1) return "няма :root:root";
+        return true;
+      }],
+      ["Темата знае променливите на панела", function () {
+        var miss = [], rs, raw;
+        if (!themeOn()) return true;
+        try { rs = win.getComputedStyle(doc.documentElement); } catch (e) { return true; }
+        ITEMS.forEach(function (it) {
+          if (it.plugin || it.kind === "colour") return;
+          raw = String(rs.getPropertyValue("--" + it.id)).trim();
+          if (raw === "") miss.push(it.id);
+        });
+        if (miss.length) return miss.length + " липсват в темата (" + miss.slice(0, 3).join(", ") + (miss.length > 3 ? "…" : "") + "): старата тема не знае тези настройки, те няма да действат";
+        return true;
+      }],
+      ["Всяка настройка има контрола в панела", function () {
+        if (!ui || !ui.ready) return true;
+        try { validateNew(); } catch (e) { return String((e && e.message) || e); }
+        return true;
+      }],
+      ["Часовникът и кодирането на текст", function () {
+        var y = new Date().getFullYear();
+        if (y < 2024 || y > 2100) return "часовникът показва година " + y + ": графикът и проверките за обновяване ще се объркат";
+        if (typeof win.TextDecoder !== "function" || typeof win.TextEncoder !== "function") return "няма TextEncoder/TextDecoder";
+        return true;
+      }]
+    ];
+  }
+  function runSelfTest() {
+    var t0 = nowMs(), list = [], pass = 0, fail = 0, sig = "";
+    selfChecks().forEach(function (c) {
+      var r, ok;
+      try { r = c[1](); } catch (e) { r = "изключение: " + String((e && e.message) || e); }
+      ok = r === true;
+      if (ok) pass++; else fail++;
+      list.push({ name: c[0], ok: ok, detail: ok ? "" : String(r).slice(0, 200) });
+    });
+    try {
+      if (typeof createCyberneticSettings === "function") sig = sha256Hex(utf8(Function.prototype.toString.call(createCyberneticSettings)));
+    } catch (e2) { sig = ""; }
+    return { at: Date.now(), ms: nowMs() - t0, list: list, pass: pass, fail: fail, sig: sig };
+  }
+
+  /* ---------------------------------------------------------------------------------------------------------------
+     Animations on the page: what runs right now, and which of it is the theme's (all its keyframes are named cyb-...)
+     --------------------------------------------------------------------------------------------------------------- */
+  function snapAnims() {
+    var r = { ok: false, at: Date.now(), total: 0, running: 0, paused: 0, trans: 0, themeRun: 0, themePaused: 0, themeInf: 0, themeInfRun: 0, other: 0, by: [] }, list, i, a, nm, run, inf, t, by = {}, row;
+    try {
+      if (typeof doc.getAnimations !== "function") return r;
+      list = doc.getAnimations();
+    } catch (e) { return r; }
+    r.ok = true;
+    r.total = list.length;
+    for (i = 0; i < list.length; i++) {
+      a = list[i];
+      try {
+        run = a.playState === "running";
+        if (run) r.running++; else if (a.playState === "paused") r.paused++;
+        if (typeof a.animationName === "string") {
+          nm = a.animationName;
+          if (nm.indexOf("cyb-") !== 0) { r.other++; continue; }
+          inf = false;
+          try { t = a.effect && typeof a.effect.getComputedTiming === "function" ? a.effect.getComputedTiming() : null; inf = !!t && t.iterations === Infinity; } catch (e1) { inf = false; }
+          row = by[nm] || (by[nm] = { name: nm, n: 0, run: 0, paused: 0, inf: inf });
+          row.n++;
+          if (run) { row.run++; r.themeRun++; if (inf) r.themeInfRun++; } else if (a.playState === "paused") { row.paused++; r.themePaused++; }
+          if (inf) r.themeInf++;
+        } else if (typeof a.transitionProperty === "string") r.trans++;
+        else r.other++;
+      } catch (e2) { r.other++; }
+    }
+    r.by = Object.keys(by).map(function (k) { return by[k]; }).sort(function (x, y) { return y.run - x.run || y.n - x.n || (x.name < y.name ? -1 : 1); });
+    return r;
+  }
+
+  /* ---------------------------------------------------------------------------------------------------------------
+     The live monitor: the frames, how busy the page is, the memory of the scripts and the animations while the person works.
+     It runs only while its card is on screen and the panel is open, and stops by itself after ten minutes.
+     --------------------------------------------------------------------------------------------------------------- */
+  var MON_STOP = { stop: "спряно от теб", hidden: "картата или панелът не се виждат", limit: "изтекоха 10 минути", close: "панелът се затвори", gone: "плъгинът спря" };
+  function monStart() {
+    var m;
+    if (DG.mon || !started) return;
+    m = DG.mon = { t0: nowMs(), ts: [], last: 0, raf: 0, timer: 0, lt: null, ltList: [], hist: [], gaps: 0, k: 0, fps: 0, avg: 0, low: 0, worst: 0, long: 0, longMs: 0, heap: null, dom: 0, anim: null, frames: 0 };
+    try {
+      if (win.PerformanceObserver && win.PerformanceObserver.supportedEntryTypes && win.PerformanceObserver.supportedEntryTypes.indexOf("longtask") !== -1) {
+        m.lt = new win.PerformanceObserver(function (list) {
+          var es = list.getEntries(), i;
+          for (i = 0; i < es.length; i++) m.ltList.push({ t: es[i].startTime, d: es[i].duration });
+          if (m.ltList.length > 400) m.ltList.splice(0, m.ltList.length - 400);
+        });
+        m.lt.observe({ entryTypes: ["longtask"] });
+      }
+    } catch (e) { m.lt = null; }
+    m.raf = win.requestAnimationFrame(monFrame);
+    m.timer = win.setInterval(guard("монитор", monTick), 500);
+    dlog("info", "монитор", "Наблюдението на живо е пуснато");
+    renderLive();
+  }
+  function monFrame(ts) {
+    var m = DG.mon, d;
+    if (!m) return;
+    m.raf = win.requestAnimationFrame(monFrame);
+    if (m.last) {
+      d = ts - m.last;
+      if (d > 500) { m.ts.length = 0; m.gaps++; }           /* the window was in the background or the computer slept: those frames say nothing about the page */
+      else { m.ts.push(ts); m.frames++; if (m.ts.length > 4000) m.ts.splice(0, 1000); }
+    }
+    m.last = ts;
+  }
+  function monTick() {
+    var m = DG.mon, now, ts, i, j, n, deltas, sorted, k, mem, cut;
+    if (!m) return;
+    if (!started || !ui || !isOpen || !groupShown("T")) { monStop("hidden"); return; }
+    now = nowMs();
+    if (now - m.t0 > MON_MAX_MS) { monStop("limit"); return; }
+    cut = now - 10000;
+    ts = m.ts;
+    i = 0;
+    while (i < ts.length && ts[i] < cut) i++;
+    if (i) ts.splice(0, i);
+    n = ts.length;
+    if (n >= 3) {
+      deltas = [];
+      for (i = 1; i < n; i++) deltas.push(ts[i] - ts[i - 1]);
+      m.avg = 1000 * (n - 1) / (ts[n - 1] - ts[0]);
+      j = n - 1;
+      while (j > 0 && ts[n - 1] - ts[j - 1] <= 1000) j--;
+      m.fps = j < n - 1 ? 1000 * (n - 1 - j) / (ts[n - 1] - ts[j]) : m.avg;
+      sorted = deltas.slice().sort(num);
+      k = Math.max(1, Math.round(sorted.length * 0.05));
+      m.low = 1000 / mean(sorted.slice(sorted.length - k));
+      m.worst = sorted[sorted.length - 1];
+    } else { m.fps = 0; m.avg = 0; m.low = 0; m.worst = 0; }
+    m.k++;
+    if (m.k % 2 === 0) { m.hist.push(Math.round(m.fps * 10) / 10); if (m.hist.length > 60) m.hist.shift(); }
+    m.ltList = m.ltList.filter(function (e) { return e.t >= now - 60000; });
+    m.long = m.ltList.length;
+    m.longMs = 0;
+    m.ltList.forEach(function (e) { m.longMs += e.d; });
+    try { mem = win.performance.memory; m.heap = mem && mem.usedJSHeapSize ? { used: mem.usedJSHeapSize, total: mem.totalJSHeapSize, limit: mem.jsHeapSizeLimit } : null; } catch (e1) { m.heap = null; }
+    if (m.k % 4 === 1) { try { m.dom = doc.getElementsByTagName("*").length; } catch (e2) { m.dom = 0; } }
+    if (m.k % 2 === 1) { m.anim = snapAnims(); DG.anim = m.anim; }
+    renderLive();
+  }
+  function monStop(why) {
+    var m = DG.mon;
+    if (!m) return;
+    DG.mon = null;
+    try { win.cancelAnimationFrame(m.raf); } catch (e) { /* gone already */ }
+    win.clearInterval(m.timer);
+    if (m.lt) { try { m.lt.disconnect(); } catch (e2) { /* gone already */ } }
+    DG.monLast = { at: Date.now(), secs: Math.round((nowMs() - m.t0) / 1000), avg: m.avg, fps: m.fps, low: m.low, worst: m.worst, long: m.long, longMs: m.longMs, gaps: m.gaps, why: why || "stop", hist: m.hist.slice(), heap: m.heap, dom: m.dom, anim: m.anim };
+    dlog("info", "монитор", "Наблюдението е спряно (" + (MON_STOP[why] || why) + "): " + (m.avg ? "средно " + fmt1(m.avg) + " к/с, най-слабите 5%: " + fmt1(m.low) + ", " : "") + "дълги задачи " + m.long);
+    if (started && ui) { try { renderLive(); } catch (e3) { /* the card is gone */ } try { statusSoon(); } catch (e4) { /* the card is gone */ } }
+  }
+
+  /* ---------------------------------------------------------------------------------------------------------------
+     The connection: the files the update uses, and one style sheet of Google Fonts, which the theme loads too. Each test is started by a button.
+     --------------------------------------------------------------------------------------------------------------- */
+  function probeLink(url, ms) {
+    return new Promise(function (resolve) {
+      var l = doc.createElement("link"), done = false, t0 = nowMs(), timer = 0;
+      function fin(res) {
+        if (done) return;
+        done = true;
+        win.clearTimeout(timer);
+        l.onload = null; l.onerror = null;
+        try { l.remove(); } catch (e) { /* gone already */ }
+        DG.netProbe = null;
+        res.ms = nowMs() - t0;
+        resolve(res);
+      }
+      DG.netProbe = function () { fin({ ok: false, why: "cancel" }); };
+      l.id = NET_ID;
+      l.rel = "stylesheet";
+      l.media = "not all";                              /* loaded, but it never applies */
+      l.referrerPolicy = "no-referrer";
+      l.onload = function () { fin({ ok: true }); };
+      l.onerror = function () { fin({ ok: false, why: "load" }); };
+      timer = win.setTimeout(function () { fin({ ok: false, why: "timeout" }); }, ms || UPD_WAIT);
+      l.href = url;
+      doc.head.appendChild(l);
+    });
+  }
+  var NET_BUSY = "върви проверка или обновяване: опитай след малко";     /* one probe of the address at a time: the update and this test use the same ways */
+  function netTheme() {
+    if (updRun) return Promise.resolve({ ok: null, ms: 0, text: NET_BUSY });
+    var u = updCleanUrl(upd.u).url, t0 = nowMs();
+    if (!u) return Promise.resolve({ ok: null, ms: 0, text: "няма зададен адрес на темата (виж „Обновяване“)" });
+    return updRemote(u, false).then(function (r) {
+      var ms = nowMs() - t0;
+      if (r.state === "ok") return { ok: true, ms: ms, text: "темата " + r.version + (r.plugin ? ", за плъгин " + r.plugin : "") + " · " + shortLink(u) };
+      if (r.state === "blind") return { ok: true, ms: ms, text: "файлът се зарежда, но Discord не ми позволява да чета версията му · " + shortLink(u) };
+      if (r.state === "nover") return { ok: false, ms: ms, text: "файлът се зарежда, но не е темата CYBERNETIC (няма --cyb-version)" };
+      return { ok: false, ms: ms, text: clip(updErrText({ why: r.state === "bad" ? r.why : r.state, text: r.why }), 150) };
+    });
+  }
+  function netCore() {
+    if (updRun) return Promise.resolve({ ok: null, ms: 0, text: NET_BUSY });
+    var t0 = nowMs();
+    return plugFetch().then(function (r) {
+      var ms = nowMs() - t0;
+      if (r.state === "ok") return { ok: true, ms: ms, version: r.version, text: "ядро " + r.version + (r.text ? ", " + kbText(r.text.length) : "") + ", контролната сума е вярна" };
+      return { ok: false, ms: ms, text: clip(plugErrText({ why: r.state === "bad" ? r.why : r.state, text: r.text }), 150) };
+    });
+  }
+  function netFonts() {
+    return probeLink("https://fonts.googleapis.com/css2?family=Rajdhani:wght@400&display=swap", 10000).then(function (r) {
+      if (r.ok) return { ok: true, ms: r.ms, text: "fonts.googleapis.com отговори" + (r.ms < 20 ? " (вероятно от кеша)" : "") };
+      if (r.why === "cancel") return { ok: null, ms: r.ms, text: "прекъснато" };
+      return { ok: false, ms: r.ms, text: r.why === "timeout" ? "няма отговор от fonts.googleapis.com" : "не се зареди (няма интернет, блокирано е от защитата на Discord или услугата не работи)" };
+    });
+  }
+  var NET_TESTS = { theme: netTheme, core: netCore, fonts: netFonts };
+  var NET_NAMES = { theme: "Файлът на темата", core: "Ядрото на плъгина в GitHub", fonts: "Шрифтове от Google" };
+  /* keys: which tests to run; resolves when they all are done. A test that is started again while it runs is the newer one's: the older answer is dropped, and only the newer one frees the button. */
+  function netRun(keys) {
+    var gen = DG.gen;
+    keys.forEach(function (k) { DG.net.busy[k] = true; });
+    renderNet();
+    return Promise.all(keys.map(function (k) {
+      var my = ++DG.net.seq[k];
+      return NET_TESTS[k]().then(function (r) { return r; }, function (e) { return { ok: false, ms: 0, text: "изключение: " + String((e && e.message) || e) }; }).then(function (r) {
+        if (!started || DG.gen !== gen || DG.net.seq[k] !== my) return r;
+        DG.net[k] = r;
+        DG.net.busy[k] = false;
+        DG.net.at = Date.now();
+        dlog(r.ok === false ? "warn" : "info", "връзка", NET_NAMES[k] + ": " + (r.ok === true ? "отговаря" : r.ok === false ? "проблем" : "пропуснато") + " · " + r.text + (r.ms ? " (" + msText(r.ms) + ")" : ""));
+        renderNet();
+        return r;
+      });
+    })).then(function (rs) { if (started && DG.gen === gen) statusSoon(); return rs; });
+  }
+
+  /* ---------------------------------------------------------------------------------------------------------------
+     "Състояние": one row for each thing that can be wrong, each with the card that explains it. lv: ok | warn | bad | na
+     --------------------------------------------------------------------------------------------------------------- */
+  var MARKS = { ok: "✓", warn: "!", bad: "✕", na: "–" };
+  /* what a collector found is kept for a while, so that opening the panel is cheap; "Провери всичко" and the buttons of the cards read again */
+  function cached(k, fn, age) {
+    var v = DG[k];
+    if (!v || !v.at || Date.now() - v.at > age) v = DG[k] = dtry(k, fn, null);
+    return v;
+  }
+  function computeStatus() {
+    var rows = [];
+    function row(id, label, fn) {
+      var done = false;
+      function set(lv, text, go) { if (done) return; done = true; rows.push({ id: id, label: label, lv: lv, text: text, go: go || "" }); }
+      try { fn(set); } catch (e) { dlog("error", "състояние", id + ": " + String((e && e.message) || e)); }
+      if (!done) rows.push({ id: id, label: label, lv: "na", text: "няма данни", go: "" });
+    }
+    row("plugin", "Плъгин", function (set) {
+      var i = plugInfo(), t = "v" + VERSION, lv = "ok", go = "";
+      if (i) {
+        t += i.src === "kept" ? " · ядро от GitHub (във файла има " + i.embedded + ")" : " · ядро от файла";
+        if (i.bad && i.bad.length) { lv = "warn"; t += " · не тръгнали версии: " + i.bad.join(", "); go = "X"; }
+        if (!i.canSwap) { lv = "warn"; t += " · Discord не пуска нов код: плъгинът се сменя на ръка"; go = go || "X"; }
+      } else t += " · без управител на ядрото";
+      set(lv, t, go);
+    });
+    row("theme", "Тема", function (set) {
+      var v = versionStatus(), links, info;
+      if (v.kind === "off") { set("bad", "не е заредена на страницата", "N"); return; }
+      if (v.kind === "old") { set("warn", "по-стара от плъгина (няма маркер за версия)", "N"); return; }
+      if (v.kind === "mismatch") { set("warn", "заредена " + v.themeVer + ", а плъгинът е " + VERSION, "R"); return; }
+      info = DG.info || (health && health.info);
+      links = themeLinks(info);
+      if (info && info.file && info.enabled && links.length) { set("warn", "включена е два пъти: като файл и като линк", "N"); return; }
+      if (info && info.file && info.version && info.version !== v.themeVer) { set("warn", "заредена " + v.themeVer + ", а файлът на диска е " + info.version + " (презареди с Ctrl+R)", "N"); return; }
+      set("ok", "заредена " + v.themeVer + " · съвпада с плъгина", "N");
+    });
+    row("hooks", "Части на темата", function (set) {
+      var k = (health && health.hooks) || scanHooks(), m = k.missing;
+      if (versionStatus().kind === "off") { set("na", "темата не е заредена", ""); return; }
+      if (m.length) set("warn", "не намирам " + m.length + ": " + m.slice(0, 3).map(function (x) { return x.label; }).join(", ") + (m.length > 3 ? " и още " + (m.length - 3) : "") + " (Discord може да е сменил имената)", "N");
+      else if (!k.chatOpen) set("ok", "приложението е на място (" + k.shell.length + " от " + k.shell.length + "); отвори текстов канал, за да проверя и чата", "N");
+      else set("ok", "на екрана са " + k.present + " от " + k.total + " части (останалите са на други екрани)", "N");
+    });
+    row("update", "Обновяване", function (set) {
+      var tn = updNewer(), pn = updPluginNewer();
+      if (tn || pn) { set("warn", "има нова версия: " + (tn ? "тема " + tn : "") + (tn && pn ? ", " : "") + (pn ? "плъгин " + pn : ""), "R"); return; }
+      if (plugRes && plugRes.kind === "err") { set("warn", "плъгинът не се обнови: " + clip(plugErrText(plugRes), 120), "R"); return; }
+      if (updRes && updRes.kind === "err") { set("warn", "последната проверка не успя: " + clip(updErrText(updRes), 120), "R"); return; }
+      if (!updCleanUrl(upd.u).url) { set("na", "няма зададен адрес на темата (виж „Обновяване“)", "R"); return; }
+      if (upd.c) set("ok", "няма нова версия · проверено " + updAgo(Date.now() - upd.c), "R");
+      else set("na", "още не е проверявано", "R");
+    });
+    row("frames", "Кадри", function (set) {
+      var cand = [], c, lv;
+      if (DG.mon && DG.mon.avg) cand.push({ fps: DG.mon.avg, at: Date.now(), src: "наблюдението на живо" });
+      if (DG.monLast && DG.monLast.avg) cand.push({ fps: DG.monLast.avg, at: DG.monLast.at, src: "наблюдението на живо" });
+      if (fpsResult && fpsResult.at && fpsResult.results && fpsResult.results.on && fpsResult.results.on.fps) cand.push({ fps: fpsResult.results.on.fps, at: fpsResult.at, src: "измерването" });
+      if (lastSample && lastSample.at && lastSample.fps) cand.push({ fps: lastSample.fps, at: lastSample.at, src: "автоматичната проба" });
+      if (!cand.length) { set("na", "още не са мерени (виж „Производителност“)", "T"); return; }
+      cand.sort(function (a, b) { return b.at - a.at; });
+      c = cand[0];
+      lv = c.fps >= 50 ? "ok" : c.fps >= 30 ? "warn" : "bad";
+      set(lv, fmt1(c.fps) + " к/с (" + c.src + ", " + updAgo(Date.now() - c.at) + ")" + (lv === "ok" ? "" : " · виж „Производителност“"), "T");
+    });
+    row("motion", "Движение", function (set) {
+      var a = DG.anim && Date.now() - DG.anim.at < 60000 ? DG.anim : (DG.anim = snapAnims()), still = liteNow() || (DG.env ? !!DG.env.flags.reduced : mqOn("prefers-reduced-motion: reduce"));
+      if (!a.ok) { set("na", "този Discord не дава списък на анимациите", ""); return; }
+      if (still && a.themeRun > 0) set("warn", (liteNow() ? "Lite е включен" : "системата иска намалено движение") + ", а " + a.themeRun + " анимации на темата още вървят", "T");
+      else set("ok", plural(a.themeRun, "анимация на темата върви", "анимации на темата вървят") + (a.themePaused ? ", " + plural(a.themePaused, "е на пауза", "са на пауза") : "") + (still ? " (очаквано: Lite или намалено движение)" : ""), "T");
+    });
+    row("styles", "Стилове", function (set) {
+      var s = cached("styles", collectStyles, 60000);
+      if (!s) { set("na", "не мога да прочета листовете със стилове", "U"); return; }
+      if (s.themeSheets > 1) set("bad", "темата е заредена " + s.themeSheets + " пъти", "U");
+      else if (s.foreign.length) set("warn", s.foreign.length + " чужд" + (s.foreign.length === 1 ? " източник сменя" : "и източника сменят") + " променливи на темата или на панела (" + s.foreign.slice(0, 2).map(function (f) { return clip(f.src, 28); }).join(", ") + ")", "U");
+      else if (s.inline.length) set("warn", s.inline.length + " променливи са сложени направо върху страницата", "U");
+      else set("ok", s.sheets + " стила на страницата, нищо не пречи на темата", "U");
+    });
+    row("env", "Среда", function (set) {
+      var e = cached("env", collectEnv, 60000), g = DG.gpu, f = featRows(), miss = f.filter(function (x) { return !x.ok; }), crit = miss.filter(function (x) { return x.crit; });
+      if (!e) { set("na", "няма данни", "V"); return; }
+      if (crit.length) set("bad", "този Discord не поддържа " + crit.map(function (x) { return x.label; }).join(", ") + ": темата ще е по-плоска или счупена", "V");
+      else if (g && g.ok && g.soft) set("warn", "графиката е софтуерна (" + clip(g.renderer, 44) + "): ще е бавно", "V");
+      else if (miss.length) set("warn", "липсва: " + miss.slice(0, 3).map(function (x) { return x.label; }).join(", ") + (miss.length > 3 ? " и още " + (miss.length - 3) : ""), "V");
+      else set("ok", hostKind() + " · Chromium " + (e.chrome || "?") + (e.electron ? " · Electron " + e.electron : "") + " · всичко нужно се поддържа", "V");
+    });
+    row("net", "Връзка", function (set) {
+      var n = DG.net, bad = [], any = false;
+      [["theme", "темата"], ["core", "плъгина"], ["fonts", "шрифтовете"]].forEach(function (t) {
+        var r = n[t[0]];
+        if (r && r.ok !== null) any = true;
+        if (r && r.ok === false) bad.push(t[1]);
+      });
+      if (!any) { set("na", "още не е проверявана (виж „Връзка“)", "W"); return; }
+      if (bad.length) set("bad", "не отговарят: " + bad.join(", "), "W");
+      else set("ok", "адресите отговарят (проверено " + updAgo(Date.now() - n.at) + ")", "W");
+    });
+    row("store", "Настройки", function (set) {
+      var s = cached("store", collectStore, 0);
+      if (!s) { set("na", "не мога да прочета запазеното", "X"); return; }
+      if (!s.has && s.why) { set("warn", "не мога да прочета запазеното (" + s.why + ")", "X"); return; }
+      if (!s.has) { set("ok", "още нищо не е запазено: всичко е по подразбиране", "X"); return; }
+      if (s.same === false) { set("warn", "запазеното не съвпада с това в паметта на плъгина", "X"); return; }
+      if (s.badValues) { set("warn", s.badValues + " запазени стойности не са валидни и се пропускат", "X"); return; }
+      set("ok", plural(s.items, "избрана настройка", "избрани настройки") + " · профили: " + (s.profiles >= 0 ? s.profiles : "примерите") + " · правила за сървъри: " + s.servers + " · график: " + s.sched, "X");
+    });
+    row("self", "Самопроверка", function (set) {
+      var t = DG.self, bad;
+      if (!t) { set("na", "още не е пускана (виж „Самопроверка“)", "Y"); return; }
+      if (t.fail) {
+        bad = t.list.filter(function (x) { return !x.ok; });
+        set("bad", t.fail + " от " + (t.pass + t.fail) + " проверки не минаха: " + bad.slice(0, 2).map(function (x) { return x.name; }).join("; "), "Y");
+      } else set("ok", "всички " + t.pass + " проверки минаха (" + Math.round(t.ms) + " мс)", "Y");
+    });
+    row("log", "Дневник", function (set) {
+      var c = logCounts();
+      if (c.error) set("warn", plural(c.error, "грешка", "грешки") + " и " + plural(c.warn, "предупреждение", "предупреждения") + " от стартирането", "Z");
+      else if (c.warn) set("warn", plural(c.warn, "предупреждение", "предупреждения") + " от стартирането", "Z");
+      else set("ok", dlogBuf.length + " събития, без грешки", "Z");
+    });
+    row("look", "Вид сега", function (set) {
+      var parts = [], s = scheme(), n = Object.keys(state).length;
+      parts.push("схема „" + s.name + "“" + (val("cyb-scheme") === 5 ? ", нюанс " + val("cyb-hue") + "°" : ""));
+      if (ovlSched && ovlSched.profile) parts.push("графикът действа");        /* not the name of the profile: the report goes to other people */
+      if (ovlServer) parts.push("правило за този сървър");
+      if (testForce) parts.push("върви тест на кадрите");
+      else if (auto.battery) parts.push("Lite заради батерията");
+      else if (auto.fps) parts.push("Lite заради ниските кадри");
+      else if (liteNow()) parts.push("Lite");
+      if (auto.idle) parts.push("украсата е на пауза (няма движение)");
+      parts.push(n ? plural(n, "настройка е сменена", "настройки са сменени") + " от теб" : "без твои промени");
+      set("ok", parts.join(" · "), "");          /* not a check: what is on right now */
+    });
+    return rows;
+  }
+  /* recount the rows and what they say about the tab: a dot while something wants attention */
+  function refreshStatus() {
+    var rows = computeStatus(), issues = 0;
+    rows.forEach(function (r) { if (r.lv === "warn" || r.lv === "bad") issues++; });
+    DG.status = rows;
+    DG.statusAt = Date.now();
+    DG.issues = issues;
+    if (ui && ui.dx && ui.dx.S) renderStatus();
+    if (ui && ui.ready) { try { updateRail(); } catch (e) { /* the rail is rebuilt with the panel */ } }
+    return rows;
+  }
+  var statusTimer = 0;
+  function statusSoon() {
+    if (statusTimer || !started) return;
+    statusTimer = win.setTimeout(function () { statusTimer = 0; if (started && ui) guard("състояние", refreshStatus)(); }, 400);
+  }
+
+  /* ---------------------------------------------------------------------------------------------------------------
+     "Провери всичко": every check that costs nothing, and the tests of the connection (about 1 MB from GitHub and Google Fonts)
+     --------------------------------------------------------------------------------------------------------------- */
+  function checkAll() {
+    var tok, gen = DG.gen;
+    if (DG.run || !started) return;
+    tok = DG.run = ++DG.token;
+    dlog("info", "диагностика", "„Провери всичко“ започна");
+    renderStatus();
+    guard("проверка на темата", runHealth)();
+    DG.env = dtry("среда", collectEnv, null);
+    DG.gpu = dtry("графика", probeGpu, null);
+    DG.styles = dtry("стилове", collectStyles, null);
+    DG.store = dtry("съхранение", collectStore, null);
+    DG.self = dtry("самопроверка", runSelfTest, null);
+    refreshInfo(true);
+    refreshStatus();
+    renderAllDiag();
+    Promise.all([runHz(), netRun(["theme", "core", "fonts"])]).then(function () {
+      var rows, bad = 0, warn = 0;
+      if (DG.run !== tok || DG.gen !== gen) return;
+      DG.run = 0;
+      if (!started) return;
+      rows = refreshStatus();
+      rows.forEach(function (r) { if (r.lv === "bad") bad++; else if (r.lv === "warn") warn++; });
+      dlog(bad ? "warn" : "info", "диагностика", "„Провери всичко“ свърши: " + plural(bad, "проблем", "проблема") + ", " + plural(warn, "предупреждение", "предупреждения"));
+      renderAllDiag();
+    });
+  }
+  /* what the host and Vencord say that cannot be had at once: the theme file and the person's Quick CSS (counts only). Not more often than every 30 s unless forced. */
+  function refreshInfo(force) {
+    if (!force && Date.now() - (DG.infoAt || 0) < 30000) return;
+    DG.infoAt = Date.now();
+    if (host.themeInfo) {
+      try {
+        Promise.resolve(host.themeInfo()).then(function (info) {
+          if (!started) return;
+          DG.info = info || null;
+          updInfo = info || updInfo;
+          renderStyles(); renderStatusIfShown();
+        }, function () { /* the host does not know the theme file */ });
+      } catch (e) { /* ignore */ }
+    }
+    if (isVencordHost()) {
+      quickCssInfo().then(function (q) { if (!started) return; DG.qcss = q; renderStyles(); }, function () { /* not readable */ });
+    }
+  }
+  function renderStatusIfShown() { if (ui && ui.dx && ui.dx.S) statusSoon(); }
+
+  /* ---------------------------------------------------------------------------------------------------------------
+     The report: everything in one text for the person to copy or save and send. No messages, no names of people, servers or channels, no pictures, no
+     Discord numbers; the addresses are cut to host and file name. Heavy readings (graphics, refresh rate, connection) appear only if they were made.
+     Each part is also what the "Копирай" button of its card gives.
+     --------------------------------------------------------------------------------------------------------------- */
+  function repKv(L, pairs) { pairs.forEach(function (p) { if (p[1] !== undefined && p[1] !== null && p[1] !== "") L.push(p[0] + ": " + p[1]); }); }
+  function repRes(r) { return r ? r.kind + (r.version ? " " + r.version : "") + (r.why ? " (" + r.why + ")" : "") : ""; }
+  var REP = {
+    status: ["Състояние", function (L) {
+      var rows = DG.status || refreshStatus();
+      rows.forEach(function (r) { L.push("[" + MARKS[r.lv] + "] " + r.label + ": " + r.text); });
+    }],
+    plugin: ["Плъгин", function (L) {
+      var i = plugInfo();
+      repKv(L, [["версия", VERSION],
+        ["ядро", i ? i.version + " " + (i.src === "kept" ? "от GitHub (във файла има " + i.embedded + ")" : "от файла") : "без управител на ядрото"],
+        ["нов код (eval)", i ? (i.canSwap ? "позволен" : "не е позволен") : ""],
+        ["не тръгнали версии", i && i.bad && i.bad.length ? i.bad.join(", ") : ""],
+        ["панел", (uiView || "-") + " (избран: " + uiPref + (uiTouched ? "" : ", по подразбиране") + ")" + (uiFail ? " · новият се счупи: " + uiFail : "")],
+        ["бутон", btn && btn.isConnected ? "на място (" + via + ")" : "липсва"],
+        ["обновяване", (upd.u ? shortLink(upd.u) : "няма адрес") + " · проверка при старт: " + (upd.a ? "да" : "не") + " · сам: " + (upd.x ? "да" : "не") + " · последна проверка: " + (upd.c ? updAgo(Date.now() - upd.c) : "никога") + " · видяна тема: " + (upd.v || "-") + " · видян плъгин: " + (upd.p || "-")],
+        ["резултат (тема)", repRes(updRes)],
+        ["резултат (плъгин)", repRes(plugRes)],
+        ["отпечатък на кода (SHA-256)", DG.self && DG.self.sig ? DG.self.sig.slice(0, 16) : ""]]);
+    }],
+    theme: ["Тема", function (L) {
+      var v = versionStatus(), k = (health && health.hooks) || scanHooks(), info = DG.info || (health && health.info);
+      repKv(L, [["на страницата", themeOn() ? (v.themeVer || "без маркер за версия") + " (" + v.kind + ")" : "не е заредена"],
+        ["списък на частите", "за тема " + HOOKS_THEME],
+        ["файл", info && info.file ? info.file + " " + (info.version || "?") + (info.enabled ? " (включен)" : " (не е включен)") : ""],
+        ["линкове", info && themeLinks(info).length ? themeLinks(info).map(shortLink).join(", ") : ""],
+        ["части на екрана", k.present + " от " + k.total + (k.missing.length ? " · липсват: " + k.missing.map(function (x) { return x.name; }).join(", ") : "")],
+        ["Lite", liteNow() ? "да" + (auto.battery ? " (батерия)" : auto.fps ? " (кадри)" : "") : "не"],
+        ["схема", scheme().name + (val("cyb-scheme") === 5 ? ", нюанс " + val("cyb-hue") : "")],
+        ["график и сървър", (ovlSched && ovlSched.profile ? "графикът действа" : "графикът не действа") + " · " + (ovlServer ? "правило за сървъра" : "без правило за сървъра")],
+        ["избрани в панела", JSON.stringify(overrides())]]);
+    }],
+    env: ["Среда", function (L) {
+      var e = cached("env", collectEnv, 60000);
+      if (!e) { L.push("няма данни"); return; }
+      repKv(L, e.app); repKv(L, e.sys); repKv(L, e.prefs);
+      if (DG.gpu && DG.gpu.ok) repKv(L, [["графика", DG.gpu.renderer + (DG.gpu.soft ? " · СОФТУЕРНА" : " · хардуерна")]]);
+      else if (DG.gpu) repKv(L, [["графика", "няма данни (" + (DG.gpu.why || "?") + ")"]]);
+      if (DG.hz && DG.hz.ok) repKv(L, [["честота на екрана", "≈ " + DG.hz.hz + " Гц"]]);
+    }],
+    support: ["Поддръжка", function (L) {
+      featRows().forEach(function (x) { L.push("[" + (x.ok ? "✓" : x.crit ? "✕" : "!") + "] " + x.label + " — " + x.use); });
+    }],
+    perf: ["Производителност", function (L) {
+      var m = DG.mon || DG.monLast, a = DG.anim || snapAnims();
+      if (fpsResult) L.push(fpsText(fpsResult).split("\n").filter(function (x, k) { return k !== 1 && x.indexOf("избрани в панела") !== 0; }).join("\n"));
+      if (lastSample) L.push("автоматична проба: " + fmt1(lastSample.fps) + " к/с, най-слабите 5%: " + fmt1(lastSample.low));
+      if (m) L.push("наблюдение на живо" + (DG.mon ? " (върви)" : " (" + (MON_STOP[m.why] || m.why) + ")") + ": средно " + fmt1(m.avg) + " к/с, най-слабите 5%: " + fmt1(m.low) + ", най-дълъг кадър " + fmt1(m.worst) + " мс, дълги задачи за 60 с: " + m.long + " (" + Math.round(m.longMs) + " мс)" + (m.heap ? ", памет на скриптовете: " + Math.round(m.heap.used / 1048576) + " от " + Math.round(m.heap.limit / 1048576) + " МБ" : "") + (m.dom ? ", елементи: " + m.dom : ""));
+      if (a.ok) {
+        L.push("анимации: " + a.total + " общо · вървят " + a.running + " · на пауза " + a.paused + " · на темата: вървят " + a.themeRun + ", на пауза " + a.themePaused + ", безкрайни " + a.themeInf);
+        if (a.by.length) L.push(a.by.slice(0, 8).map(function (r) { return r.name + " ×" + r.n + (r.paused ? " (пауза " + r.paused + ")" : ""); }).join(", "));
+      } else L.push("анимации: няма данни");
+      if (!fpsResult && !lastSample && !m) L.push("още не са правени измервания на кадрите");
+    }],
+    styles: ["Стилове", function (L) {
+      var s = cached("styles", collectStyles, 60000);
+      if (!s) { L.push("няма данни"); return; }
+      repKv(L, [["листове", s.sheets + " (непрочетими: " + s.blocked + ", изключени: " + s.off + ", @import: " + s.imports + ")" + (s.partial ? " · прегледът е частичен" : "")],
+        ["по вид", Object.keys(s.by).map(function (k) { return (KIND_NAMES[k] || k) + " " + s.by[k]; }).join(", ")],
+        ["листове с темата", String(s.themeSheets)],
+        ["чужди промени на променливите", s.foreign.length ? s.foreign.map(function (x) { return x.src + ": " + x.vars.join(" "); }).join(" | ") : "няма"],
+        ["сложени върху страницата", s.inline.length ? s.inline.join(" ") : "няма"],
+        ["шрифтове", s.fontsOk ? s.fonts.map(function (x) { return x.fam + " " + x.loaded + "/" + (x.loaded + x.unloaded + x.loading + x.error) + (x.error ? " грешки " + x.error : ""); }).join(", ") : "няма данни"]]);
+      s.list.slice(0, 20).forEach(function (r) { L.push("- " + (KIND_NAMES[r.kind] || r.kind) + (r.id ? " #" + r.id : "") + (r.href ? " " + r.href : "") + " · правила: " + (r.blocked ? "непрочетими" : r.rules) + (r.theme ? " · ТЕМАТА" : "") + (r.off ? " · изключен" : "")); });
+      if (DG.qcss) repKv(L, [["Quick CSS", DG.qcss.lines + " реда · пипа " + DG.qcss.mine + " променливи на темата" + (DG.qcss.names.length ? " (" + DG.qcss.names.join(" ") + ")" : "")]]);
+    }],
+    net: ["Връзка", function (L) {
+      var n = DG.net;
+      if (!n.at) { L.push("още не е проверявана"); return; }
+      Object.keys(NET_NAMES).forEach(function (k) { if (n[k]) L.push("[" + (n[k].ok === true ? "✓" : n[k].ok === false ? "✕" : "–") + "] " + NET_NAMES[k] + ": " + n[k].text + (n[k].ms ? " (" + msText(n[k].ms) + ")" : "")); });
+    }],
+    store: ["Настройки и съхранение", function (L) {
+      var c = cached("store", collectStore, 0);
+      if (!c) { L.push("няма данни"); return; }
+      repKv(L, [["запазено", c.has ? plural(c.keys, "ключ", "ключа") + ", ≈ " + kbText(c.bytes) + " · избрани: " + c.items + (c.badValues ? " (невалидни: " + c.badValues + ")" : "") + (c.unknownN ? " · непознати ключове: " + c.unknownN + (c.unknown.length ? " (" + c.unknown.join(", ") + ")" : "") : "") : "още нищо" + (c.why ? " (" + c.why + ")" : "")],
+        ["профили, сървъри, график", (c.profiles >= 0 ? c.profiles : "примерите") + ", " + c.servers + ", " + c.sched],
+        ["в паметта", c.mem.items + " избрани, " + c.mem.profiles + " профила, " + c.mem.servers + " сървъра, " + c.mem.sched + " правила"],
+        ["запазеното съвпада с паметта", c.same === null ? "има неизписани промени" : c.same ? "да" : "НЕ"]]);
+    }],
+    self: ["Самопроверка", function (L) {
+      var t = DG.self;
+      if (!t) { L.push("още не е пускана"); return; }
+      t.list.forEach(function (x) { L.push("[" + (x.ok ? "✓" : "✕") + "] " + x.name + (x.ok ? "" : " — " + x.detail)); });
+    }],
+    log: ["Дневник (последните 40)", function (L) {
+      var list = dlogBuf.slice(-40);
+      if (!list.length) L.push("празен");
+      list.forEach(function (x) { L.push(clockText(x.t) + " [" + x.l + "] " + x.g + ": " + x.x); });
+    }],
+    icon: ["Иконата в заглавната лента", function (L) { L.push(report()); }]
+  };
+  var REP_ORDER = ["status", "plugin", "theme", "env", "support", "perf", "styles", "net", "store", "self", "log", "icon"];
+  function sectionLines(id) {
+    var L = [];
+    try { REP[id][1](L); } catch (x) { L.push("няма данни (" + String((x && x.message) || x).slice(0, 80) + ")"); }
+    return L;
+  }
+  function sectionText(id) { return "CYBERNETIC " + VERSION + " · " + REP[id][0] + " · " + stampText(Date.now()) + "\n" + sectionLines(id).join("\n"); }
+  function buildReport() {
+    var L = [], now = new Date();
+    L.push("CYBERNETIC · диагностичен доклад");
+    L.push("плъгин " + VERSION + " · " + stampText(now.getTime()) + " (" + offsetText(now) + ") · " + hostKind());
+    L.push("Без съобщения, имена на хора, сървъри и канали, снимки и номера от Discord. Адресите са съкратени до хост и име на файл.");
+    REP_ORDER.forEach(function (id) {
+      L.push("");
+      L.push("== " + REP[id][0] + " ==");
+      sectionLines(id).forEach(function (x) { L.push(x); });
+    });
+    return L.join("\n");
+  }
+  /* the whole log, oldest first (the card shows the last 50, the report the last 40) */
+  function logText() {
+    var L = ["CYBERNETIC " + VERSION + " · дневник · " + stampText(Date.now())];
+    dlogBuf.forEach(function (x) { L.push(clockText(x.t) + " [" + x.l + "] " + x.g + ": " + x.x); });
+    if (L.length === 1) L.push("празен");
+    return L.join("\n");
+  }
+  /* the report as a file (a Blob and a link with a name): the name of the file, or "" when this Discord did not let it */
+  function saveReport(text) {
+    var name = "cybernetic-diagnostics-" + fileStamp(Date.now()) + ".txt", url = "", a;
+    try {
+      url = win.URL.createObjectURL(new win.Blob([text], { type: "text/plain;charset=utf-8" }));
+      a = doc.createElement("a");
+      a.href = url; a.download = name; a.rel = "noopener"; a.style.display = "none";
+      doc.body.appendChild(a);
+      a.click();
+      a.remove();
+      win.setTimeout(function () { try { win.URL.revokeObjectURL(url); } catch (e) { /* gone already */ } }, 4000);
+      return name;
+    } catch (e2) {
+      dlog("warn", "доклад", "Файлът не се записа: " + String((e2 && e2.message) || e2));
+      return "";
+    }
+  }
+  /* the refresh rate of the screen, from a button or from "Провери всичко" (one measurement at a time) */
+  function runHz() {
+    var gen = DG.gen;
+    if (DG.hzBusy) return Promise.resolve();
+    DG.hzBusy = true;
+    renderEnv();
+    return measureHz(1000).then(function (r) {
+      DG.hzBusy = false;
+      if (!started || DG.gen !== gen) return;
+      if (r.ok) { DG.hz = r; DG.hzWhy = ""; } else DG.hzWhy = r.why;
+      dlog(r.ok ? "info" : "warn", "екран", r.ok ? "Честотата на екрана е ≈ " + r.hz + " Гц" : "Честотата на екрана не се измери (" + r.why + ")");
+      renderEnv();
+    });
+  }
+
+  /* ---------------------------------------------------------------------------------------------------------------
+     The cards of "Диагностика": how they are built. What they show is drawn from DG by the render functions that follow (04b). A card whose render
+     throws is written to the log and the others go on: a fault in a diagnostic must never take the settings panel with it.
+     --------------------------------------------------------------------------------------------------------------- */
+  var LV_WORD = { ok: "наред", warn: "внимание", bad: "проблем", na: "няма данни" };
+  function plural(n, one, many) { return n + " " + (n === 1 ? one : many); }
+  function dxKv(rows, text) { var e = el("div", "cyb-ui-kv", text); rows.appendChild(e); return e; }
+  function dxSmall(rows, text) { var e = el("div", "cyb-ui-small", text); rows.appendChild(e); return e; }
+  function dxStat(rows) { var e = el("div", "cyb-ui-status", ""); e.setAttribute("role", "status"); rows.appendChild(e); return e; }
+  function dxBtns(rows, list) { var row = el("div", "cyb-ui-btns"); list.forEach(function (b) { row.appendChild(b); }); rows.appendChild(row); return row; }
+  function dxList(rows, cls) { var u = el("ul", "cyb-ui-ls" + (cls ? " " + cls : "")); rows.appendChild(u); return u; }
+  function dxDl(rows) { var d = el("dl", "cyb-ui-dl"); rows.appendChild(d); return d; }
+  function dxFill(dl, pairs) {
+    dl.textContent = "";
+    pairs.forEach(function (p) {
+      if (p[1] === undefined || p[1] === null || p[1] === "") return;
+      dl.appendChild(el("dt", "", p[0]));
+      dl.appendChild(el("dd", "", String(p[1])));
+    });
+  }
+  /* a folded part: <details> with a title; the box is where its content goes */
+  function dxFold(rows, title) {
+    var det = el("details", "cyb-ui-diag"), box = el("div", "cyb-ui-foldbox");
+    det.appendChild(el("summary", "", title));
+    det.appendChild(box);
+    rows.appendChild(det);
+    return { det: det, box: box };
+  }
+  function dxTable(rows, heads, cls) {
+    var t = el("table", "cyb-ui-tbl" + (cls ? " " + cls : "")), head = el("thead"), tr = el("tr"), body = el("tbody");
+    heads.forEach(function (h) { var c = el("th", "", h); c.scope = "col"; tr.appendChild(c); });
+    head.appendChild(tr); t.appendChild(head); t.appendChild(body);
+    rows.appendChild(t);
+    return { table: t, body: body };
+  }
+  /* a line of a list: a mark (✓ ! ✕ –, which says it without colour) and a text; a word for screen readers in front of the text */
+  function dxLine(list, lv, text) {
+    var li = el("li", "cyb-ui-ln lv-" + lv), m = el("span", "cyb-ui-sm", MARKS[lv] || "–"), t = el("span", "cyb-ui-lt");
+    m.setAttribute("aria-hidden", "true");
+    t.appendChild(el("span", "cyb-ui-vh", (LV_WORD[lv] || "") + ": "));
+    t.appendChild(doc.createTextNode(text));
+    li.appendChild(m); li.appendChild(t);
+    list.appendChild(li);
+    return li;
+  }
+  /* to the card of another group (the one the "Виж" button names): its category in the new panel, its fold in the old one */
+  function goGroup(key) {
+    if (!ui || !ui.groups || !ui.groups[key] || !revealGroup(key)) return;
+    win.setTimeout(function () {
+      try { if (started && ui && ui.groups[key]) ui.groups[key].scrollIntoView({ block: "start" }); } catch (e) { /* it is in view anyway */ }
+    }, 0);
+  }
+  function ltOk() {
+    try { return !!(win.PerformanceObserver && win.PerformanceObserver.supportedEntryTypes && win.PerformanceObserver.supportedEntryTypes.indexOf("longtask") !== -1); } catch (e) { return false; }
+  }
+  function mbText(n) { return n >= 10485760 ? Math.round(n / 1048576) + " МБ" : fmt1(n / 1048576) + " МБ"; }
+
+  /* ---- S: the table of states ---- */
+  function buildStatusTool(rows) {
+    var d = ui.dx.S = { sig: "" };
+    d.sum = dxStat(rows);
+    d.list = dxList(rows, "cyb-ui-sl");
+    d.run = chip("Провери всичко", guard("проверка", checkAll));
+    d.copy = copyChip("Копирай доклада", function () { return dtry("доклад", buildReport, "докладът не се получи: виж дневника"); });
+    dxBtns(rows, [d.run, d.copy]);
+    dxSmall(rows, "„Провери всичко“ пуска наведнъж проверките на темата, на средата, на стиловете, на настройките и самопроверката, мери честотата на екрана и пита адресите на обновяването (до 1 МБ от GitHub и Google). Докладът не съдържа съобщения и имена.");
+    onShown("S", function () { statusSoon(); });
+    renderStatus();
+  }
+
+  /* ---- T: the frame test (it was part of the theme check) and the live monitor with the animations ---- */
+  function buildLiveTool(rows) {
+    var d = ui.dx.T = {};
+    rows.appendChild(el("hr", "cyb-ui-hr"));
+    dxKv(rows, "Наблюдение на живо");
+    dxSmall(rows, "Следи кадрите, заетостта и паметта, докато работиш или играеш. Върви само докато гледаш тази карта и спира само след 10 минути. Нищо не се записва на диска.");
+    d.start = chip("Пусни наблюдението", guard("монитор", monStart));
+    d.stop = chip("Спри", guard("монитор", function () { monStop("stop"); }));
+    dxBtns(rows, [d.start, d.stop]);
+    d.stat = dxStat(rows);
+    d.svg = svgEl("svg", { viewBox: "0 0 240 54", "class": "cyb-ui-spark", role: "img", "aria-label": "Кадри в секунда по секунди", preserveAspectRatio: "none" });
+    d.g60 = svgEl("line", { "class": "cyb-ui-sg", x1: "0", x2: "240", y1: "0", y2: "0" });
+    d.g30 = svgEl("line", { "class": "cyb-ui-sg", x1: "0", x2: "240", y1: "0", y2: "0" });
+    d.line = svgEl("polyline", { "class": "cyb-ui-sp", points: "" });
+    d.svg.appendChild(d.g60); d.svg.appendChild(d.g30); d.svg.appendChild(d.line);
+    rows.appendChild(d.svg);
+    d.cap = dxSmall(rows, "Линията е кадрите в секунда за последната минута; пунктираните са 60 и 30.");
+    d.dl = dxDl(rows);
+    rows.appendChild(el("hr", "cyb-ui-hr"));
+    dxKv(rows, "Анимации");
+    dxSmall(rows, "Колко анимации вървят на страницата и кои са на темата (имената им започват с cyb-). При Lite или „намалено движение“ анимациите на темата трябва да са спрени.");
+    d.animBtn = chip("Преброй сега", guard("анимации", function () { DG.anim = snapAnims(); renderLive(); statusSoon(); }));
+    dxBtns(rows, [d.animBtn]);
+    d.animStat = dxStat(rows);
+    d.animTbl = dxTable(rows, ["анимация", "брой", "вървят", "пауза", "безкр."]);
+    onShown("T", function () { renderLive(); });
+    renderLive();
+  }
+
+  /* ---- U: themes and styles ---- */
+  function buildStylesTool(rows) {
+    var d = ui.dx.U = {}, f;
+    d.stat = dxStat(rows);
+    d.list = dxList(rows);
+    d.rescan = chip("Прегледай отново", guard("стилове", function () {
+      DG.styles = dtry("стилове", collectStyles, null);
+      refreshInfo(true);
+      renderStyles();
+      statusSoon();
+    }));
+    d.copy = copyChip("Копирай", function () { return sectionText("styles"); });
+    dxBtns(rows, [d.rescan, d.copy]);
+    f = dxFold(rows, "Листове със стилове на страницата");
+    d.tbl = dxTable(f.box, ["вид", "източник", "правила", "бележка"], "cyb-ui-tbl-l");
+    dxKv(rows, "Шрифтове на темата");
+    d.fonts = dxList(rows);
+    onShown("U", function () {
+      if (!DG.styles) { DG.styles = dtry("стилове", collectStyles, null); refreshInfo(); }
+      renderStyles();
+    });
+    renderStyles();
+  }
+
+  /* ---- V: environment and support ---- */
+  function buildEnvTool(rows) {
+    var d = ui.dx.V = {}, f;
+    d.stat = dxStat(rows);
+    dxKv(rows, "Discord и мод");
+    d.app = dxDl(rows);
+    dxKv(rows, "Компютър и прозорец");
+    d.sys = dxDl(rows);
+    f = dxFold(rows, "Настройки на системата, които темата уважава");
+    d.prefs = dxDl(f.box);
+    dxKv(rows, "Какво поддържа този Discord");
+    d.feat = dxList(rows);
+    dxKv(rows, "Графика и екран");
+    dxSmall(rows, "Софтуерна графика (без видеокарта) сама обяснява бавните кадри. Честотата на екрана показва колко кадъра в секунда са възможни най-много.");
+    d.gpu = dxStat(rows);
+    d.hz = dxStat(rows);
+    d.gpuBtn = chip("Провери графиката", guard("графика", function () {
+      DG.gpu = dtry("графика", probeGpu, null);
+      if (DG.gpu) dlog(DG.gpu.ok && !DG.gpu.soft ? "info" : "warn", "графика", DG.gpu.ok ? DG.gpu.renderer + (DG.gpu.soft ? " (софтуерна)" : "") : "не се чете (" + DG.gpu.why + ")");
+      renderEnv(); statusSoon();
+    }));
+    d.hzBtn = chip("Измери честотата на екрана (1 с)", guard("екран", runHz));
+    d.refresh = chip("Прочети отново", guard("среда", function () {
+      DG.env = dtry("среда", collectEnv, null);
+      refreshInfo(true);
+      renderEnv(); statusSoon();
+    }));
+    d.copy = copyChip("Копирай", function () { return sectionText("env") + "\n\n" + sectionText("support"); });
+    dxBtns(rows, [d.gpuBtn, d.hzBtn, d.refresh, d.copy]);
+    onShown("V", function () {
+      if (!DG.env) DG.env = dtry("среда", collectEnv, null);
+      renderEnv();
+    });
+    renderEnv();
+  }
+
+  /* ---- W: the connection ---- */
+  function buildNetTool(rows) {
+    var d = ui.dx.W = { rows: {} }, ul = dxList(rows, "cyb-ui-nl");
+    ul.setAttribute("aria-live", "polite");
+    Object.keys(NET_NAMES).forEach(function (k) {
+      var li = el("li", "cyb-ui-ln lv-na"), mark = el("span", "cyb-ui-sm", "–"), body = el("span", "cyb-ui-lt"), text = el("span", "cyb-ui-ld", "Още не е проверявано."),
+          b = chip("Провери", guard("връзка", function () { netRun([k]); }));
+      mark.setAttribute("aria-hidden", "true");
+      body.appendChild(el("b", "", NET_NAMES[k] + " "));
+      body.appendChild(text);
+      li.appendChild(mark); li.appendChild(body); li.appendChild(b);
+      ul.appendChild(li);
+      d.rows[k] = { li: li, mark: mark, text: text, btn: b };
+    });
+    d.all = chip("Провери всичко", guard("връзка", function () { netRun(["theme", "core", "fonts"]); }));
+    d.copy = copyChip("Копирай", function () { return sectionText("net"); });
+    dxBtns(rows, [d.all, d.copy]);
+    d.addr = dxSmall(rows, "");
+    renderNet();
+  }
+
+  /* ---- X: settings and storage ---- */
+  function buildStoreTool(rows) {
+    var d = ui.dx.X = {};
+    d.stat = dxStat(rows);
+    dxKv(rows, "Запазено на диска");
+    d.dl = dxDl(rows);
+    dxKv(rows, "Ядро на плъгина");
+    d.core = dxDl(rows);
+    d.read = chip("Прочети отново", guard("съхранение", function () { DG.store = dtry("съхранение", collectStore, null); renderStore(); statusSoon(); }));
+    d.copy = copyChip("Копирай", function () { return sectionText("store") + "\n\n" + sectionText("plugin"); });
+    dxBtns(rows, [d.read, d.copy]);
+    onShown("X", function () { DG.store = dtry("съхранение", collectStore, null); renderStore(); });
+    renderStore();
+  }
+
+  /* ---- Y: the self-test ---- */
+  function buildSelfTool(rows) {
+    var d = ui.dx.Y = {};
+    d.run = chip("Пусни проверките", guard("самопроверка", function () {
+      DG.self = dtry("самопроверка", runSelfTest, null);
+      if (DG.self) dlog(DG.self.fail ? "warn" : "info", "самопроверка", DG.self.fail ? DG.self.fail + " от " + (DG.self.pass + DG.self.fail) + " проверки не минаха" : "всички " + DG.self.pass + " проверки минаха (" + Math.round(DG.self.ms) + " мс)");
+      renderSelf(); statusSoon();
+    }));
+    d.copy = copyChip("Копирай", function () { return sectionText("self"); });
+    dxBtns(rows, [d.run, d.copy]);
+    d.stat = dxStat(rows);
+    d.list = dxList(rows);
+    d.sig = dxSmall(rows, "");
+    onShown("Y", function () { renderSelf(); });
+    renderSelf();
+  }
+
+  /* ---- Z: the log, and the report to send ---- */
+  function buildLogTool(rows) {
+    var d = ui.dx.Z = { filter: "all" }, fr = el("div", "cyb-ui-btns");
+    d.cnt = dxStat(rows);
+    fr.setAttribute("role", "group"); fr.setAttribute("aria-label", "Какво показва дневникът");
+    d.fAll = el("button", "cyb-ui-chip", "Всичко"); d.fWarn = el("button", "cyb-ui-chip", "Само предупреждения и грешки");
+    [[d.fAll, "all"], [d.fWarn, "warn"]].forEach(function (p) {
+      p[0].type = "button";
+      p[0].addEventListener("click", guard("дневник", function () { d.filter = p[1]; renderLog(); }));
+      fr.appendChild(p[0]);
+    });
+    rows.appendChild(fr);
+    d.list = el("ol", "cyb-ui-log");
+    rows.appendChild(d.list);
+    d.clear = chip("Изчисти дневника", guard("дневник", function () { dlogBuf = []; dlogLast = {}; dlog("info", "дневник", "Дневникът е изчистен"); renderLog(); statusSoon(); }));
+    d.copy = copyChip("Копирай дневника", function () { return logText(); });
+    dxBtns(rows, [d.clear, d.copy]);
+    dxSmall(rows, "Дневникът е само в паметта и изчезва при рестарт. В него има какво е правил плъгинът, не и какво пишеш в Discord.");
+
+    rows.appendChild(el("hr", "cyb-ui-hr"));
+    dxKv(rows, "Доклад за изпращане");
+    dxSmall(rows, "Събира всичко от тази категория в един текст: състояние, плъгин, тема, среда, стилове, връзка, настройки, самопроверка, дневник и иконата в заглавната лента. Без съобщения, имена на хора, сървъри и канали, снимки и номера от Discord. Адресите са съкратени.");
+    d.area = readArea("Диагностичен доклад", 12);
+    d.area.hidden = true;
+    d.make = chip("Направи доклада", guard("доклад", function () {
+      d.area.value = buildReport();
+      d.area.hidden = false;
+      setStatus(d.rep, "Готово: " + d.area.value.split("\n").length + " реда. Копирай го или го запази като файл.", "ok");
+    }));
+    d.repCopy = copyChip("Копирай доклада", function () { return d.area.value || dtry("доклад", buildReport, "докладът не се получи"); }, d.area);
+    d.save = chip("Запази като файл", guard("доклад", function () {
+      var name = saveReport(d.area.value || buildReport());
+      setStatus(d.rep, name ? "Подадох файла „" + name + "“ за запис. Ако не го намериш (папка „Изтегляния“), ползвай „Копирай доклада“." : "Този Discord не позволи запис на файл. Ползвай „Копирай доклада“.", name ? "ok" : "bad");
+    }));
+    dxBtns(rows, [d.make, d.repCopy, d.save]);
+    d.rep = dxStat(rows);
+    rows.appendChild(d.area);
+    onShown("Z", function () { renderLog(); });
+    renderLog();
+  }
+
+  /* a card of the diagnostics that does not build says so in the card and in the log; the panel and the other cards go on */
+  function safeCard(key, rows, fn) {
+    try { fn(rows); } catch (e) {
+      var m = String((e && e.message) || e);
+      if (ui && ui.dx) delete ui.dx[key];
+      dlog("error", "карта", "Картата " + key + " не се построи: " + m, "build:" + key);
+      rows.appendChild(el("div", "cyb-ui-small", "Тази част не се построи (" + clip(m, 90) + "). Останалото в панела работи; причината е записана в дневника."));
+    }
+  }
+  /* the tools of the new groups S to Z; a name that is not one of theirs is not their business */
+  function buildDiagTool(tool, rows) {
+    if (tool === "dstatus") safeCard("S", rows, buildStatusTool);
+    else if (tool === "dperf") { buildFpsPart(rows); safeCard("T", rows, buildLiveTool); }
+    else if (tool === "dstyles") safeCard("U", rows, buildStylesTool);
+    else if (tool === "denv") safeCard("V", rows, buildEnvTool);
+    else if (tool === "dnet") safeCard("W", rows, buildNetTool);
+    else if (tool === "dstore") safeCard("X", rows, buildStoreTool);
+    else if (tool === "dself") safeCard("Y", rows, buildSelfTool);
+    else if (tool === "dlog") safeCard("Z", rows, buildLogTool);
+  }
+
+  /* ---------------------------------------------------------------------------------------------------------------
+     What the cards show: each function brings one card up to date from DG (the state the collectors and the tests left). They do nothing when the card
+     is not built, and they change the DOM only where the text changed, so a button that has the focus keeps it.
+     --------------------------------------------------------------------------------------------------------------- */
+  function renderStatus() {
+    var d = ui && ui.dx && ui.dx.S, rows = DG.status, bad = 0, warn = 0, parts = [], sig;
+    if (!d) return;
+    d.run.disabled = !!DG.run;
+    setText(d.run, DG.run ? "Проверявам…" : "Провери всичко");
+    if (!rows) {
+      setStatus(d.sum, DG.run ? "Проверявам…" : "Още не е броено. Натисни „Провери всичко“.", "");
+      return;
+    }
+    rows.forEach(function (r) { if (r.lv === "bad") bad++; else if (r.lv === "warn") warn++; });
+    if (bad) parts.push(plural(bad, "проблем", "проблема"));
+    if (warn) parts.push(plural(warn, "предупреждение", "предупреждения"));
+    setStatus(d.sum, parts.length ? parts.join(" и ") + ": виж редовете с ✕ и !." : "Всичко е наред.", parts.length ? "bad" : "ok");
+    sig = rows.map(function (r) { return r.id + "|" + r.lv + "|" + r.text + "|" + r.go; }).join("\n");
+    if (sig === d.sig) return;
+    d.sig = sig;
+    d.list.textContent = "";
+    rows.forEach(function (r) {
+      var li = el("li", "cyb-ui-sr lv-" + r.lv), m = el("span", "cyb-ui-sm", MARKS[r.lv] || "–"), b = el("span", "cyb-ui-sb"), go;
+      m.setAttribute("aria-hidden", "true");
+      b.appendChild(el("span", "cyb-ui-vh", (LV_WORD[r.lv] || "") + ": "));
+      b.appendChild(el("b", "cyb-ui-sn", r.label + " "));
+      b.appendChild(doc.createTextNode(r.text));
+      li.appendChild(m); li.appendChild(b);
+      if (r.go && ui.groups[r.go]) {
+        go = chip("Виж", guard("преход", function () { goGroup(r.go); }));
+        go.className += " cyb-ui-go";
+        go.setAttribute("aria-label", "Виж: " + r.label);
+        li.appendChild(go);
+      }
+      d.list.appendChild(li);
+    });
+  }
+
+  function sparkY(v, top) { return (52 - Math.min(Math.max(v, 0), top) / top * 50).toFixed(1); }
+  function renderLive() {
+    var d = ui && ui.dx && ui.dx.T, m = DG.mon, last = DG.monLast, src = m || last, a = (m && m.anim) || DG.anim, hist = src ? src.hist : [], top = 60, hi = 0, lo = 0, pts = [], i;
+    if (!d) return;
+    d.start.hidden = !!m;
+    d.stop.hidden = !m;
+    if (m) setStatus(d.stat, m.avg ? "Върви: " + fmt1(m.fps) + " к/с сега, " + fmt1(m.avg) + " средно за последните 10 с." : "Върви. Събирам кадри…", "");
+    else if (last) setStatus(d.stat, last.avg ? "Спряно (" + (MON_STOP[last.why] || last.why) + ", " + updAgo(Date.now() - last.at) + "). Средно " + fmt1(last.avg) + " к/с за последните 10 с." : "Спряно (" + (MON_STOP[last.why] || last.why) + ") преди да събере кадри.", "");
+    else setStatus(d.stat, "Още не е пускано.", "");
+    dxFill(d.dl, src && src.avg ? [
+      ["Кадри сега / средно (10 с)", fmt1(src.fps) + " / " + fmt1(src.avg) + " к/с"],
+      ["Най-слабите 5% от кадрите", fmt1(src.low) + " к/с"],
+      ["Най-дълъг кадър", fmt1(src.worst) + " мс (при 60 к/с кадърът е 16.7 мс)"],
+      ["Дълги задачи за последната минута", ltOk() ? src.long + (src.long ? " (общо " + Math.round(src.longMs) + " мс)" : " — нищо не е блокирало страницата") : "този Discord не ги отчита"],
+      ["Памет на скриптовете", src.heap ? mbText(src.heap.used) + " от " + mbText(src.heap.limit) : "този Discord не я дава"],
+      ["Елементи в страницата", src.dom ? String(src.dom) : ""]
+    ] : []);
+    for (i = 0; i < hist.length; i++) { if (hist[i] > hi) hi = hist[i]; if (!i || hist[i] < lo) lo = hist[i]; }
+    if (hi > 60) top = Math.ceil(hi / 30) * 30;
+    for (i = 0; i < hist.length; i++) pts.push((i * 240 / 59).toFixed(1) + "," + sparkY(hist[i], top));
+    d.line.setAttribute("points", hist.length > 1 ? pts.join(" ") : "");
+    d.g60.setAttribute("y1", sparkY(60, top)); d.g60.setAttribute("y2", sparkY(60, top));
+    d.g30.setAttribute("y1", sparkY(30, top)); d.g30.setAttribute("y2", sparkY(30, top));
+    d.svg.setAttribute("aria-label", hist.length > 1 ? "Кадри в секунда за последните " + hist.length + " секунди: от " + fmt1(lo) + " до " + fmt1(hi) : "Още няма данни за кадрите");
+    if (hist.length) d.svg.removeAttribute("hidden"); else d.svg.setAttribute("hidden", "");        /* an SVG element has no .hidden: the attribute is what the panel's rule reads */
+    d.cap.hidden = !hist.length;
+
+    if (!a) setStatus(d.animStat, "Още не е броено: натисни „Преброй сега“.", "");
+    else if (!a.ok) setStatus(d.animStat, "Този Discord не дава списък на анимациите.", "bad");
+    else setStatus(d.animStat, a.total + " анимации на страницата: вървят " + a.running + ", на пауза " + a.paused + ". На темата: вървят " + a.themeRun + " (безкрайни: " + a.themeInfRun + "), на пауза " + a.themePaused + ". Преходи: " + a.trans + ", други: " + a.other + ".", "");
+    d.animTbl.body.textContent = "";
+    (a && a.ok ? a.by : []).slice(0, 16).forEach(function (r) {
+      var tr = el("tr"), th = el("th", "", r.name);
+      th.scope = "row";
+      tr.appendChild(th);
+      tr.appendChild(el("td", "", String(r.n)));
+      tr.appendChild(el("td", "", String(r.run)));
+      tr.appendChild(el("td", "", String(r.paused)));
+      tr.appendChild(el("td", "", r.inf ? "∞" : ""));
+      d.animTbl.body.appendChild(tr);
+    });
+    d.animTbl.table.hidden = !(a && a.ok && a.by.length);
+  }
+
+  function renderStyles() {
+    var d = ui && ui.dx && ui.dx.U, s = DG.styles, info, q = DG.qcss, links, finds = [], probs = 0;
+    if (!d) return;
+    d.list.textContent = "";
+    d.tbl.body.textContent = "";
+    d.fonts.textContent = "";
+    if (!s) { setStatus(d.stat, "Още не е прегледано. Натисни „Прегледай отново“.", ""); return; }
+    info = DG.info || (health && health.info);
+    links = themeLinks(info);
+    setStatus(d.stat, s.sheets + " листа със стилове · " + (!s.themeSheets && s.blocked && themeOn() ? "листът на темата не се чете" : "темата е заредена " + s.themeSheets + (s.themeSheets === 1 ? " път" : " пъти")) + " · прегледано за " + msText(s.ms), s.themeSheets > 1 ? "bad" : "");
+    if (s.themeSheets > 1) finds.push(["bad", "Темата е заредена " + s.themeSheets + " пъти: с файл и с линк, или два файла. Остави само един източник."]);
+    if (themeOn() && s.themeSheets === 0) finds.push(["warn", s.blocked ? "Темата работи, но не мога да прочета листа ѝ (" + plural(s.blocked, "лист е непрочетим", "листа са непрочетими") + "): не мога да проверя дали нещо ѝ пречи." : "Темата работи, но не намирам листа ѝ."]);
+    s.foreign.forEach(function (f) {
+      finds.push(["warn", "„" + f.src + "“ (" + (KIND_NAMES[f.kind] || f.kind) + ") сменя променливи на темата или на панела: " + f.vars.join(", ") + (f.n > f.vars.length ? " и още " + (f.n - f.vars.length) : "") + (f.important ? " (" + f.important + " с !important)" : "") + ". Настройките на панела може да не го надвият."]);
+    });
+    if (s.inline.length) finds.push(["warn", "Върху самата страница има сложени променливи на темата (" + s.inline.join(", ") + "): плъгинът не го прави, значи е друг плъгин или скрипт."]);
+    if (info && info.file) finds.push([info.enabled ? "ok" : "warn", "Файл на темата: " + info.file + (info.version ? " " + info.version : "") + (info.enabled ? " (включен)" : " (има го в папката, но не е включен)")]);
+    links.forEach(function (u) { finds.push([pageLink(u) ? "bad" : "ok", "Линк в Online Themes: " + shortLink(u) + (pageLink(u) ? " — това е страница в GitHub, не самият файл (трябва „Raw“)" : "")]); });
+    if (info && info.file && info.enabled && links.length) finds.push(["bad", "Темата е включена два пъти: като файл и като линк. Остави само единия."]);
+    if (q) finds.push([q.mine ? "warn" : "ok", "Quick CSS: " + plural(q.lines, "ред", "реда") + (q.mine ? ", пипа " + plural(q.mine, "променлива на темата", "променливи на темата") + " (" + q.names.join(", ") + ")" : ", не пипа променливите на темата")]);
+    if (s.blocked) finds.push(["na", plural(s.blocked, "лист не може да се чете", "листа не могат да се четат") + " (чужд адрес без разрешение): не виждам какво правят."]);
+    if (s.partial) finds.push(["na", "Прегледът е частичен: има твърде много правила."]);
+    finds.forEach(function (f) { if (f[0] === "warn" || f[0] === "bad") probs++; });
+    if (!probs) dxLine(d.list, "ok", "Нищо не пречи на темата.");
+    finds.forEach(function (f) { dxLine(d.list, f[0], f[1]); });
+
+    s.list.forEach(function (r) {
+      var tr = el("tr"), notes = [];
+      if (r.theme) notes.push("ТЕМАТА");
+      if (r.off) notes.push("изключен");
+      if (r.blocked) notes.push("непрочетим");
+      if (r.imp) notes.push("от @import");
+      tr.appendChild(el("td", "", KIND_NAMES[r.kind] || r.kind));
+      tr.appendChild(el("td", "", r.id ? "#" + r.id : r.href || "—"));
+      tr.appendChild(el("td", "", r.blocked ? "—" : String(r.rules)));
+      tr.appendChild(el("td", "", notes.join(", ")));
+      d.tbl.body.appendChild(tr);
+    });
+    if (!s.fontsOk) dxLine(d.fonts, "na", "Този Discord не дава списък на шрифтовете.");
+    else s.fonts.forEach(function (f) {
+      var tot = f.loaded + f.unloaded + f.loading + f.error;
+      if (!tot) dxLine(d.fonts, "na", f.fam + ": няма заявен шрифт (още не е нужен или не е стигнал до страницата)");
+      else if (f.error) dxLine(d.fonts, "bad", f.fam + ": " + f.error + " от " + tot + " не се заредиха (няма връзка с Google Fonts или са блокирани). Темата ползва шрифт на системата.");
+      else if (f.loading) dxLine(d.fonts, "warn", f.fam + ": още се зарежда (" + f.loading + " от " + tot + ")");
+      else if (f.loaded) dxLine(d.fonts, "ok", f.fam + ": заредени " + f.loaded + " от " + tot + " (останалите още не са нужни)");
+      else dxLine(d.fonts, "na", f.fam + ": заявен, но още не е нужен на този екран");
+    });
+  }
+
+  function hzWhyText(w) { return w === "background" ? "прозорецът е на заден план" : w === "few" ? "кадрите бяха твърде малко (прозорецът на заден план ли е?)" : w === "cancel" ? "прекъснато" : String(w || "?"); }
+  function renderEnv() {
+    var d = ui && ui.dx && ui.dx.V, e = DG.env, g = DG.gpu;
+    if (!d) return;
+    if (e) {
+      dxFill(d.app, e.app); dxFill(d.sys, e.sys); dxFill(d.prefs, e.prefs);
+      setStatus(d.stat, "Прочетено " + updAgo(Date.now() - e.at) + ".", "");
+    } else {
+      d.app.textContent = ""; d.sys.textContent = ""; d.prefs.textContent = "";
+      setStatus(d.stat, "Още не е прочетено. Натисни „Прочети отново“.", "");
+    }
+    d.feat.textContent = "";
+    featRows().forEach(function (x) { dxLine(d.feat, x.ok ? "ok" : x.crit ? "bad" : "warn", x.label + " — " + x.use + (x.ok ? "" : " (липсва)")); });
+    if (!g) setStatus(d.gpu, "Графика: още не е проверена.", "");
+    else if (g.ok) setStatus(d.gpu, "Графика: " + g.renderer + (g.soft ? " — СОФТУЕРНА: няма видеокарта, ще е бавно." : " — хардуерна."), g.soft ? "bad" : "ok");
+    else setStatus(d.gpu, "Графика: не се чете (" + (g.why || "?") + ").", "bad");
+    if (DG.hzBusy) setStatus(d.hz, "Честота на екрана: мери се…", "");
+    else if (DG.hz) setStatus(d.hz, "Честота на екрана: ≈ " + DG.hz.hz + " Гц (измерено " + updAgo(Date.now() - DG.hz.at) + ").", "");
+    else if (DG.hzWhy) setStatus(d.hz, "Честота на екрана: не се измери — " + hzWhyText(DG.hzWhy) + ".", "bad");
+    else setStatus(d.hz, "Честота на екрана: още не е измерена.", "");
+    d.hzBtn.disabled = !!DG.hzBusy;
+  }
+
+  function renderNet() {
+    var d = ui && ui.dx && ui.dx.W, busyAny = false;
+    if (!d) return;
+    Object.keys(NET_NAMES).forEach(function (k) {
+      var row = d.rows[k], r = DG.net[k], busy = !!(DG.net.busy && DG.net.busy[k]), lv = busy || !r ? "na" : r.ok === true ? "ok" : r.ok === false ? "bad" : "na", cn = "cyb-ui-ln lv-" + lv;
+      if (busy) busyAny = true;
+      if (row.li.className !== cn) row.li.className = cn;
+      setText(row.mark, busy ? "…" : MARKS[lv]);
+      setText(row.text, busy ? "Проверявам…" : !r ? "Още не е проверявано." : r.text + (r.ms ? " (" + msText(r.ms) + ")" : ""));
+      row.btn.disabled = busy;
+    });
+    d.all.disabled = busyAny;
+    setText(d.addr, "Адрес на обновяването: " + (upd.u ? shortLink(upd.u) : "не е зададен") + " · ядро: " + shortLink(PLUG_URL) + (DG.net.at ? " · последна проверка " + updAgo(Date.now() - DG.net.at) : ""));
+  }
+
+  function renderStore() {
+    var d = ui && ui.dx && ui.dx.X, c = DG.store, i = plugInfo();
+    if (!d) return;
+    if (!c) { setStatus(d.stat, "Още не е прочетено.", ""); d.dl.textContent = ""; }
+    else {
+      if (!c.has && c.why) setStatus(d.stat, "Не мога да прочета запазеното (" + c.why + ").", "bad");
+      else if (!c.has) setStatus(d.stat, "Още нищо не е запазено: всичко е по подразбиране.", "ok");
+      else if (c.same === false) setStatus(d.stat, "Запазеното на диска не съвпада с това, което плъгинът държи в паметта.", "bad");
+      else if (c.badValues) setStatus(d.stat, c.badValues + " запазени стойности не са валидни и се пропускат.", "bad");
+      else setStatus(d.stat, "Запазеното е в ред.", "ok");
+      dxFill(d.dl, c.has ? [
+        ["Запазено", plural(c.keys, "ключ", "ключа") + ", ≈ " + kbText(c.bytes)],
+        ["Избрани настройки", c.items + (c.badValues ? " (невалидни: " + c.badValues + ")" : "")],
+        ["Непознати ключове", c.unknownN ? c.unknownN + (c.unknown.length ? " (" + c.unknown.join(", ") + ")" : "") : "няма"],
+        ["Профили", c.profiles >= 0 ? String(c.profiles) : "още не са пипани: важат примерите"],
+        ["Правила за сървъри", String(c.servers)],
+        ["График", c.sched + " правила"],
+        ["Адрес за обновяване", c.hasUpd ? "запазен" : "няма"],
+        ["Избран панел", c.ui === "new" ? "нов" : c.ui === "classic" ? "класически" : "не е избиран"],
+        ["Съвпада с паметта", c.same === null ? "има още неизписани промени" : c.same ? "да" : "НЕ"]
+      ] : [["Запазено", "нищо"], ["В паметта", c.mem.items + " избрани, " + c.mem.profiles + " профила, " + c.mem.servers + " сървъра, " + c.mem.sched + " правила"]]);
+    }
+    dxFill(d.core, i ? [
+      ["Работи ядро", i.version + (i.src === "kept" ? " (свалено от GitHub)" : " (от файла на плъгина)")],
+      ["Във файла на плъгина", i.embedded],
+      ["Запазено от GitHub", i.kept || "няма"],
+      ["Нов код (eval)", i.canSwap ? "позволен" : "не е позволен: плъгинът се сменя на ръка"],
+      ["Не тръгнали версии", i.bad && i.bad.length ? i.bad.join(", ") : "няма"],
+      ["Интерфейс на ядрото", String(i.api)]
+    ] : [["Управител на ядрото", "няма: плъгинът е пуснат без него"]]);
+  }
+
+  function renderSelf() {
+    var d = ui && ui.dx && ui.dx.Y, t = DG.self;
+    if (!d) return;
+    d.list.textContent = "";
+    if (!t) { setStatus(d.stat, "Още не е пускана. Натисни „Пусни проверките“ (отнема под секунда).", ""); setText(d.sig, ""); return; }
+    setStatus(d.stat, t.fail ? t.fail + " от " + (t.pass + t.fail) + " проверки не минаха." : "Всички " + t.pass + " проверки минаха (" + Math.round(t.ms) + " мс).", t.fail ? "bad" : "ok");
+    t.list.forEach(function (x) { dxLine(d.list, x.ok ? "ok" : "bad", x.name + (x.ok ? "" : " — " + x.detail)); });
+    setText(d.sig, t.sig ? "Отпечатък на кода, който работи сега: " + t.sig.slice(0, 16) + ". При една и съща версия на ядрото трябва да е същият на всеки компютър." : "");
+  }
+
+  function renderLog() {
+    var d = ui && ui.dx && ui.dx.Z, c = logCounts(), shown = 0, i, e, li;
+    if (!d) return;
+    setStatus(d.cnt, plural(dlogBuf.length, "събитие", "събития") + ": " + plural(c.error, "грешка", "грешки") + ", " + plural(c.warn, "предупреждение", "предупреждения") + ".", c.error || c.warn ? "bad" : "");
+    d.fAll.setAttribute("aria-pressed", d.filter === "all" ? "true" : "false");
+    d.fWarn.setAttribute("aria-pressed", d.filter === "warn" ? "true" : "false");
+    d.list.textContent = "";
+    for (i = dlogBuf.length - 1; i >= 0 && shown < 50; i--) {
+      e = dlogBuf[i];
+      if (d.filter === "warn" && e.l === "info") continue;
+      li = el("li", "cyb-ui-lg lg-" + e.l);
+      li.appendChild(el("span", "cyb-ui-lgt", clockText(e.t)));
+      li.appendChild(el("span", "cyb-ui-lgg", e.g));
+      li.appendChild(el("span", "cyb-ui-lgx", (e.l === "error" ? "✕ " : e.l === "warn" ? "! " : "") + e.x));
+      d.list.appendChild(li);
+      shown++;
+    }
+    if (!shown) d.list.appendChild(el("li", "cyb-ui-lg0", d.filter === "warn" ? "Няма предупреждения и грешки." : "Дневникът е празен."));
+  }
+
+  function renderAllDiag() {
+    [renderStatus, renderLive, renderStyles, renderEnv, renderNet, renderStore, renderSelf, renderLog].forEach(function (fn) {
+      try { fn(); } catch (e) { dlog("error", "карта", fn.name + ": " + String((e && e.message) || e), "render:" + fn.name); }
+    });
+  }
+
+  /* ---------------------------------------------------------------------------------------------------------------
+     How the diagnostics live with the plugin: they start with it, notice what changes by itself (the theme going away, the button moving, an error of the
+     plugin's own code), and stop with it, leaving no timer and no listener behind.
+     --------------------------------------------------------------------------------------------------------------- */
+  function baseName(u) { return String(u || "").replace(/[?#].*$/, "").split(/[\/\\]/).pop(); }
+  /* an error that the page throws counts only if it is in this plugin's code (its file or its stack says so): Discord's and the other plugins' own are not ours to log */
+  function onDiagError(ev) {
+    var f = "", st = "", m = "";
+    try { f = String(ev.filename || ""); st = String((ev.error && ev.error.stack) || ""); m = String(ev.message || (ev.error && ev.error.message) || ""); } catch (e) { return; }
+    if (!/cybernetic/i.test(f + " " + st)) return;
+    dlog("error", "изключение", clip(m, 160) + (f ? " · " + baseName(f) : ""), "err:" + m);
+  }
+  function onDiagReject(ev) {
+    var r = null, m = "", st = "";
+    try { r = ev.reason; m = String((r && r.message) || r || ""); st = String((r && r.stack) || ""); } catch (e) { return; }
+    if (!/cybernetic/i.test(m + " " + st)) return;
+    dlog("error", "обещание", clip(m, 160), "rej:" + m);
+  }
+  function diagStart() {
+    try {
+      win.addEventListener("error", onDiagError);
+      win.addEventListener("unhandledrejection", onDiagReject);
+      DG.errOn = true;
+    } catch (e) { DG.errOn = false; }
+    DW.theme = null; DW.ver = ""; DW.via = null;
+    dlog("info", "старт", "Плъгин " + VERSION + " · " + hostKind() + " · панел: " + uiPref);
+  }
+  /* once a second, from ensure(): what changed by itself since the last look */
+  function diagWatch() {
+    var on = !!themeOn(), ver = on ? String(themeVersion() || "") : "", where = btn && btn.isConnected ? via + (floating ? " (плаващ)" : "") : "липсва";
+    if (DW.theme === null) dlog(on ? "info" : "warn", "тема", on ? "Темата е заредена" + (ver ? " (" + ver + ")" : "") : "Темата не е заредена");
+    else if (on !== DW.theme) dlog(on ? "info" : "warn", "тема", on ? "Темата се зареди" + (ver ? " (" + ver + ")" : "") : "Темата изчезна от страницата");
+    else if (on && ver !== DW.ver) dlog("info", "тема", "Версията на темата е " + (ver || "без маркер") + " (беше " + (DW.ver || "без маркер") + ")");
+    DW.theme = on; DW.ver = ver;
+    if (where === "липсва" && Date.now() - startedAt < 4000) return;       /* the first seconds: the title bar may still be building */
+    if (DW.via !== where) {
+      dlog(where === "липсва" ? "warn" : "info", "бутон", "Бутонът: " + (where === "липсва" ? "няма го в заглавната лента" : "на място (" + where + ")"));
+      DW.via = where;
+    }
+  }
+  function diagOnOpen() {
+    if (!ui) return;
+    later(350, refreshStatus);                 /* after the panel is on the screen: the rows of "Състояние" and the dot on the tab */
+    refreshInfo();
+  }
+  function diagOnClose() { if (DG.mon) monStop("close"); }
+  function diagStop() {
+    DG.gen++;
+    if (DG.mon) monStop("gone");
+    if (DG.hzCancel) { try { DG.hzCancel(); } catch (e) { /* gone already */ } }
+    if (DG.netProbe) { try { DG.netProbe(); } catch (e2) { /* gone already */ } }
+    clearLater();
+    win.clearTimeout(statusTimer); statusTimer = 0;
+    win.clearTimeout(dlogTimer); dlogTimer = 0;
+    try {
+      win.removeEventListener("error", onDiagError);
+      win.removeEventListener("unhandledrejection", onDiagReject);
+    } catch (e3) { /* gone already */ }
+    DG.errOn = false;
+    DG.run = 0; DG.status = null; DG.statusAt = 0; DG.issues = 0; DG.hzBusy = false; DG.hzWhy = ""; DG.infoAt = 0;
+    DG.env = null; DG.gpu = null; DG.hz = null; DG.styles = null; DG.store = null; DG.self = null; DG.info = null; DG.qcss = null; DG.anim = null;
+    DG.net.theme = null; DG.net.core = null; DG.net.fonts = null; DG.net.at = 0; DG.net.busy = {};
+    DW.theme = null; DW.ver = ""; DW.via = null;
+    dlog("info", "стоп", "Плъгинът спря");
+  }
+
+  /* ---------------------------------------------------------------------------------------------------------------
+     The look of the cards of "Диагностика" (both panels, so under #panel only). A state is said by a mark (✓ ! ✕ –) and a word for screen readers, not
+     by colour alone; nothing moves.
+     --------------------------------------------------------------------------------------------------------------- */
+  function cssDiag(out, P, MONO) {
+    var OK = "var(--cyb-online,#B6FF3C)", BAD = "var(--cyb-danger,#FF3B5C)";
+    function r(sel, body) { out.push(sel + "{" + body + "}"); }
+    r(P + " .cyb-ui-ls", "display:grid;gap:4px;margin:6px 0;padding:0;list-style:none");
+    r(P + " .cyb-ui-sr," + P + " .cyb-ui-ln", "display:grid;grid-template-columns:18px minmax(0,1fr) auto;align-items:start;gap:2px 8px;padding:6px 8px;border:1px solid var(--c-line);border-radius:3px;font-size:13px;line-height:1.35");
+    r(P + " .cyb-ui-sr.lv-ok," + P + " .cyb-ui-ln.lv-ok", "border-color:color-mix(in srgb," + OK + " 45%,transparent)");
+    r(P + " .cyb-ui-sr.lv-warn," + P + " .cyb-ui-ln.lv-warn", "border-color:var(--c-warn);background:color-mix(in srgb,var(--c-warn) 10%,var(--c-panel))");
+    r(P + " .cyb-ui-sr.lv-bad," + P + " .cyb-ui-ln.lv-bad", "border-color:" + BAD + ";background:color-mix(in srgb," + BAD + " 11%,var(--c-panel))");
+    r(P + " .cyb-ui-sm", "font:700 14px/1.25 " + MONO + ";text-align:center");
+    r(P + " .lv-ok>.cyb-ui-sm", "color:" + OK);
+    r(P + " .lv-warn>.cyb-ui-sm", "color:var(--c-warn)");
+    r(P + " .lv-bad>.cyb-ui-sm", "color:" + BAD);
+    r(P + " .lv-na>.cyb-ui-sm", "color:var(--c-dim)");
+    r(P + " .cyb-ui-sb," + P + " .cyb-ui-lt", "min-width:0;overflow-wrap:anywhere");
+    r(P + " .cyb-ui-sn", "color:var(--c-strong)");
+    r(P + " .cyb-ui-ld", "color:var(--c-dim)");
+    r(P + " .cyb-ui-go," + P + " .cyb-ui-nl .cyb-ui-chip", "align-self:center;padding:2px 9px;font-size:12px");
+    r(P + " .cyb-ui-vh", "position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap");
+    r(P + " .cyb-ui-dl", "display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:3px 12px;margin:6px 0;font-size:13px;line-height:1.35");
+    r(P + " .cyb-ui-dl dt", "margin:0;color:var(--c-dim)");
+    r(P + " .cyb-ui-dl dd", "margin:0;overflow-wrap:anywhere;color:var(--c-text)");
+    r(P + " .cyb-ui-spark", "display:block;width:100%;height:54px;margin:8px 0 2px;border:1px solid var(--c-line);border-radius:3px;background:var(--c-void)");
+    r(P + " .cyb-ui-sp", "fill:none;stroke:var(--c-cyan);stroke-width:1.6;stroke-linejoin:round;vector-effect:non-scaling-stroke");
+    r(P + " .cyb-ui-sg", "stroke:var(--c-line2);stroke-width:1;stroke-dasharray:3 3;vector-effect:non-scaling-stroke");
+    r(P + " .cyb-ui-tbl-l th," + P + " .cyb-ui-tbl-l td", "text-align:left;font-family:inherit;overflow-wrap:anywhere");
+    r(P + " .cyb-ui-log", "display:grid;gap:2px;max-height:280px;margin:8px 0;padding:6px;overflow-y:auto;list-style:none;border:1px solid var(--c-line);border-radius:3px;background:var(--c-void);font:500 12px/1.35 " + MONO);
+    r(P + " .cyb-ui-lg", "display:grid;grid-template-columns:62px 78px minmax(0,1fr);gap:0 8px;padding:2px;color:var(--c-text)");
+    r(P + " .cyb-ui-lg0", "padding:4px 2px;color:var(--c-dim)");
+    r(P + " .cyb-ui-lgt", "color:var(--c-dim)");
+    r(P + " .cyb-ui-lgg", "overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--c-cyan)");
+    r(P + " .cyb-ui-lgx", "min-width:0;overflow-wrap:anywhere");
+    r(P + " .lg-warn .cyb-ui-lgx", "color:var(--c-warn)");
+    r(P + " .lg-error .cyb-ui-lgx", "color:" + BAD);
+    r(P + ".cyb-ui-v2 .cyb-ui-dot.cyb-ui-dotw", "background:var(--c-warn)");              /* the dot on the tab of "Диагностика": something wants attention */
+  }
+
+  /* which of the groups A-Z each category holds (every group is in exactly one). cap = a caption above the category in the list. */
   var CATS = [
     { id: "home", title: "Начало", sub: "Бързи превключватели, готови комбинации, профили и какво си променил.", icon: "home", groups: [] },
     { id: "colour", cap: "Изглед", title: "Цветове", sub: "Цветова схема, нюанс и цветовете на линиите.", icon: "colour", groups: ["A", "H"] },
@@ -4310,7 +6109,7 @@ function createCyberneticSettings(host) {
     { id: "atmos", title: "Атмосфера", sub: "Слоеве върху целия прозорец: растер, решетка, мъглявина, курсор.", icon: "layers", groups: ["F"] },
     { id: "perf", title: "Производителност", sub: "Lite режим, движение на линиите и автоматично пестене.", icon: "bolt", groups: ["B", "Q"] },
     { id: "profiles", cap: "Управление", title: "Профили и правила", sub: "Снимки на настройките, схема за всеки сървър и график.", icon: "user", groups: ["L", "M"] },
-    { id: "tools", title: "Инструменти", sub: "Проверка на темата, покажи елемент, обиколка на екраните, диагностика.", icon: "target", groups: ["N", "O", "P"] },
+    { id: "diag", title: "Диагностика", sub: "Състояние, кадри, стилове, среда, връзка, самопроверка, дневник и доклад за изпращане, и инструментите: проверка на темата, покажи елемент, обиколка на екраните.", icon: "pulse", groups: ["S", "N", "T", "U", "V", "W", "X", "Y", "O", "P", "Z"] },
     { id: "update", title: "Обновяване", sub: "Нова версия на темата и на плъгина с един бутон, без ръчно теглене.", icon: "up", groups: ["R"] }
   ];
   /* a group's title inside its category, where the old title would repeat the category's name or say too little */
@@ -4344,10 +6143,18 @@ function createCyberneticSettings(host) {
   var TOOL_KW = {
     L: "профили профил запази приложи презапиши изтрий пренос износ внос експорт импорт копирай друг компютър текст игра стрийм нощ спокойно",
     M: "сървър сървъри график правило час нощ схема по сървър време",
-    N: "проверка тема версия кадри fps измерване тест здраве диагностика плъгин",
-    O: "елемент покажи избери селектор правило css рамка сянка контур скелет инспектор",
-    P: "обиколка екрани снимки f8 записване структура",
-    R: "обнови обновяване версия github адрес линк файл плъгин проверка raw нова"
+    N: "проверка тема версия части елементи здраве диагностика плъгин класове селектори",
+    O: "елемент покажи избери селектор правило css рамка сянка контур скелет инспектор диагностика",
+    P: "обиколка екрани снимки f8 записване структура диагностика",
+    R: "обнови обновяване версия github адрес линк файл плъгин проверка raw нова",
+    S: "състояние проверка всичко таблица диагностика проблем наред грешка предупреждение общо здраве",
+    T: "кадри fps измерване тест производителност монитор анимации памет натоварване лаг бавно живо наблюдение диагностика",
+    U: "стилове теми листове други теми конфликт променливи шрифтове quick css vencord betterdiscord диагностика",
+    V: "среда съвместимост версии discord electron chromium windows графика gpu видеокарта честота екран hz херц поддръжка диагностика",
+    W: "връзка интернет адрес github raw шрифтове google мрежа тест диагностика",
+    X: "настройки съхранение запазено памет профили данни хранилище диагностика",
+    Y: "самопроверка тест контролна сума sha проверки плъгин диагностика",
+    Z: "дневник доклад журнал лог грешки изпрати копирай запази файл диагностика report"
   };
   var GBY = {}, GROUP_OF = {}, CAT_OF = {}, CATBY = {};
   GROUPS.forEach(function (g) { GBY[g.key] = g; g.items.forEach(function (it) { GROUP_OF[it.id] = g.key; }); });
@@ -4366,6 +6173,7 @@ function createCyberneticSettings(host) {
     user: ["M12 4a4 4 0 1 0 0 8a4 4 0 0 0 0-8z", "M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"],
     target: ["M12 5a7 7 0 1 0 0 14a7 7 0 0 0 0-14z", "M12 2v4", "M12 18v4", "M2 12h4", "M18 12h4"],
     up: ["M12 19V7", "M6 12l6-6 6 6", "M5 21h14"],
+    pulse: ["M3 12h4l2-6 4 12 2-6h6"],
     search: ["M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14z", "M16.5 16.5L21 21"]
   };
   function catIcon(name) {
@@ -4383,13 +6191,13 @@ function createCyberneticSettings(host) {
     return c ? "„" + c.title + "“" : "група " + key;
   }
   function cardTitleOf(g) { return CARD_TITLES[g.key] || g.title; }
-  function noteTextOf(g) { return String(g.note || "").replace(/в група ([A-R])/g, function (m, k) { return "в " + placeOf(k); }); }
+  function noteTextOf(g) { return String(g.note || "").replace(/в група ([A-Z])/g, function (m, k) { return "в " + placeOf(k); }); }
   function itemTitle(it) { return it.kind === "scheme" ? "Цветова схема" : it.title; }
 
   /* ---- the registry of controls, which updateUi() goes through: the same for both panels ---- */
   function newUi() {
     return { switches: {}, ranges: {}, colours: {}, rows: {}, schemes: {}, presets: {}, groups: {}, choices: {}, locks: {}, profRow: null, prof: null, rules: null, warn: null, verWarn: null, lite: null, health: null, fps: null, pick: null, skel: null, tour: null, auto: null, upd: null, updNote: null,
-      shown: {}, diag: null, viewBtn: null, failNote: null,
+      shown: {}, dx: {}, diag: null, viewBtn: null, failNote: null,
       cats: {}, tabs: {}, itemEl: {}, quick: [], search: null, clear: null, pane: null, found: null, empty: null, notices: null, counts: {}, changed: null, changedDirty: true };
   }
 
@@ -4435,6 +6243,7 @@ function createCyberneticSettings(host) {
         return;
       } catch (e) {
         uiFail = String((e && e.message) || e).slice(0, 140);
+        dlog("error", "панел", "Новият панел не се построи, показан е класическият: " + uiFail);
         try { win.console.warn("[CYBERNETIC] the new panel could not be built, the classic one is shown:", e); } catch (x) { /* ignore */ }
         if (panel) { try { panel.remove(); } catch (x2) { /* ignore */ } panel = null; }
         ui = null; uiView = "";
@@ -4443,6 +6252,7 @@ function createCyberneticSettings(host) {
     buildPanelClassic();
   }
   function rebuildPanel(reopen) {
+    try { diagOnClose(); } catch (eD) { /* the monitor goes with the panel */ }
     if (panel) { try { panel.remove(); } catch (e) { /* ignore */ } panel = null; }
     ui = null; uiView = "";
     isOpen = false;
@@ -4453,6 +6263,7 @@ function createCyberneticSettings(host) {
     var was = isOpen;
     if (v !== "new" && v !== "classic") return false;
     uiPref = v; uiTouched = true;
+    dlog("info", "панел", "Избран е " + (v === "new" ? "новият" : "класическият") + " панел");
     if (v === "new") uiFail = "";
     scheduleSave();
     if (started) {
@@ -4465,11 +6276,12 @@ function createCyberneticSettings(host) {
   function newFailed(e) {
     if (uiView !== "new") return;
     uiFail = String((e && e.message) || e).slice(0, 140);
+    dlog("error", "панел", "Новият панел се счупи, върнах класическия: " + uiFail);
     try { win.console.warn("[CYBERNETIC] the new panel failed, the classic one takes over:", e); } catch (x) { /* ignore */ }
     win.setTimeout(function () {
       if (!started || uiView !== "new") return;
       rebuildPanel(isOpen);
-      toast("CYBERNETIC: новият панел се счупи, затова върнах класическия. Какво стана: Диагностика. Бутонът „Нов вид“ го пробва пак.", null, 12000);
+      toast("CYBERNETIC: новият панел се счупи, затова върнах класическия. Какво стана: Диагностика, „Дневник и доклад“. Бутонът „Нов вид“ го пробва пак.", null, 12000);
     }, 0);
   }
   function safe(fn) {
@@ -4576,7 +6388,7 @@ function createCyberneticSettings(host) {
     if (ui.tabs[uiCat] && !(searching && !counts[uiCat])) stop = uiCat;
     CATS.forEach(function (c) { if (!stop && !(searching && !counts[c.id])) stop = c.id; });
     CATS.forEach(function (c) {
-      var t = ui.tabs[c.id], n = counts[c.id] || 0, att = c.id === "update" && !!news, label = c.title;
+      var t = ui.tabs[c.id], n = counts[c.id] || 0, att = (c.id === "update" && !!news) || (c.id === "diag" && DG.issues > 0), label = c.title;
       setText(t.badge, n ? String(n) : "");
       t.badge.hidden = !n;
       t.dot.hidden = !att;
@@ -4584,7 +6396,7 @@ function createCyberneticSettings(host) {
       if (!searching && c.id === uiCat) t.btn.setAttribute("aria-current", "true"); else t.btn.removeAttribute("aria-current");
       t.btn.tabIndex = c.id === stop ? 0 : -1;
       if (n) label += searching ? ", намерени: " + n : ", променени: " + n;
-      if (att) label += ", има нова версия";
+      if (att) label += c.id === "diag" ? ", има неща за внимание" : ", има нова версия";
       t.btn.setAttribute("aria-label", label);
     });
   }
@@ -4736,7 +6548,7 @@ function createCyberneticSettings(host) {
   function buildDiagNew() {
     var card = el("section", "cyb-ui-card"), hd = el("header", "cyb-ui-cardh"), rows = el("div", "cyb-ui-rows"), dg = el("details", "cyb-ui-diag"), ta = el("textarea", "cyb-ui-ta"), cp = el("button", "cyb-ui-chip", "Копирай");
     card.setAttribute("data-group", "~D");
-    hd.appendChild(el("h3", "", "Диагностика"));
+    hd.appendChild(el("h3", "", "Иконата в заглавната лента"));
     card.appendChild(hd);
     dg.appendChild(el("summary", "", "Текст за изпращане"));
     dg.appendChild(el("div", "cyb-ui-small", "Ако иконата не е на мястото си, натисни „Копирай“ и прати текста."));
@@ -4784,6 +6596,7 @@ function createCyberneticSettings(host) {
     else if (g.tool === "profiles") buildProfilesTool(rows);
     else if (g.tool === "rules") buildRulesTool(rows);
     else if (g.tool === "update") buildUpdateTool(rows);
+    else buildDiagTool(g.tool, rows);
     entry.hay = norm([cardTitleOf(g), g.note || "", TOOL_KW[key] || "", c.title].join(" "));
     return entry;
   }
@@ -4814,7 +6627,7 @@ function createCyberneticSettings(host) {
     ui.clear.addEventListener("click", safe(function () { setQuery(""); q.focus(); }));
     find.appendChild(qi); find.appendChild(q); find.appendChild(ui.clear);
     vb = chip("Класически вид", function () { setView("classic"); });
-    vb.className += " cyb-ui-viewbtn"; vb.title = "Старият панел: същите настройки, подредени по групи A–R"; ui.viewBtn = vb;
+    vb.className += " cyb-ui-viewbtn"; vb.title = "Старият панел: същите настройки, подредени по групи A–Z"; ui.viewBtn = vb;
     x = el("button", "cyb-ui-x", "✕"); x.type = "button"; x.setAttribute("aria-label", "Затвори настройките");
     x.addEventListener("click", function () { close(true); });
     head.appendChild(mark); head.appendChild(el("span", "cyb-ui-title", "CYBERNETIC")); head.appendChild(el("span", "cyb-ui-ver", "v" + VERSION));
@@ -4863,10 +6676,10 @@ function createCyberneticSettings(host) {
           var cd = buildCardNew(GBY[k], c);
           sec.appendChild(cd.el); ce.cards.push(cd);
         });
-        if (c.id === "tools") {
+        if (c.id === "diag") {
           var dc = buildDiagNew();
           sec.appendChild(dc);
-          ce.cards.push({ el: dc, searchable: true, items: null, hay: norm("Диагностика иконата не е на мястото си копирай текст report " + c.title) });
+          ce.cards.push({ el: dc, searchable: true, items: null, hay: norm("Иконата в заглавната лента не е на мястото си копирай текст report диагностика " + c.title) });
         }
       }
       ui.cats[c.id] = ce;
@@ -4875,7 +6688,7 @@ function createCyberneticSettings(host) {
       if (c.cap) rail.appendChild(el("div", "cyb-ui-cap2", c.cap));
       tab = el("button", "cyb-ui-tab"); tab.type = "button"; tab.setAttribute("data-cat", c.id);
       ti = el("span", "cyb-ui-ti"); ti.appendChild(catIcon(c.icon)); ti.setAttribute("aria-hidden", "true");
-      dot = el("i", "cyb-ui-dot"); dot.hidden = true; ti.appendChild(dot);
+      dot = el("i", "cyb-ui-dot" + (c.id === "diag" ? " cyb-ui-dotw" : "")); dot.hidden = true; ti.appendChild(dot);
       tab.appendChild(ti); tab.appendChild(el("span", "cyb-ui-tl", c.title));
       ui.tabs[c.id] = { btn: tab, badge: el("span", "cyb-ui-tb"), dot: dot };
       tab.appendChild(ui.tabs[c.id].badge);
@@ -5049,6 +6862,7 @@ function createCyberneticSettings(host) {
     doc.addEventListener("keydown", onKeydown, true);
     startAuto();
     startUpd();
+    try { diagStart(); } catch (eD) { /* the diagnostics must not stop the plugin from starting */ }
   }
 
   function stop(opts) {
@@ -5060,6 +6874,7 @@ function createCyberneticSettings(host) {
     stopAuto();
     stopPick(true);
     stopTour();
+    try { diagStop(); } catch (eD) { /* the diagnostics must not stop the plugin from stopping */ }
     win.clearInterval(timer); timer = 0;
     win.removeEventListener("resize", onResize);
     doc.removeEventListener("keydown", onKeydown, true);
@@ -5092,7 +6907,11 @@ function createCyberneticSettings(host) {
     plugApply: function () { return plugApply(""); }, plugBack: plugBack, updAll: function (withTheme) { return updAll(!!withTheme); }, sha256: function (bytes) { return sha256Hex(bytes); },
     updCheck: function (url) { return updCheck(false, url); }, updApply: function (force) { return updApply(!!force); }, updBack: updBack, updConnect: updConnect, updFile: updFromFile, updPlugin: updPluginUrl,
     updUrl: function (u) { var c = updCleanUrl(u); if (!c.url) return false; upd.u = c.url; updTouched = true; scheduleSave(); return true; },
-    exportText: exportText, importText: importText, refresh: function () { refreshLayers(); }, applyProfile: function (id) { var p = profileById(id); if (p) applyProfile(p); return !!p; }
+    exportText: exportText, importText: importText, refresh: function () { refreshLayers(); }, applyProfile: function (id) { var p = profileById(id); if (p) applyProfile(p); return !!p; },
+    diagStatus: function () { return computeStatus(); }, diagReport: buildReport, diagCheck: checkAll, diagSelf: runSelfTest, diagLog: function () { return dlogBuf.slice(); },
+    diagAnim: snapAnims, diagStyles: collectStyles, diagEnv: collectEnv, diagStore: collectStore, diagHz: measureHz, diagNet: function (k) { return netRun(k ? [k] : ["theme", "core", "fonts"]); },
+    diagState: function () { return { issues: DG.issues, run: DG.run, mon: !!DG.mon, monLast: DG.monLast ? copy(DG.monLast) : null, net: { theme: DG.net.theme, core: DG.net.core, fonts: DG.net.fonts, at: DG.net.at, busy: copy(DG.net.busy) }, self: DG.self ? { pass: DG.self.pass, fail: DG.self.fail } : null, timers: DG.timers.length, errOn: DG.errOn }; },
+    diagMon: function (on) { if (on === false) monStop("stop"); else monStart(); return !!DG.mon; }
   };
 }
 /*CYBERNETIC-CORE-END*/
@@ -5403,7 +7222,7 @@ let runner = null;
 
 export default definePlugin({
     name: "CyberneticSettings",
-    description: "A settings panel for the CYBERNETIC theme: a button next to the inbox icon opens it. Seven colour schemes (one hue slider colours the whole palette), fonts, corners, contrast and focus, Lite mode and a switch for every effect (and four optional atmosphere effects: a nebula behind the chat, stardust behind the server icons, a runner on the window edge, a CRT roll; four that move only when something happens: the newest message arrives with a shake and a scan, a shock ring on press, classified hidden spoilers, a holo sheen and corner marks on pictures; and three HUD details: a radar in the call panel, a status ring on avatars, and a light with a fine grid that follows the mouse pointer), applied at once and remembered. Profiles you can export as text, a scheme per server, a schedule. Tools: theme check and frame measurement, show element, screen tour, automatic saving, update of the theme from an address you give. A new panel (categories on the left, a search box, a page of what you changed) with the old one kept as „Класически вид“. Since 2.1.0 the plugin updates itself together with the theme (one button, no restart).",
+    description: "A settings panel for the CYBERNETIC theme: a button next to the inbox icon opens it. Seven colour schemes (one hue slider colours the whole palette), fonts, corners, contrast and focus, Lite mode and a switch for every effect (and four optional atmosphere effects: a nebula behind the chat, stardust behind the server icons, a runner on the window edge, a CRT roll; four that move only when something happens: the newest message arrives with a shake and a scan, a shock ring on press, classified hidden spoilers, a holo sheen and corner marks on pictures; and three HUD details: a radar in the call panel, a status ring on avatars, and a light with a fine grid that follows the mouse pointer), applied at once and remembered. Profiles you can export as text, a scheme per server, a schedule. Diagnostics: a table of states, theme check, frame test and live monitor, styles and fonts on the page, environment, connection, self-test, log and a report to send; also show element, screen tour, automatic saving, update of the theme from an address you give. A new panel (categories on the left, a search box, a page of what you changed) with the old one kept as „Класически вид“. Since 2.1.0 the plugin updates itself together with the theme (one button, no restart).",
     authors: [{ name: "CYBERNETIC", id: 0n }],
     enabledByDefault: true,
     settings,
@@ -5417,7 +7236,7 @@ export default definePlugin({
     start() {
         runner = createCyberneticRunner({
             core: createCyberneticSettings,
-            version: "2.1.1",
+            version: "2.2.0",
             load: () => settings.store.kept,
             save: kept => { settings.store.kept = kept; },
             host: {
