@@ -12,7 +12,7 @@
 | `tools/make-capsule.mjs` | прави `plugin/core.css` от файла на плъгина; `--check` казва дали съвпадат (раздел 14) |
 | `CHANGELOG.md` | какво е ново във всяка версия |
 
-В тази страница `USER` е името ти в GitHub, а `REPO` е името на хранилището.
+Хранилището е `DiscordThemeMaker-x/cybernetic`; където по-долу пише `USER` или `REPO`, това са `DiscordThemeMaker-x` и `cybernetic`.
 
 ## 1. Първо качване (веднъж)
 
@@ -28,7 +28,7 @@
 1. Отвори `CYBERNETIC.theme.css` в GitHub и натисни **Raw**. Адресът в лентата започва с `https://raw.githubusercontent.com/` и изглежда така:
 
    ```
-   https://raw.githubusercontent.com/USER/REPO/main/CYBERNETIC.theme.css
+   https://raw.githubusercontent.com/DiscordThemeMaker-x/cybernetic/main/CYBERNETIC.theme.css
    ```
 
 2. В Discord: **Settings → Vencord → Themes → Online Themes**. Постави адреса в полето (по един на ред) и щракни извън полето.
@@ -51,9 +51,11 @@
 
 Така се слага първият път, и още веднъж за 2.1.0, ако имаш по-стар плъгин. От 2.1.0 нататък плъгинът се обновява сам (раздел 14).
 
+**Най-лесно, за Vencord под Windows:** свали [`install-cybernetic.bat`](install-cybernetic.bat) (бутон „Download raw file“) и го пусни с двоен клик. Той сваля плъгина в `src\userplugins` и пуска `pnpm build` и `pnpm inject`. Търси Vencord в `%USERPROFILE%\Vencord`, иначе пита за пътя. Трябват вече инсталирани Vencord от изходен код и `pnpm`. Windows може да предупреди за свален файл („More info“ → „Run anyway“); отвори го с Notepad, ако искаш да видиш какво прави.
+
 **Vencord (от изходния код):**
 
-1. Копирай `plugin/cyberneticSettings.ts` в `Vencord\src\userplugins\`. В PowerShell, от папката на Vencord, тегленето и копирането са една команда (замени `USER` и `REPO`): `curl.exe -L -o src\userplugins\cyberneticSettings.ts https://raw.githubusercontent.com/USER/REPO/main/plugin/cyberneticSettings.ts`
+1. Копирай `plugin/cyberneticSettings.ts` в `Vencord\src\userplugins\`. В PowerShell, от папката на Vencord, тегленето и копирането са една команда: `curl.exe -L -o src\userplugins\cyberneticSettings.ts https://raw.githubusercontent.com/DiscordThemeMaker-x/cybernetic/main/plugin/cyberneticSettings.ts`
 2. В папката на Vencord: `pnpm build`, после `pnpm inject`.
 3. Рестартирай Discord. Ако плъгинът CyberneticSettings не е включен сам, включи го в Settings → Vencord → Plugins.
 
@@ -102,7 +104,7 @@ BetterDiscord няма „Online Themes“. Може да се заобикол�
 Направи в хранилището етикет (tag) на версията, която искаш да запазиш: **Releases → Draft a new release → Choose a tag**, например `v1.8.0`, **Publish release**. Адресът с етикета никога не се променя:
 
 ```
-https://raw.githubusercontent.com/USER/REPO/v1.8.0/CYBERNETIC.theme.css
+https://raw.githubusercontent.com/DiscordThemeMaker-x/cybernetic/v1.8.0/CYBERNETIC.theme.css
 ```
 
 Сложи го в Online Themes вместо адреса с `main`.
@@ -110,17 +112,17 @@ https://raw.githubusercontent.com/USER/REPO/v1.8.0/CYBERNETIC.theme.css
 **Плъгинът.** Първо опитай бутоните в панела: „Върни вграденото“ в „Обновяване“ връща ядрото от файла на плъгина, а „Класически вид“ връща стария панел (раздели 13 и 14). Ако това не помага, старите плъгини остават в историята на хранилището: 1.9.0 е на версията с номер `3ee7e29`, а 2.0.0 (още без самообновяване) на `2574914`. Свали оттам файла за твоя клиент и темата на същата версия, сложи плъгина както в раздел 4, а в Online Themes сложи адреса на старата тема вместо адреса с `main`. Плъгин 2.0.0 и 1.9.0 не се обновяват сами. Адресите за 1.9.0:
 
 ```
-https://raw.githubusercontent.com/USER/REPO/3ee7e296cf087d1e654c6988ae57a5a42e3b57d0/plugin/cyberneticSettings.ts
-https://raw.githubusercontent.com/USER/REPO/3ee7e296cf087d1e654c6988ae57a5a42e3b57d0/plugin/CyberneticSettings.plugin.js
-https://raw.githubusercontent.com/USER/REPO/3ee7e296cf087d1e654c6988ae57a5a42e3b57d0/CYBERNETIC.theme.css
+https://raw.githubusercontent.com/DiscordThemeMaker-x/cybernetic/3ee7e296cf087d1e654c6988ae57a5a42e3b57d0/plugin/cyberneticSettings.ts
+https://raw.githubusercontent.com/DiscordThemeMaker-x/cybernetic/3ee7e296cf087d1e654c6988ae57a5a42e3b57d0/plugin/CyberneticSettings.plugin.js
+https://raw.githubusercontent.com/DiscordThemeMaker-x/cybernetic/3ee7e296cf087d1e654c6988ae57a5a42e3b57d0/CYBERNETIC.theme.css
 ```
 
 и за 2.0.0:
 
 ```
-https://raw.githubusercontent.com/USER/REPO/2574914d8f81f8183ae99372044c6488344a2dd7/plugin/cyberneticSettings.ts
-https://raw.githubusercontent.com/USER/REPO/2574914d8f81f8183ae99372044c6488344a2dd7/plugin/CyberneticSettings.plugin.js
-https://raw.githubusercontent.com/USER/REPO/2574914d8f81f8183ae99372044c6488344a2dd7/CYBERNETIC.theme.css
+https://raw.githubusercontent.com/DiscordThemeMaker-x/cybernetic/2574914d8f81f8183ae99372044c6488344a2dd7/plugin/cyberneticSettings.ts
+https://raw.githubusercontent.com/DiscordThemeMaker-x/cybernetic/2574914d8f81f8183ae99372044c6488344a2dd7/plugin/CyberneticSettings.plugin.js
+https://raw.githubusercontent.com/DiscordThemeMaker-x/cybernetic/2574914d8f81f8183ae99372044c6488344a2dd7/CYBERNETIC.theme.css
 ```
 
 ## 8. Какво да знаеш
@@ -374,3 +376,21 @@ https://raw.githubusercontent.com/USER/REPO/2574914d8f81f8183ae99372044c6488344a
 **Поверителност.** Дневникът и докладът нямат съобщения, имена на хора, сървъри, канали или профили, нито снимки или номера от Discord. Пътищата на компютъра се изрязват, а адресите се съкращават. Нищо не се изпраща: докладът излиза само ако ти го копираш или запазиш. Мрежовите проверки (обикновени GET заявки към трите адреса) тръгват само когато натиснеш бутона им.
 
 **Какво да знаеш.** Картите са изпробвани върху макет на страницата, не в истински Discord. Някои сведения (версиите на мода и на Discord, графиката) зависят от това, което модът дава; ако ги няма, пише „не се чете“. Ако записът на файл не стане в твоя Discord, ползвай „Копирай доклада“.
+
+## 16. Екстри (от 2.3.0)
+
+Настройките са в категория **„Екстри“** (двете за фон и размер на текста са при „Производителност“ и „Шрифт и форма“).
+
+| Какво | Как | По подразбиране |
+| --- | --- | --- |
+| Режим за стрийм: замъглява имена, аватари и съобщения | `Ctrl+Shift+H` | изключен |
+| Мини дисплей в заглавната лента: часовник, кадри, памет | винаги горе | включен |
+| Команден прозорец: пишеш и включваш настройка | `Ctrl+Shift+Space` | включен |
+| „Какво ново“ след обновяване | само | включен |
+| Украсата спира, когато Discord е на заден план | само | включено |
+| Размер на текста в чата, 80–160% | плъзгач | 100% |
+| Тихи звуци на интерфейса | ключ и сила | изключени |
+| Неонов сняг | изкл. / декември / винаги | декември |
+| Предупреждение, ако част от темата спре да се намира | само | включено |
+
+Режимът за стрийм разчита на имената на класовете в Discord. След обновяване на Discord провери с очи, че всичко е замъглено, преди да пуснеш стрийм. Известията на Windows и самите заглавия на каналите в сървъра не се замъгляват.

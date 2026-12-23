@@ -5,3 +5,4 @@
 *.mjs text eol=lf
 *.md text eol=lf
 plugin/core.css -diff linguist-generated=true
+*.bat -text
