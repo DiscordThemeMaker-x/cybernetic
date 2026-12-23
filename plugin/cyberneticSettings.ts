@@ -97,7 +97,7 @@ import definePlugin, { OptionType } from "@utils/types";
 function createCyberneticSettings(host) {
   "use strict";
   host = host || {};
-  var VERSION = "2.3.0";
+  var VERSION = "2.4.0";
   var PANEL_ID = "cybernetic-settings-panel";
   var STYLE_ID = "cybernetic-settings-overrides";
   var UI_STYLE_ID = "cybernetic-settings-ui";
@@ -162,7 +162,7 @@ function createCyberneticSettings(host) {
      screens; exact = the theme matches the class name exactly (another class name ends the same). plugin/build.py rewrites
      this line from the theme build (data/hooks.json), so the plugin always checks the names its own theme version uses. */
   var HOOKS = /*HOOKS*/[["attachmentContainer",0,0],["autocomplete",0,0],["autocompleteRow",0,0],["autocompleteRowHeading",0,0],["avatarSpeakingOutline",0,0],["avatarStack",0,0],["bar",0,1],["barFill",0,0],["blobContainer",0,0],["blockquoteDivider",0,0],["button",0,0],["buttons",0,0],["channelTextArea",2,0],["chatContent",2,0],["checkbox",0,0],["codeInline",0,0],["colorBrand",0,0],["colorCustom",0,0],["colorDanger",0,0],["colorGreen",0,0],["colorInfo",0,0],["colorPrimary",0,0],["colorRed",0,0],["colorStreamerMode",0,0],["colorWarning",0,0],["connection",0,0],["contentRegion",0,0],["contentWrapper",0,0],["critical-primary",0,0],["critical-secondary",0,0],["divider",0,0],["drawerSizingWrapper",0,0],["edited",0,0],["embedAuthor",0,0],["embedFooter",0,0],["embedFull",0,0],["embedImage",0,0],["embedThumbnail",0,0],["embedTitle",0,0],["ephemeral",0,0],["expressive",0,0],["filenameLinkWrapper",0,0],["folderGroupBackground",0,0],["forumPost",0,0],["grabber",0,0],["groupStart",0,0],["guilds",1,0],["header",0,1],["headerContent",0,0],["hidden",0,0],["icon-only",0,0],["iconBadge",0,0],["iconWrapper",0,0],["imageWrapper",0,0],["inputDefault",0,0],["isUnread",0,0],["item",0,0],["jumpToPresentBar",0,0],["listItem",0,1],["lookFilled",0,0],["lookLink",0,0],["lookOutlined",0,0],["markup",0,0],["members",0,0],["membersGroup",0,0],["membersWrap",0,0],["mentioned",0,0],["message",0,0],["messageListItem",0,0],["modeMuted",0,0],["modeSelected",0,0],["nameTag",0,0],["navButton",0,0],["navButtonActive",0,0],["newMessagesBar",0,0],["notice",0,0],["numberBadge",0,0],["overlay-primary",0,0],["overlay-secondary",0,0],["panels",1,0],["popout",0,0],["popover",0,0],["postTitleText",0,0],["primary",0,1],["privateChannels",0,0],["reaction",0,0],["reactionCount",0,0],["reactionMe",0,0],["repliedMessage",0,0],["replying",0,0],["result",0,0],["rounded",0,0],["rtcConnectionQualityAverage",0,0],["rtcConnectionQualityBad",0,0],["rtcConnectionStatusConnecting",0,0],["rtcConnectionStatusError",0,0],["rtcConnectionStatusLabel",0,0],["scrollableContainer",2,0],["scrollbarDefault",0,0],["scrollbarGhost",0,0],["scrollbarGhostHairline",0,0],["searchBar",0,0],["secondary",0,1],["selectedSource",0,0],["side",0,1],["sidebar",1,0],["sidebarList",0,0],["sidebarListRounded",0,0],["sidebarRegion",0,0],["source",0,0],["sourceName",0,0],["sourcePreviewContainer",0,0],["sourceTypeButtons",0,0],["speaking",0,0],["spoilerContent",0,0],["spoilerWarning",0,0],["standardSidebarView",0,0],["systemMessage",0,0],["threadMessageAccessory",0,0],["threadName",0,0],["tile",0,0],["titleBar",1,0],["titleWrapper",2,1],["toolbar",2,0],["tooltipBrand",0,0],["tooltipGreen",0,0],["tooltipGrey",0,0],["tooltipPointer",0,0],["tooltipPointerBg",0,0],["tooltipPrimary",0,0],["tooltipRed",0,0],["tree",0,1],["unfocused",0,0],["unreadPill",0,0],["upperContainer",2,0],["username",0,0],["winButton",0,0],["winButtonClose",0,0],["winButtonMinMax",0,0],["winButtons",0,0],["wordmark",0,0],["wordmarkWindows",0,0]]/*END-HOOKS*/;
-  var HOOKS_THEME = /*HOOKS-VERSION*/"2.3.0"/*END-HOOKS-VERSION*/;
+  var HOOKS_THEME = /*HOOKS-VERSION*/"2.4.0"/*END-HOOKS-VERSION*/;
   var HOOK_LABELS = { titleBar: "заглавна лента", guilds: "списък със сървъри", sidebar: "колона с канали", panels: "панел на потребителя",
     chatContent: "чат", upperContainer: "заглавие на канала", titleWrapper: "име на канала", toolbar: "бутони в заглавието", channelTextArea: "поле за съобщения", scrollableContainer: "кутия на полето" };
 
@@ -182,7 +182,8 @@ function createCyberneticSettings(host) {
     { v: "rajdhani", label: "Rajdhani + Exo 2", fam: "rajdhani", css: '"Rajdhani", "Exo 2", ' + FONT_TAIL },
     { v: "exo2", label: "Exo 2 за всичко", fam: "exo 2", css: '"Exo 2", ' + FONT_TAIL },
     { v: "inter", label: "Inter", fam: "inter", css: "Inter, " + FONT_TAIL },
-    { v: "system", label: "Системен", fam: "system-ui", css: FONT_TAIL }
+    { v: "system", label: "Системен", fam: "system-ui", css: FONT_TAIL },
+    { v: "mono", label: "Терминален", fam: "jetbrains mono", css: '"JetBrains Mono", ui-monospace, Consolas, monospace' }
   ];
   var MSG_FONTS = [
     { v: "same", label: "Като интерфейса", css: "var(--cyb-font-ui)" },
@@ -193,6 +194,7 @@ function createCyberneticSettings(host) {
   function famOf(raw) { return String(raw || "").split(",")[0].replace(/["'\s]+/g, " ").trim().toLowerCase(); }
 
   var GROUPS = [
+    { key: "AB", title: "Цели стилове", open: true, tool: "styles", items: [] },
     { key: "A", title: "Цветова схема", open: true, items: [
       { kind: "scheme", id: "cyb-scheme", def: 1 },
       /* moving the slider is asking for scheme 5, so it also selects it */
@@ -238,6 +240,10 @@ function createCyberneticSettings(host) {
       sw("fx-roll", "CRT ролка", "Тънка светла ивица слиза по прозореца през равни паузи. Няма я, когато движението е изключено.", 0),
       rg("atmos-strength", "Сила на атмосферата", "Колко личат четирите ефекта. 1 е по подразбиране; над 1 дребният сив текст по-трудно се чете върху най-светлия облак.", 0, 1.5, 0.1, 1, "", 1),
       rg("roll-every", "Ролка на всеки", "Времето от една ролка до следващата.", 3, 30, 1, 9, "s", 0),
+      pl(sw("rain", "Matrix дъжд зад чата", "Падащи символи зад съобщенията, в цвета на схемата. Няма ги при Lite, висок контраст и спряно движение.", 0)),
+      pl(rg("rain-op", "Сила на дъжда", "", 5, 60, 5, 20, "%", 0)),
+      pl(sw("ncur", "Неонов курсор", "Собствена светеща стрелка в цвета на схемата.", 0)),
+      pl(sw("ncur-trail", "Следа на курсора", "Светеща опашка, докато мърдаш мишката. Само с неоновия курсор.")),
       sw("fx-cursor", "Светлина и решетка около курсора", "Мека светлина и фина решетка около мишката; решетката е закрепена за прозореца и мишката я „разкрива“. Лежи върху текста, затова е изключена по подразбиране. Няма я при Lite, без движение и при висок контраст.", 0)
     ] },
     { key: "G", title: "Вид", items: [
@@ -1242,6 +1248,7 @@ function createCyberneticSettings(host) {
       else if (g.tool === "profiles") buildProfilesTool(rows);
       else if (g.tool === "rules") buildRulesTool(rows);
       else if (g.tool === "update") buildUpdateTool(rows);
+      else if (g.tool === "styles") buildStylesGroup(rows);
       else buildDiagTool(g.tool, rows);
     });
     renderProfiles();
@@ -4390,6 +4397,12 @@ function createCyberneticSettings(host) {
              alertN: 0, gone: {}, audio: null, sndAt: 0, bgTimer: 0, snowMonth: -1 };
 
   var NEWS = [
+    ["2.4.0", [
+      "Цели стилове с един клик: Matrix, Synthwave, Blade Runner и чист минимален (Цветове).",
+      "Matrix дъжд зад чата (Атмосфера).",
+      "Неонов курсор със светеща следа (Атмосфера).",
+      "Бутон „Изненадай ме“: случайна комбинация, която можеш да запазиш."
+    ]],
     ["2.3.0", [
       "Режим за стрийм (Ctrl+Shift+H): замъглява имена, аватари и съобщения.",
       "Мини дисплей в заглавната лента: часовник, кадри и памет.",
@@ -4614,6 +4627,9 @@ function createCyberneticSettings(host) {
         else { o = it.kind === "range" ? String(+Number(v).toFixed(2)) + (it.unit || "") : v === null ? "авто" : v; add(it.title, o + " · отвори", words, function () { show(g.key); }); }
       });
     });
+    STYLES.forEach(function (s) { add("Стил: " + s.name, "приложи", "стил тема style " + s.sub, function () { applyStyle(s.id); }); });
+    add("Изненадай ме", "случайно", "изненада случаен surprise random", surprise);
+    add("Оригинален вид", "стил", "стил върни начален reset", originalStyle);
     add("Отвори настройките", "панел", "настройки settings panel", function () { open(); });
     CATS.forEach(function (c) { if (c.groups.length) add("Отвори: " + c.title, "панел", c.sub, function () { show(c.groups[0]); }); });
     add("Провери всичко", "диагностика", "диагностика проверка проблем", function () { show("S"); checkAll(); });
@@ -4709,7 +4725,7 @@ function createCyberneticSettings(host) {
     entry[1].forEach(function (t) { ul.appendChild(el("li", "", t)); });
     box.appendChild(ul);
     ok = el("button", "", "Разбрах"); ok.type = "button"; ok.addEventListener("click", hideNews);
-    more = el("button", "", "Настройки"); more.type = "button"; more.addEventListener("click", function () { hideNews(); open(); revealGroup("AA"); });
+    more = el("button", "", "Настройки"); more.type = "button"; more.addEventListener("click", function () { hideNews(); open(); revealGroup("AB"); });
     box.appendChild(ok); box.appendChild(more);
     box.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); hideNews(); } });
     doc.body.appendChild(box);
@@ -4752,15 +4768,19 @@ function createCyberneticSettings(host) {
   function xtraSync() {
     if (!started) return;
     if (!XS.style || !XS.style.isConnected) { XS.style = doc.createElement("style"); XS.style.id = XT_STYLE; doc.head.appendChild(XS.style); }
-    var t = xtraCss();
+    var t = xtraCss() + styleCss();
     if (XS.style.textContent !== t) XS.style.textContent = t;
     snowSync();
     hudSync();
+    rainSync();
+    trailSync();
     if (!val("auto-bg") && auto.bg) { auto.bg = false; applyAuto(); }
     if (!val("palette")) palClose();
   }
   function xtraTick() {
     hudTick();
+    rainSync();                                                               /* another channel: the chat is a new box */
+    trailSync();
     XS.alertN++;
     if (XS.alertN >= 20 && (XS.alertN - 20) % 20 === 0) partCheck();
     if (XS.alertN % 30 === 0 || XS.snow === null) snowSync();                  /* December begins, Lite is forced, the theme is switched on */
@@ -4785,12 +4805,221 @@ function createCyberneticSettings(host) {
     palClose(false);
     hideNews();
     hudStopFps();
+    styleStop();
     if (XS.hud) { XS.hud.remove(); XS.hud = null; }
     if (XS.snow) { XS.snow.remove(); XS.snow = null; }
     if (XS.style) { XS.style.remove(); XS.style = null; }
     if (XS.audio) { try { XS.audio.close(); } catch (e) { /* closed already */ } XS.audio = null; }
   }
 
+  /* ---------------------------------------------------------------------------------------------------------------
+     2.4.0: whole styles with one click (40), the falling characters behind the chat (41), the neon pointer (42) and
+     "Surprise me" (43).
+     --------------------------------------------------------------------------------------------------------------- */
+  var XT_RAIN = "cybernetic-rain", XT_TRAIL = "cybernetic-trail";
+  var RS = { box: null, sig: "", url: "", probe: null, trail: null, dots: [], x: 0, y: 0, raf: 0, on: false };
+
+  /* the accessibility choices and Lite stay the person's own: a style never touches them */
+  function styleKeys() {
+    var out = [];
+    LOOK_KEYS.concat(EFFECT_KEYS, ["line-speed", "line-width", "line-glow", "scanline-opacity", "grid-opacity", "vignette", "rain"]).forEach(function (k) {
+      if (k !== "cyb-contrast" && k !== "cyb-focus" && k !== "lite-mode" && out.indexOf(k) === -1) out.push(k);
+    });
+    return out;
+  }
+  var STYLES = [
+    { id: "matrix", name: "Matrix", sub: "зелен терминал с падащи символи", set: { "cyb-scheme": 3, "cyb-font-ui": "mono", "cyb-corners": 3, "rain": 1, "fx-scanlines": 1, "scanline-opacity": 0.06, "vignette": 0.35, "line-glow": 0.7 } },
+    { id: "synthwave", name: "Synthwave", sub: "розово и виолетово, решетка и мъглявина", set: { "cyb-scheme": 2, "cyb-font-ui": "exo2", "cyb-corners": 2, "grid-opacity": 0.06, "fx-nebula": 1, "fx-dust": 1, "line-glow": 0.85, "line-speed": 5 } },
+    { id: "runner", name: "Blade Runner", sub: "нощен град: оранжево и тюркоаз", set: { "cyb-scheme": 7, "line-color-a": "#FF9E3D", "line-color-b": "#14B8B8", "line-color-focus-a": "#FF4F7B", "vignette": 0.5, "scanline-opacity": 0.05, "fx-nebula": 1, "fx-roll": 1, "line-speed": 9 } },
+    { id: "minimal", name: "Чист минимален", sub: "спокойно, без движение и украси", set: { "cyb-scheme": 6, "cyb-font-ui": "inter", "cyb-font-msg": "inter", "cyb-corners": 2, "line-motion": 0, "line-glow": 0.15, "fx-orbit": 0, "fx-brackets": 0, "fx-scan": 0, "fx-stream": 0, "fx-trace": 0, "fx-burst": 0, "fx-focus": 0, "fx-alerts": 0, "fx-appear": 0, "fx-target": 0, "fx-arrive": 0, "fx-shock": 0, "fx-redact": 0, "fx-holo": 0, "fx-voice": 0, "fx-banner": 0, "fx-radar": 0, "fx-ring": 0, "fx-scanlines": 0 } }
+  ];
+  function setStyleValues(set) {
+    styleKeys().forEach(function (k) {
+      if (!BY_ID[k]) return;
+      if (set[k] !== undefined) state[k] = set[k]; else delete state[k];
+    });
+    apply(true);
+  }
+  function applyStyle(id) {
+    var s = STYLES.filter(function (x) { return x.id === id; })[0];
+    if (!s) return;
+    rememberUndo();
+    setStyleValues(s.set);
+    toast("CYBERNETIC: стил „" + s.name + "“.", [{ label: "Върни", run: undo }], 9000);
+  }
+  function originalStyle() {
+    rememberUndo();
+    setStyleValues({});
+    toast("CYBERNETIC: върнат е оригиналният вид на темата.", [{ label: "Върни", run: undo }], 9000);
+  }
+
+  /* 43 */
+  function oneOf(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function surprise() {
+    var set = {}, scheme = oneOf([1, 2, 3, 4, 5, 6, 7].filter(function (n) { return n !== val("cyb-scheme"); }));
+    set["cyb-scheme"] = scheme;
+    if (scheme === 5) set["cyb-hue"] = oneOf([20, 60, 90, 135, 200, 265, 300, 340]);
+    set["cyb-font-ui"] = oneOf(["rajdhani", "exo2", "inter", "mono"]);
+    set["cyb-corners"] = oneOf([1, 2, 3]);
+    set["line-speed"] = oneOf([3, 4, 6, 9, 12]);
+    set["line-width"] = oneOf([1, 1.5, 2]);
+    set["line-glow"] = oneOf([0.3, 0.6, 0.85]);
+    set["grid-opacity"] = oneOf([0, 0, 0.05]);
+    set["vignette"] = oneOf([0, 0, 0.35]);
+    set["rain"] = oneOf([0, 0, 0, 1]);
+    ["fx-nebula", "fx-dust", "fx-runner", "fx-roll"].forEach(function (k) { set[k] = oneOf([0, 0, 1]); });
+    rememberUndo();
+    setStyleValues(set);
+    toast("CYBERNETIC: изненада! Харесва ли ти?", [{ label: "Запази", run: keepSurprise }, { label: "Още една", run: surprise }, { label: "Върни", run: undo }], 20000);
+  }
+  function keepSurprise() {
+    var i = 1, p;
+    function taken(n) { return profiles.some(function (x) { return x.n.toLowerCase() === n.toLowerCase(); }); }
+    while (taken("Изненада " + i)) i++;
+    p = saveProfile("Изненада " + i, true);
+    toast(p ? "CYBERNETIC: запазено като профил „" + p.n + "“." : "CYBERNETIC: няма място за още профили. Изтрий някой и опитай пак.", null, 6000);
+    return p;
+  }
+
+  function buildStylesGroup(rows) {
+    var row = el("div", "cyb-ui-btns"), more = el("div", "cyb-ui-btns");
+    rows.appendChild(el("div", "cyb-ui-small", "Един бутон сменя цветовете, шрифта, ъглите, линиите и фона. Достъпността и Lite остават както са. След всяко натискане има „Върни“."));
+    STYLES.forEach(function (s) { var b = chip(s.name, function () { applyStyle(s.id); }); b.title = s.sub; row.appendChild(b); });
+    row.appendChild(chip("Оригинален", originalStyle));
+    more.appendChild(chip("Изненадай ме", surprise));
+    more.appendChild(chip("Запази като профил", keepSurprise));
+    rows.appendChild(row); rows.appendChild(more);
+  }
+
+  /* a theme colour as the browser computes it, for a picture drawn by the plugin */
+  function themeColour(name, fallback) {
+    var c = "";
+    if (!RS.probe) RS.probe = el("i");
+    RS.probe.style.cssText = "display:none;color:var(" + name + "," + fallback + ")";
+    doc.documentElement.appendChild(RS.probe);
+    try { c = win.getComputedStyle(RS.probe).color; } catch (e) { c = ""; }
+    RS.probe.remove();
+    return c || fallback;
+  }
+
+  /* ---- 41: one picture of characters, drawn once per colour, moved down by exactly its own height (only transform) ---- */
+  var TILE_W = 640, TILE_H = 480;
+  function rainTile(colour, seed) {
+    var c = doc.createElement("canvas"), g, x, y, i, len, head, rnd = seed;
+    var glyphs = "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモ0123456789<>=+*";
+    function r() { rnd = (rnd * 16807) % 2147483647; return rnd / 2147483647; }
+    c.width = TILE_W; c.height = TILE_H;
+    g = c.getContext && c.getContext("2d");
+    if (!g) return "";
+    g.font = "600 13px monospace"; g.textAlign = "center"; g.fillStyle = colour;
+    for (x = 10; x < TILE_W; x += 20) {
+      len = 6 + Math.floor(r() * 14); head = Math.floor(r() * 30);
+      for (i = 0; i < len; i++) {
+        y = ((head - i + 30) % 30) * 16 + 13;                           /* wraps inside the picture, so the loop has no seam */
+        g.globalAlpha = i === 0 ? 1 : 0.75 * (1 - i / len);
+        g.fillText(glyphs.charAt(Math.floor(r() * glyphs.length)), x, y);
+      }
+    }
+    return c.toDataURL("image/png");
+  }
+  function rainWanted() { return started && themeOn() && val("rain") === 1 && !liteNow() && val("cyb-contrast") !== 1 && val("line-motion") !== 0 && !mqOn("prefers-reduced-motion: reduce"); }
+  function rainRemove() { if (RS.box) { RS.box.remove(); RS.box = null; } RS.sig = ""; }
+  function rainSync() {
+    var host, colour, a, b, i;
+    if (!rainWanted()) { rainRemove(); return; }
+    host = doc.querySelector('[class*="chatContent_"]');
+    if (!host) { rainRemove(); return; }
+    if (!RS.box || RS.box.parentNode !== host) {
+      rainRemove();
+      RS.box = el("div"); RS.box.id = XT_RAIN; RS.box.setAttribute("aria-hidden", "true");
+      RS.box.appendChild(el("i")); RS.box.appendChild(el("i"));
+      host.appendChild(RS.box);                                          /* last: the chat keeps its own children where they were */
+    }
+    colour = themeColour("--cyb-cyan", "#19FF6E");
+    if (RS.sig !== colour || !RS.box.firstChild.style.backgroundImage) {
+      a = rainTile(colour, 7919); b = rainTile(colour, 104729);
+      for (i = 0; i < 2; i++) RS.box.children[i].style.backgroundImage = 'url("' + (i ? b : a) + '")';
+      RS.sig = colour;
+    }
+  }
+
+  /* ---- 42 ---- */
+  function cursorWanted() { return started && themeOn() && val("ncur") === 1; }
+  function arrowUrl(fill, glow) {
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28"><path d="M4 3 L4 22 L9.5 17.5 L13 25 L17 23 L13.5 16 L21 15.5 Z" fill="#07090D" stroke="' + glow + '" stroke-width="4" stroke-opacity=".35" stroke-linejoin="round"/><path d="M4 3 L4 22 L9.5 17.5 L13 25 L17 23 L13.5 16 L21 15.5 Z" fill="#07090D" stroke="' + fill + '" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+    return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '") 4 3';
+  }
+  function cursorCss() {
+    var a, p, c, m;
+    if (!cursorWanted()) return "";
+    c = themeColour("--cyb-cyan", "#00F0FF"); m = themeColour("--cyb-magenta", "#FF2BD6");
+    a = arrowUrl(c, c); p = arrowUrl(m, m);
+    return "html,html body,html body *{cursor:" + a + ",auto!important}" +
+      'html body :is(a[href],button,select,summary,label,[role="button"],[role="tab"],[role="menuitem"],[role="option"],[role="switch"],[role="treeitem"],[class*="clickable_"]),html body :is(a[href],button,[role="button"],[class*="clickable_"]) *{cursor:' + p + ",pointer!important}" +
+      'html body :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),textarea,[contenteditable="true"],[role="textbox"],[id^="message-content-"]),html body :is([contenteditable="true"],[role="textbox"],[id^="message-content-"]) *{cursor:text!important}' +
+      'html body [class*="resize"]{cursor:ew-resize!important}';
+  }
+  function trailWanted() { return cursorWanted() && val("ncur-trail") === 1 && !liteNow() && !auto.bg && !auto.idle && val("line-motion") !== 0 && !mqOn("prefers-reduced-motion: reduce"); }
+  function trailStep() {
+    var px = RS.x, py = RS.y, moving = false, i, d;
+    RS.raf = 0;
+    for (i = 0; i < RS.dots.length; i++) {
+      d = RS.dots[i];
+      d.x += (px - d.x) * 0.45; d.y += (py - d.y) * 0.45;
+      if (Math.abs(px - d.x) > 0.6 || Math.abs(py - d.y) > 0.6) moving = true;
+      d.el.style.transform = "translate3d(" + d.x.toFixed(1) + "px," + d.y.toFixed(1) + "px,0) scale(" + (1 - i / (RS.dots.length + 1)).toFixed(2) + ")";
+      px = d.x; py = d.y;
+    }
+    if (moving) { RS.raf = win.requestAnimationFrame(trailStep); return; }
+    if (RS.trail) RS.trail.className = "";                             /* at rest: nothing shown and nothing running */
+  }
+  function trailMove(e) {
+    if (!RS.trail || e.pointerType === "touch") return;
+    /* a jump (the pointer came back somewhere else) starts the tail there, not as a streak across the window */
+    if (!RS.seen || Math.abs(e.clientX - RS.x) + Math.abs(e.clientY - RS.y) > 300) RS.dots.forEach(function (d) { d.x = e.clientX; d.y = e.clientY; });
+    RS.seen = true;
+    RS.trail.className = "on";
+    RS.x = e.clientX; RS.y = e.clientY;
+    if (!RS.raf) RS.raf = win.requestAnimationFrame(trailStep);
+  }
+  function trailRemove() {
+    if (RS.on) { win.removeEventListener("pointermove", trailMove, true); RS.on = false; }
+    if (RS.raf) win.cancelAnimationFrame(RS.raf);
+    RS.raf = 0;
+    if (RS.trail) { RS.trail.remove(); RS.trail = null; }
+    RS.dots = [];
+    RS.seen = false;
+  }
+  function trailSync() {
+    var i, e;
+    if (!trailWanted()) { trailRemove(); return; }
+    if (!RS.trail || !RS.trail.isConnected) {
+      trailRemove();
+      RS.trail = el("div"); RS.trail.id = XT_TRAIL; RS.trail.setAttribute("aria-hidden", "true");
+      for (i = 0; i < 9; i++) { e = el("i"); RS.trail.appendChild(e); RS.dots.push({ el: e, x: 0, y: 0 }); }
+      doc.body.appendChild(RS.trail);
+      win.addEventListener("pointermove", trailMove, { capture: true, passive: true });
+      RS.on = true;
+    }
+  }
+
+  function styleCss() {
+    var out = "", cyan = "var(--cyb-cyan,#00F0FF)";
+    if (rainWanted()) {
+      out += '[class*="chatContent_"]{position:relative;isolation:isolate}' +
+        "#" + XT_RAIN + "{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;opacity:" + (val("rain-op") / 100) + "}" +
+        "#" + XT_RAIN + " i{position:absolute;left:0;right:0;top:-" + TILE_H + "px;bottom:0;background-size:" + TILE_W + "px " + TILE_H + "px;animation:cyb-rain 11s linear infinite;animation-play-state:var(--cyb-play,running)}" +
+        "#" + XT_RAIN + " i:last-child{opacity:.5;background-position:270px 0;animation-duration:19s}" +
+        "@keyframes cyb-rain{from{transform:translate3d(0,0,0)}to{transform:translate3d(0," + TILE_H + "px,0)}}";
+    }
+    out += cursorCss();
+    if (trailWanted()) {
+      out += "#" + XT_TRAIL + "{position:fixed;left:0;top:0;z-index:2147483000;pointer-events:none;opacity:0}#" + XT_TRAIL + ".on{opacity:1}" +
+        "#" + XT_TRAIL + " i{position:fixed;left:-3px;top:-3px;width:7px;height:7px;border-radius:50%;background:" + cyan + ";box-shadow:0 0 8px " + cyan + ";opacity:.55}";
+    }
+    return out;
+  }
+  function styleStop() { rainRemove(); trailRemove(); }
   /* ===== Диагностика (2.2.0) ===== *//* ---------------------------------------------------------------------------------------------------------------
    Diagnostics (2.2.0)
    The category "Диагностика" gathers every check and every measurement the plugin can make, in eight cards (S status, N theme check, T performance and
@@ -6561,7 +6790,7 @@ function createCyberneticSettings(host) {
   /* which of the groups A-Z each category holds (every group is in exactly one). cap = a caption above the category in the list. */
   var CATS = [
     { id: "home", title: "Начало", sub: "Бързи превключватели, готови комбинации, профили и какво си променил.", icon: "home", groups: [] },
-    { id: "colour", cap: "Изглед", title: "Цветове", sub: "Цветова схема, нюанс и цветовете на линиите.", icon: "colour", groups: ["A", "H"] },
+    { id: "colour", cap: "Изглед", title: "Цветове", sub: "Цветова схема, нюанс и цветовете на линиите.", icon: "colour", groups: ["AB", "A", "H"] },
     { id: "lines", title: "Линии", sub: "Кои линии светят и как изглеждат: скорост, дебелина, сияние.", icon: "lines", groups: ["C", "G"] },
     { id: "type", title: "Шрифт и форма", sub: "Шрифтове, ъгли и плътност на чата.", icon: "type", groups: ["I", "J"] },
     { id: "a11y", title: "Достъпност", sub: "Висок контраст и по-силен контур при фокус.", icon: "eye", groups: ["K"] },
@@ -6578,6 +6807,7 @@ function createCyberneticSettings(host) {
   /* words that people look for and that the texts of a setting do not hold (only the search reads them) */
   var KW = {
     "cyb-scheme": "палитра цветове цвят тема схеми colour color scheme",
+    "rain": "matrix матрица дъжд символи фон rain", "rain-op": "дъжд сила", "ncur": "курсор мишка стрелка неон cursor", "ncur-trail": "курсор следа опашка trail",
     "priv": "стрийм стрийминг скрий замъгли поверителност blur privacy streamer", "priv-names": "стрийм имена замъгли", "priv-avatars": "стрийм аватари снимки замъгли",
     "priv-msgs": "стрийм съобщения замъгли чат", "priv-hover": "стрийм посочване покажи", "hotkey-priv": "клавиш shortcut ctrl shift h стрийм",
     "hud": "дисплей часовник кадри памет лента hud fps ram", "hud-clock": "час часовник", "hud-fps": "кадри fps", "hud-mem": "памет ram",
@@ -6658,7 +6888,7 @@ function createCyberneticSettings(host) {
     return c ? "„" + c.title + "“" : "група " + key;
   }
   function cardTitleOf(g) { return CARD_TITLES[g.key] || g.title; }
-  function noteTextOf(g) { return String(g.note || "").replace(/в група (AA|[A-Z])/g, function (m, k) { return "в " + placeOf(k); }); }
+  function noteTextOf(g) { return String(g.note || "").replace(/в група (AA|AB|[A-Z])/g, function (m, k) { return "в " + placeOf(k); }); }
   function itemTitle(it) { return it.kind === "scheme" ? "Цветова схема" : it.title; }
 
   /* ---- the registry of controls, which updateUi() goes through: the same for both panels ---- */
@@ -7063,6 +7293,7 @@ function createCyberneticSettings(host) {
     else if (g.tool === "profiles") buildProfilesTool(rows);
     else if (g.tool === "rules") buildRulesTool(rows);
     else if (g.tool === "update") buildUpdateTool(rows);
+    else if (g.tool === "styles") buildStylesGroup(rows);
     else buildDiagTool(g.tool, rows);
     entry.hay = norm([cardTitleOf(g), g.note || "", TOOL_KW[key] || "", c.title].join(" "));
     return entry;
@@ -7380,7 +7611,7 @@ function createCyberneticSettings(host) {
     diagStatus: function () { return computeStatus(); }, diagReport: buildReport, diagCheck: checkAll, diagSelf: runSelfTest, diagLog: function () { return dlogBuf.slice(); },
     diagAnim: snapAnims, diagStyles: collectStyles, diagEnv: collectEnv, diagStore: collectStore, diagHz: measureHz, diagNet: function (k) { return netRun(k ? [k] : ["theme", "core", "fonts"]); },
     diagState: function () { return { issues: DG.issues, run: DG.run, mon: !!DG.mon, monLast: DG.monLast ? copy(DG.monLast) : null, net: { theme: DG.net.theme, core: DG.net.core, fonts: DG.net.fonts, at: DG.net.at, busy: copy(DG.net.busy) }, self: DG.self ? { pass: DG.self.pass, fail: DG.self.fail } : null, timers: DG.timers.length, errOn: DG.errOn }; },
-    palette: togglePalette, news: showNews, partCheck: partCheck, xtra: function () { return { bg: auto.bg, fps: XS.fps, hud: !!XS.hud, snow: !!XS.snow, pal: !!XS.pal, news: !!XS.news, audio: XS.audio ? XS.audio.state : "", seen: seenVer, parts: seenParts.slice(), alerted: alerted.slice() }; },
+    palette: togglePalette, style: applyStyle, surprise: surprise, keep: keepSurprise, news: showNews, partCheck: partCheck, xtra: function () { return { bg: auto.bg, fps: XS.fps, hud: !!XS.hud, snow: !!XS.snow, pal: !!XS.pal, news: !!XS.news, audio: XS.audio ? XS.audio.state : "", seen: seenVer, parts: seenParts.slice(), alerted: alerted.slice() }; },
     diagMon: function (on) { if (on === false) monStop("stop"); else monStart(); return !!DG.mon; }
   };
 }
@@ -7706,7 +7937,7 @@ export default definePlugin({
     start() {
         runner = createCyberneticRunner({
             core: createCyberneticSettings,
-            version: "2.3.0",
+            version: "2.4.0",
             load: () => settings.store.kept,
             save: kept => { settings.store.kept = kept; },
             host: {

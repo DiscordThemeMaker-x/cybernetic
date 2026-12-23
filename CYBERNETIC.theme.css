@@ -1,7 +1,7 @@
 /**
  * @name CYBERNETIC
  * @author CYBERNETIC
- * @version 2.3.0
+ * @version 2.4.0
  * @description A human-machine interface for Discord desktop. Near-black panels, thin circuit borders, neon accents, scanlines and moving light traces. Seven colour schemes (one with a hue of your own), a switch for every effect, corner, font and contrast settings, and a Lite mode for weak machines and streaming. Works with Vencord, Vesktop and BetterDiscord.
  */
 
@@ -53,6 +53,7 @@
        :root { --fx-orbit: 0; }      switch one effect off (every effect has its own --fx-* switch, see section 2)
 
    CHANGES
+     2.4.0  New things in the plugin (whole styles, falling characters behind the chat, neon pointer, surprise). The look of the theme does not change.
      2.3.0  New things in the plugin (stream mode, title bar display, command window, sounds, snow, chat text size, warnings). The look of the theme
             does not change.
      2.2.0  A new category in the settings panel, "Диагностика": a table of states, the live monitor, styles and fonts, environment, connection, self-test,
@@ -470,9 +471,9 @@
   --cyb-loops: calc(var(--cyb-motion) * 100000);   /* 0 -> animations have no effect (static lines) */
   --cyb-play: running;                             /* flips to paused while the window is unfocused (the plugin also pauses it after minutes without movement) */
   --cyb-orbit-ease: var(--cyb-econ-ease, linear);   /* message box orbit: the plugin's economical mode sets --cyb-econ-ease to steps(N, end), about half the repaints */
-  --cyb-version: "2.3.0";                          /* read by the settings plugin (theme check); always equal to @version in the header */
-  --cyb-plugin: "2.3.0";                           /* the newest settings plugin that goes with this release: the plugin's update group says so when its own version is lower */
-  --cyb-news: "Режим за стрийм, мини дисплей, команден прозорец (Ctrl+Shift+Space), звуци, неонов сняг, размер на текста и предупреждения.";   /* one line for the update group of the plugin: what is new in this release (no quotes, at most 140 characters) */
+  --cyb-version: "2.4.0";                          /* read by the settings plugin (theme check); always equal to @version in the header */
+  --cyb-plugin: "2.4.0";                           /* the newest settings plugin that goes with this release: the plugin's update group says so when its own version is lower */
+  --cyb-news: "Цели стилове с един клик, Matrix дъжд зад чата, неонов курсор и бутон „Изненадай ме“.";   /* one line for the update group of the plugin: what is new in this release (no quotes, at most 140 characters) */
   --cyb-orbit-t:   var(--line-speed);
   --cyb-bracket-t: calc(var(--line-speed) * 0.9);
   --cyb-scan-t:    calc(var(--line-speed) * 1.5);
