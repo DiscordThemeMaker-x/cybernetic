@@ -97,7 +97,7 @@ import definePlugin, { OptionType } from "@utils/types";
 function createCyberneticSettings(host) {
   "use strict";
   host = host || {};
-  var VERSION = "2.5.0";
+  var VERSION = "2.5.11";
   var PANEL_ID = "cybernetic-settings-panel";
   var STYLE_ID = "cybernetic-settings-overrides";
   var UI_STYLE_ID = "cybernetic-settings-ui";
