@@ -104,7 +104,7 @@ function createCyberneticSettings(host) {
   var CUR_ID = "cybernetic-cursor";                                                  /* the layer of the light and grid around the pointer (1.8.0) */
   var CUR_SIZE = 440, CUR_CELL = 96;                                                 /* what the theme says (--cyb-cur-size, --cyb-cur-cell), if it says nothing */
   var UPD_KEY = "~upd";                                                              /* saved next to the choices: the address of the theme file and what the checks found (1.9.0) */
-  var UI_KEY = "~ui";                                                                /* saved next to the choices: which panel the person uses, "new" or "classic" (2.0.0) */
+  var UI_KEY = "~ui";                                                                /* saved next to the choices: which panel the pеrson uses, "new" or "classic" (2.0.0) */
   var UPD_PROBE_ID = "cybernetic-settings-update-probe", UPD_LIVE_ID = "cybernetic-settings-update-live";
   var UPD_URL_MAX = 400;
   var UPD_WAIT = typeof host.updWaitMs === "number" ? host.updWaitMs : 15000;          /* how long a check or the loading of the file may take */
