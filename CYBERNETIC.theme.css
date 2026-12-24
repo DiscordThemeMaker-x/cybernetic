@@ -1,7 +1,7 @@
 /**
  * @name CYBERNETIC
  * @author CYBERNETIC
- * @version 2.5.0
+ * @version 2.5.1
  * @description A human-machine interface for Discord desktop. Near-black panels, thin circuit borders, neon accents, scanlines and moving light traces. Seven colour schemes (one with a hue of your own), a switch for every effect, corner, font and contrast settings, and a Lite mode for weak machines and streaming. Works with Vencord, Vesktop and BetterDiscord.
  */
 
@@ -53,6 +53,8 @@
        :root { --fx-orbit: 0; }      switch one effect off (every effect has its own --fx-* switch, see section 2)
 
    CHANGES
+     2.5.1  Fixed: the wide box Discord places the emoji / GIF / sticker picker in was painted as a card, and the ring and the
+            sheen on a server icon were square.
      2.5.0  Lighter: the rules that made Chromium restyle the whole chat on every change were rewritten. The newest message is marked by the
             plugin ([data-cyb-last]). The look does not change.
             Fixed: the light and grid around the pointer did not appear since 2.4.0.
@@ -474,9 +476,9 @@
   --cyb-loops: calc(var(--cyb-motion) * 100000);   /* 0 -> animations have no effect (static lines) */
   --cyb-play: running;                             /* flips to paused while the window is unfocused (the plugin also pauses it after minutes without movement) */
   --cyb-orbit-ease: var(--cyb-econ-ease, linear);   /* message box orbit: the plugin's economical mode sets --cyb-econ-ease to steps(N, end), about half the repaints */
-  --cyb-version: "2.5.0";                          /* read by the settings plugin (theme check); always equal to @version in the header */
+  --cyb-version: "2.5.1";                          /* read by the settings plugin (theme check); always equal to @version in the header */
   --cyb-plugin: "2.5.0";                           /* the newest settings plugin that goes with this release: the plugin's update group says so when its own version is lower */
-  --cyb-news: "По-гладко: темата вече не кара Discord да преизчислява целия чат при всяко ново съобщение.";   /* one line for the update group of the plugin: what is new in this release (no quotes, at most 140 characters) */
+  --cyb-news: "Поправено: панелът за GIF и емоджи не се разпъва, а вълната при клик на сървър следва формата на иконата.";   /* one line for the update group of the plugin: what is new in this release (no quotes, at most 140 characters) */
   --cyb-orbit-t:   var(--line-speed);
   --cyb-bracket-t: calc(var(--line-speed) * 0.9);
   --cyb-scan-t:    calc(var(--line-speed) * 1.5);
@@ -2429,8 +2431,10 @@ body::before {
 }
 
 /* ---- 4.19 Modals ------------------------------------------------------------------------------------ */
-/* cards only: full-window layers (settings, app layers) also carry role="dialog" and must keep square corners */
-[role="dialog"]:not([class*="ayer_"]):not([class*="standardSidebarView_"]) {
+/* cards only: full-window layers (settings, app layers) also carry role="dialog" and must keep square corners. So does the
+   wide, invisible box Discord places the emoji / GIF / sticker picker in: the panel you see is inside it (4.16).
+   The last :not() is wrapped in :where() so that the weight of the rule stays what it was. */
+[role="dialog"]:not([class*="ayer_"]):not([class*="standardSidebarView_"]):not(:where([class*="positionContainer_"], :has(> [class*="positionContainer_"], > [class*="drawerSizingWrapper_"]))) {
   background: var(--cyb-raised);
   border: 1px solid var(--cyb-line-strong);
   border-top: 1px solid var(--cyb-cyan);
@@ -3051,6 +3055,7 @@ input[class*="inputDefault_"]:is([type="text"], [type="search"], [type="password
   content: "";
   position: absolute;
   inset: 0;
+  border-radius: 30%;                     /* the icon is cut out with a mask: the box has no radius of its own */
   pointer-events: none;
   background-image: linear-gradient(105deg, transparent 40%, var(--cyb-glow-a) 50%, transparent 60%);
   background-repeat: no-repeat;
@@ -3819,6 +3824,17 @@ input[class*="inputDefault_"]:is([type="text"], [type="search"], [type="password
     opacity: 0;
     transform: scale(var(--cyb-shk-x), var(--cyb-shk-y));
     transition: transform var(--cyb-shock-t) cubic-bezier(0.12, 0.7, 0.2, 1), opacity var(--cyb-shock-t) ease-out;
+  }
+
+  /* Discord cuts a server icon out with a mask, so there is no radius to inherit: the shape of the icon, in percent
+     so that it holds at every size of the ring */
+  [class*="blobContainer_"]::before {
+    border-radius: 30%;
+  }
+
+  /* a channel link may have no radius of its own either: the ring takes the radius of the theme's lit channel row */
+  [data-list-item-id^="channels___"]:not([role="button"])::before {
+    border-radius: var(--cyb-r-md);
   }
 
   [class*="blobContainer_"]:active::before,
