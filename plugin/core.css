@@ -1,4 +1,4 @@
-/* CYBERNETIC plugin core 2.5.0
+/* CYBERNETIC plugin core 2.5.1
    This is not a theme. It is the code of the CYBERNETIC settings plugin, kept as the text of a style sheet, because a style sheet is the one kind of
    file that Discord lets the page load from here (a plain request is refused). The plugin reads it only when the file of the theme says that there
    is a newer plugin: it checks the size and the SHA-256 sum of the code, and then runs it in place of the old core, with no restart. It styles nothing:
