@@ -2434,7 +2434,7 @@ body::before {
 /* cards only: full-window layers (settings, app layers) also carry role="dialog" and must keep square corners. So does the
    wide, invisible box Discord places the emoji / GIF / sticker picker in: the panel you see is inside it (4.16).
    The last :not() is wrapped in :where() so that the weight of the rule stays what it was. */
-[role="dialog"]:not([class*="ayer_"]):not([class*="standardSidebarView_"]):not(:where([class*="positionContainer_"], :has(> [class*="positionContainer_"], > [class*="drawerSizingWrapper_"]))) {
+[role="dialog"]:not([class*="ayer_"]):not([class*="standardSidebarView_"]):not(:where([class*="positionContainer_"], :has([class*="positionContainer_"], [class*="drawerSizingWrapper_"]))) {
   background: var(--cyb-raised);
   border: 1px solid var(--cyb-line-strong);
   border-top: 1px solid var(--cyb-cyan);
