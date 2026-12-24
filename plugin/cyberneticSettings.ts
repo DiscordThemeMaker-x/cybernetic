@@ -97,7 +97,7 @@ import definePlugin, { OptionType } from "@utils/types";
 function createCyberneticSettings(host) {
   "use strict";
   host = host || {};
-  var VERSION = "2.4.0";
+  var VERSION = "2.5.0";
   var PANEL_ID = "cybernetic-settings-panel";
   var STYLE_ID = "cybernetic-settings-overrides";
   var UI_STYLE_ID = "cybernetic-settings-ui";
@@ -162,7 +162,7 @@ function createCyberneticSettings(host) {
      screens; exact = the theme matches the class name exactly (another class name ends the same). plugin/build.py rewrites
      this line from the theme build (data/hooks.json), so the plugin always checks the names its own theme version uses. */
   var HOOKS = /*HOOKS*/[["attachmentContainer",0,0],["autocomplete",0,0],["autocompleteRow",0,0],["autocompleteRowHeading",0,0],["avatarSpeakingOutline",0,0],["avatarStack",0,0],["bar",0,1],["barFill",0,0],["blobContainer",0,0],["blockquoteDivider",0,0],["button",0,0],["buttons",0,0],["channelTextArea",2,0],["chatContent",2,0],["checkbox",0,0],["codeInline",0,0],["colorBrand",0,0],["colorCustom",0,0],["colorDanger",0,0],["colorGreen",0,0],["colorInfo",0,0],["colorPrimary",0,0],["colorRed",0,0],["colorStreamerMode",0,0],["colorWarning",0,0],["connection",0,0],["contentRegion",0,0],["contentWrapper",0,0],["critical-primary",0,0],["critical-secondary",0,0],["divider",0,0],["drawerSizingWrapper",0,0],["edited",0,0],["embedAuthor",0,0],["embedFooter",0,0],["embedFull",0,0],["embedImage",0,0],["embedThumbnail",0,0],["embedTitle",0,0],["ephemeral",0,0],["expressive",0,0],["filenameLinkWrapper",0,0],["folderGroupBackground",0,0],["forumPost",0,0],["grabber",0,0],["groupStart",0,0],["guilds",1,0],["header",0,1],["headerContent",0,0],["hidden",0,0],["icon-only",0,0],["iconBadge",0,0],["iconWrapper",0,0],["imageWrapper",0,0],["inputDefault",0,0],["isUnread",0,0],["item",0,0],["jumpToPresentBar",0,0],["listItem",0,1],["lookFilled",0,0],["lookLink",0,0],["lookOutlined",0,0],["markup",0,0],["members",0,0],["membersGroup",0,0],["membersWrap",0,0],["mentioned",0,0],["message",0,0],["messageListItem",0,0],["modeMuted",0,0],["modeSelected",0,0],["nameTag",0,0],["navButton",0,0],["navButtonActive",0,0],["newMessagesBar",0,0],["notice",0,0],["numberBadge",0,0],["overlay-primary",0,0],["overlay-secondary",0,0],["panels",1,0],["popout",0,0],["popover",0,0],["postTitleText",0,0],["primary",0,1],["privateChannels",0,0],["reaction",0,0],["reactionCount",0,0],["reactionMe",0,0],["repliedMessage",0,0],["replying",0,0],["result",0,0],["rounded",0,0],["rtcConnectionQualityAverage",0,0],["rtcConnectionQualityBad",0,0],["rtcConnectionStatusConnecting",0,0],["rtcConnectionStatusError",0,0],["rtcConnectionStatusLabel",0,0],["scrollableContainer",2,0],["scrollbarDefault",0,0],["scrollbarGhost",0,0],["scrollbarGhostHairline",0,0],["searchBar",0,0],["secondary",0,1],["selectedSource",0,0],["side",0,1],["sidebar",1,0],["sidebarList",0,0],["sidebarListRounded",0,0],["sidebarRegion",0,0],["source",0,0],["sourceName",0,0],["sourcePreviewContainer",0,0],["sourceTypeButtons",0,0],["speaking",0,0],["spoilerContent",0,0],["spoilerWarning",0,0],["standardSidebarView",0,0],["systemMessage",0,0],["threadMessageAccessory",0,0],["threadName",0,0],["tile",0,0],["titleBar",1,0],["titleWrapper",2,1],["toolbar",2,0],["tooltipBrand",0,0],["tooltipGreen",0,0],["tooltipGrey",0,0],["tooltipPointer",0,0],["tooltipPointerBg",0,0],["tooltipPrimary",0,0],["tooltipRed",0,0],["tree",0,1],["unfocused",0,0],["unreadPill",0,0],["upperContainer",2,0],["username",0,0],["winButton",0,0],["winButtonClose",0,0],["winButtonMinMax",0,0],["winButtons",0,0],["wordmark",0,0],["wordmarkWindows",0,0]]/*END-HOOKS*/;
-  var HOOKS_THEME = /*HOOKS-VERSION*/"2.4.0"/*END-HOOKS-VERSION*/;
+  var HOOKS_THEME = /*HOOKS-VERSION*/"2.5.0"/*END-HOOKS-VERSION*/;
   var HOOK_LABELS = { titleBar: "заглавна лента", guilds: "списък със сървъри", sidebar: "колона с канали", panels: "панел на потребителя",
     chatContent: "чат", upperContainer: "заглавие на канала", titleWrapper: "име на канала", toolbar: "бутони в заглавието", channelTextArea: "поле за съобщения", scrollableContainer: "кутия на полето" };
 
@@ -4397,6 +4397,11 @@ function createCyberneticSettings(host) {
              alertN: 0, gone: {}, audio: null, sndAt: 0, bgTimer: 0, snowMonth: -1 };
 
   var NEWS = [
+    ["2.5.0", [
+      "Темата и плъгинът са по-леки: ново съобщение вече не кара Discord да преизчислява целия чат.",
+      "Matrix дъждът не се рисува наново при всяка смяна на канал.",
+      "Поправено: „Светлина и решетка около курсора“ отново работи (не се появяваше от 2.4.0)."
+    ]],
     ["2.4.0", [
       "Цели стилове с един клик: Matrix, Synthwave, Blade Runner и чист минимален (Цветове).",
       "Matrix дъжд зад чата (Атмосфера).",
@@ -4768,6 +4773,8 @@ function createCyberneticSettings(host) {
   function xtraSync() {
     if (!started) return;
     if (!XS.style || !XS.style.isConnected) { XS.style = doc.createElement("style"); XS.style.id = XT_STYLE; doc.head.appendChild(XS.style); }
+    RS.col = "";
+    markSync();
     var t = xtraCss() + styleCss();
     if (XS.style.textContent !== t) XS.style.textContent = t;
     snowSync();
@@ -4779,6 +4786,7 @@ function createCyberneticSettings(host) {
   }
   function xtraTick() {
     hudTick();
+    markSync();
     rainSync();                                                               /* another channel: the chat is a new box */
     trailSync();
     XS.alertN++;
@@ -4806,6 +4814,7 @@ function createCyberneticSettings(host) {
     hideNews();
     hudStopFps();
     styleStop();
+    markStop();
     if (XS.hud) { XS.hud.remove(); XS.hud = null; }
     if (XS.snow) { XS.snow.remove(); XS.snow = null; }
     if (XS.style) { XS.style.remove(); XS.style = null; }
@@ -4817,7 +4826,7 @@ function createCyberneticSettings(host) {
      "Surprise me" (43).
      --------------------------------------------------------------------------------------------------------------- */
   var XT_RAIN = "cybernetic-rain", XT_TRAIL = "cybernetic-trail";
-  var RS = { box: null, sig: "", url: "", probe: null, trail: null, dots: [], x: 0, y: 0, raf: 0, on: false };
+  var RS = { box: null, sig: "", col: "", age: 0, tiles: {}, url: "", probe: null, trail: null, dots: [], x: 0, y: 0, raf: 0, on: false };
 
   /* the accessibility choices and Lite stay the person's own: a style never touches them */
   function styleKeys() {
@@ -4935,23 +4944,28 @@ function createCyberneticSettings(host) {
       RS.box.appendChild(el("i")); RS.box.appendChild(el("i"));
       host.appendChild(RS.box);                                          /* last: the chat keeps its own children where they were */
     }
-    colour = themeColour("--cyb-cyan", "#19FF6E");
+    if (!RS.col || ++RS.age > 15) { RS.col = themeColour("--cyb-cyan", "#19FF6E"); RS.age = 0; }
+    colour = RS.col;
     if (RS.sig !== colour || !RS.box.firstChild.style.backgroundImage) {
-      a = rainTile(colour, 7919); b = rainTile(colour, 104729);
+      if (!RS.tiles[colour]) {
+        if (Object.keys(RS.tiles).length >= 4) RS.tiles = {};
+        RS.tiles[colour] = [rainTile(colour, 7919), rainTile(colour, 104729)];
+      }
+      a = RS.tiles[colour][0]; b = RS.tiles[colour][1];
       for (i = 0; i < 2; i++) RS.box.children[i].style.backgroundImage = 'url("' + (i ? b : a) + '")';
       RS.sig = colour;
     }
   }
 
   /* ---- 42 ---- */
-  function cursorWanted() { return started && themeOn() && val("ncur") === 1; }
+  function neonWanted() { return started && themeOn() && val("ncur") === 1; }
   function arrowUrl(fill, glow) {
     var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28"><path d="M4 3 L4 22 L9.5 17.5 L13 25 L17 23 L13.5 16 L21 15.5 Z" fill="#07090D" stroke="' + glow + '" stroke-width="4" stroke-opacity=".35" stroke-linejoin="round"/><path d="M4 3 L4 22 L9.5 17.5 L13 25 L17 23 L13.5 16 L21 15.5 Z" fill="#07090D" stroke="' + fill + '" stroke-width="1.6" stroke-linejoin="round"/></svg>';
     return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '") 4 3';
   }
   function cursorCss() {
     var a, p, c, m;
-    if (!cursorWanted()) return "";
+    if (!neonWanted()) return "";
     c = themeColour("--cyb-cyan", "#00F0FF"); m = themeColour("--cyb-magenta", "#FF2BD6");
     a = arrowUrl(c, c); p = arrowUrl(m, m);
     return "html,html body,html body *{cursor:" + a + ",auto!important}" +
@@ -4959,7 +4973,7 @@ function createCyberneticSettings(host) {
       'html body :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),textarea,[contenteditable="true"],[role="textbox"],[id^="message-content-"]),html body :is([contenteditable="true"],[role="textbox"],[id^="message-content-"]) *{cursor:text!important}' +
       'html body [class*="resize"]{cursor:ew-resize!important}';
   }
-  function trailWanted() { return cursorWanted() && val("ncur-trail") === 1 && !liteNow() && !auto.bg && !auto.idle && val("line-motion") !== 0 && !mqOn("prefers-reduced-motion: reduce"); }
+  function trailWanted() { return neonWanted() && val("ncur-trail") === 1 && !liteNow() && !auto.bg && !auto.idle && val("line-motion") !== 0 && !mqOn("prefers-reduced-motion: reduce"); }
   function trailStep() {
     var px = RS.x, py = RS.y, moving = false, i, d;
     RS.raf = 0;
@@ -5019,7 +5033,49 @@ function createCyberneticSettings(host) {
     }
     return out;
   }
-  function styleStop() { rainRemove(); trailRemove(); }
+  function styleStop() { rainRemove(); trailRemove(); RS.tiles = {}; RS.col = ""; }
+  /* ---------------------------------------------------------------------------------------------------------------
+     2.5.0: the newest message is marked here, so the theme does not have to ask "is there a message after this one?"
+     (that question made the browser restyle the whole chat on every change).
+     --------------------------------------------------------------------------------------------------------------- */
+  var MK = { list: null, last: null, el: null, obs: null };
+  var MK_ATTR = "data-cyb-last";
+
+  function newestIn(list) {
+    var e = list.lastElementChild;
+    while (e && !(e.id && e.id.indexOf("chat-messages-") === 0)) e = e.previousElementSibling;
+    return e;
+  }
+  function markNew() {
+    var last;
+    if (!MK.list) return;
+    last = newestIn(MK.list);
+    if (last === MK.last) return;                                        /* older messages loaded above, or nothing new */
+    MK.last = last;
+    if (MK.el) MK.el.removeAttribute(MK_ATTR);
+    MK.el = last;
+    if (last) last.setAttribute(MK_ATTR, "");
+  }
+  function markStop() {
+    if (MK.obs) MK.obs.disconnect();
+    if (MK.el) MK.el.removeAttribute(MK_ATTR);
+    MK.list = MK.last = MK.el = MK.obs = null;
+  }
+  /* only the list of the open channel is watched, and only its own children: one callback per message, nothing else */
+  function markSync() {
+    var m, list;
+    if (!started || !win.MutationObserver || val("fx-arrive") !== 1 || !themeOn()) { markStop(); return; }
+    if (MK.list && MK.list.isConnected) return;
+    markStop();
+    m = doc.querySelector('[id^="chat-messages-"]');
+    list = m && m.parentElement;
+    if (!list) return;
+    MK.list = list;
+    MK.last = newestIn(list);                                            /* opening a channel is not an arrival */
+    MK.obs = new win.MutationObserver(markNew);
+    MK.obs.observe(list, { childList: true });
+  }
+
   /* ===== Диагностика (2.2.0) ===== *//* ---------------------------------------------------------------------------------------------------------------
    Diagnostics (2.2.0)
    The category "Диагностика" gathers every check and every measurement the plugin can make, in eight cards (S status, N theme check, T performance and
@@ -7937,7 +7993,7 @@ export default definePlugin({
     start() {
         runner = createCyberneticRunner({
             core: createCyberneticSettings,
-            version: "2.4.0",
+            version: "2.5.0",
             load: () => settings.store.kept,
             save: kept => { settings.store.kept = kept; },
             host: {

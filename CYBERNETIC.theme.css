@@ -1,7 +1,7 @@
 /**
  * @name CYBERNETIC
  * @author CYBERNETIC
- * @version 2.4.0
+ * @version 2.5.0
  * @description A human-machine interface for Discord desktop. Near-black panels, thin circuit borders, neon accents, scanlines and moving light traces. Seven colour schemes (one with a hue of your own), a switch for every effect, corner, font and contrast settings, and a Lite mode for weak machines and streaming. Works with Vencord, Vesktop and BetterDiscord.
  */
 
@@ -53,6 +53,9 @@
        :root { --fx-orbit: 0; }      switch one effect off (every effect has its own --fx-* switch, see section 2)
 
    CHANGES
+     2.5.0  Lighter: the rules that made Chromium restyle the whole chat on every change were rewritten. The newest message is marked by the
+            plugin ([data-cyb-last]). The look does not change.
+            Fixed: the light and grid around the pointer did not appear since 2.4.0.
      2.4.0  New things in the plugin (whole styles, falling characters behind the chat, neon pointer, surprise). The look of the theme does not change.
      2.3.0  New things in the plugin (stream mode, title bar display, command window, sounds, snow, chat text size, warnings). The look of the theme
             does not change.
@@ -471,9 +474,9 @@
   --cyb-loops: calc(var(--cyb-motion) * 100000);   /* 0 -> animations have no effect (static lines) */
   --cyb-play: running;                             /* flips to paused while the window is unfocused (the plugin also pauses it after minutes without movement) */
   --cyb-orbit-ease: var(--cyb-econ-ease, linear);   /* message box orbit: the plugin's economical mode sets --cyb-econ-ease to steps(N, end), about half the repaints */
-  --cyb-version: "2.4.0";                          /* read by the settings plugin (theme check); always equal to @version in the header */
-  --cyb-plugin: "2.4.0";                           /* the newest settings plugin that goes with this release: the plugin's update group says so when its own version is lower */
-  --cyb-news: "Цели стилове с един клик, Matrix дъжд зад чата, неонов курсор и бутон „Изненадай ме“.";   /* one line for the update group of the plugin: what is new in this release (no quotes, at most 140 characters) */
+  --cyb-version: "2.5.0";                          /* read by the settings plugin (theme check); always equal to @version in the header */
+  --cyb-plugin: "2.5.0";                           /* the newest settings plugin that goes with this release: the plugin's update group says so when its own version is lower */
+  --cyb-news: "По-гладко: темата вече не кара Discord да преизчислява целия чат при всяко ново съобщение.";   /* one line for the update group of the plugin: what is new in this release (no quotes, at most 140 characters) */
   --cyb-orbit-t:   var(--line-speed);
   --cyb-bracket-t: calc(var(--line-speed) * 0.9);
   --cyb-scan-t:    calc(var(--line-speed) * 1.5);
@@ -3071,7 +3074,7 @@ input[class*="inputDefault_"]:is([type="text"], [type="search"], [type="password
    The title bar carries a focused/unfocused class. Everything after it in the DOM inherits the paused state
    (a sibling selector, so it costs nothing). If this build of Discord does not expose the state this rule
    simply never matches and the lines keep running; Chromium already stops animations in hidden windows. */
-[class*="titleBar_"][class*="unfocused_"] ~ * {
+[class*="titleBar_"][class*="unfocused_"] ~ :is([class*="base_"], [class*="content_"], [class*="layers_"]) {
   --cyb-play: paused;
 }
 
@@ -3733,14 +3736,14 @@ input[class*="inputDefault_"]:is([type="text"], [type="search"], [type="password
    The last message of the list is the one that has no message after it. The message itself jolts; its own ::after (Discord
    draws the mention and reply bar on ::before, which is left alone) carries the band and the lit edge. */
 @container style(--fx-arrive: 1) and style(--cyb-evt: 1) {
-  [id^="chat-messages-"]:not(:has(~ [id^="chat-messages-"])) > [class*="message_"] {
+  [id^="chat-messages-"]:is(:last-child, [data-cyb-last]) > [class*="message_"] {
     animation-name: cyb-arrive;
     animation-duration: var(--cyb-arrive-t);
     animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
     animation-iteration-count: calc(var(--fx-arrive) * var(--cyb-once));
   }
 
-  [id^="chat-messages-"]:not(:has(~ [id^="chat-messages-"])) > [class*="message_"]::after {
+  [id^="chat-messages-"]:is(:last-child, [data-cyb-last]) > [class*="message_"]::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -4016,13 +4019,13 @@ input[class*="inputDefault_"]:is([type="text"], [type="search"], [type="password
       linear-gradient(to right, transparent calc(var(--cyb-rd-x) - 0.5px), var(--cyb-rd-line) calc(var(--cyb-rd-x) - 0.5px) calc(var(--cyb-rd-x) + 0.5px), transparent calc(var(--cyb-rd-x) + 0.5px)),
       linear-gradient(to bottom, transparent calc(50% - 0.5px), var(--cyb-rd-line) calc(50% - 0.5px) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
       repeating-radial-gradient(circle at var(--cyb-rd-x) 50%, transparent 0 21px, var(--cyb-rd-ring) 21px 22px);
-    opacity: 0.72;
+    opacity: var(--cyb-rd-live, 0.72);
     transition: opacity calc(var(--cyb-once) * 0.35s) linear;        /* the rings brighten while somebody speaks; no fade without motion */
   }
 
   /* somebody in the channel list is speaking (the same marker the signal bars read, which includes your own push-to-talk) */
-  [class*="sidebar_"]:has([class*="speaking_"]) > [class*="panels_"] [class*="connection_"]::before {
-    opacity: 1;
+  [class*="sidebar_"]:has([class*="speaking_"]) > [class*="panels_"] {
+    --cyb-rd-live: 1;
   }
 
   /* the beam: a wedge that fades in behind a thin bright leading edge, around the same point as the rings, and fades out with the
@@ -4036,20 +4039,20 @@ input[class*="inputDefault_"]:is([type="text"], [type="search"], [type="password
     -webkit-mask-image: radial-gradient(circle at var(--cyb-rd-x) 50%, var(--cyb-black) 0 88px, transparent 150px);
     mask-image: radial-gradient(circle at var(--cyb-rd-x) 50%, var(--cyb-black) 0 88px, transparent 150px);
     animation-name: cyb-radar;
-    animation-duration: var(--cyb-radar-t);
+    animation-duration: calc(var(--cyb-radar-t) * var(--cyb-rd-k, 1));
     animation-timing-function: linear;
-    animation-iteration-count: calc(var(--fx-radar) * var(--cyb-loops));
+    animation-iteration-count: calc(var(--fx-radar) * var(--cyb-loops) * var(--cyb-rd-n, 1));
     animation-play-state: var(--cyb-play);
   }
 
   /* the call is being set up or re-established: the beam searches faster */
-  [class*="sidebar_"] > [class*="panels_"]:has([class*="rtcConnectionStatusConnecting_"]) [class*="connection_"]::after {
-    animation-duration: calc(var(--cyb-radar-t) * 0.4);
+  [class*="sidebar_"] > [class*="panels_"]:has([class*="rtcConnectionStatusConnecting_"]) {
+    --cyb-rd-k: 0.4;
   }
 
   /* the connection failed: the beam stops where it is (zero turns is the still pose) */
-  [class*="sidebar_"] > [class*="panels_"]:has([class*="rtcConnectionStatusError_"]) [class*="connection_"]::after {
-    animation-iteration-count: 0;
+  [class*="sidebar_"] > [class*="panels_"]:has([class*="rtcConnectionStatusError_"]) {
+    --cyb-rd-n: 0;
   }
 }
 
@@ -4063,7 +4066,7 @@ input[class*="inputDefault_"]:is([type="text"], [type="search"], [type="password
    status colour. Variables are set on the foreignObject and inherited by the ring:
      --cyb-rg-c    colour    --cyb-rg-a  how much of it    --cyb-rg-on  length of a segment    --cyb-rg-cut  an arc of the ring left dark */
 @container style(--fx-ring: 1) {
-  foreignObject:has(~ rect[mask]) {
+  svg > foreignObject:has(~ rect[mask]) {
     --cyb-rg-c: var(--line-color-a);        /* a status that cannot be told: the neutral ring */
     --cyb-rg-a: 55%;
     --cyb-rg-on: 24deg;
@@ -4071,29 +4074,29 @@ input[class*="inputDefault_"]:is([type="text"], [type="search"], [type="password
     --cyb-rg-track: color-mix(in srgb, var(--cyb-void) 58%, transparent);
   }
 
-  foreignObject:has(~ rect[mask*="status-online"]) {
+  svg > foreignObject:has(~ rect[mask*="status-online"]) {
     --cyb-rg-c: var(--cyb-online);
     --cyb-rg-a: 100%;
   }
 
-  foreignObject:has(~ rect[mask*="status-idle"]) {
+  svg > foreignObject:has(~ rect[mask*="status-idle"]) {
     --cyb-rg-c: var(--cyb-warning);
     --cyb-rg-a: 100%;
     --cyb-rg-cut: 90deg;                    /* the upper right quarter is dark: a moon, so idle is not only a colour */
   }
 
-  foreignObject:has(~ rect[mask*="status-dnd"]) {
+  svg > foreignObject:has(~ rect[mask*="status-dnd"]) {
     --cyb-rg-c: var(--cyb-danger);
     --cyb-rg-a: 100%;
     --cyb-rg-on: 29deg;                     /* an almost closed ring */
   }
 
-  foreignObject:has(~ rect[mask*="status-streaming"]) {
+  svg > foreignObject:has(~ rect[mask*="status-streaming"]) {
     --cyb-rg-c: var(--cyb-magenta);
     --cyb-rg-a: 100%;
   }
 
-  foreignObject:has(~ rect[mask*="status-offline"]) {
+  svg > foreignObject:has(~ rect[mask*="status-offline"]) {
     --cyb-rg-c: var(--cyb-muted);
     --cyb-rg-a: 40%;
   }
@@ -4102,7 +4105,7 @@ input[class*="inputDefault_"]:is([type="text"], [type="search"], [type="password
     position: relative;
   }
 
-  foreignObject:has(~ rect[mask]) [class*="avatarStack_"]::after {
+  svg:has(> rect[mask]) > foreignObject [class*="avatarStack_"]::after {
     content: "";
     position: absolute;
     left: 0;
@@ -4192,7 +4195,7 @@ input[class*="inputDefault_"]:is([type="text"], [type="search"], [type="password
    ========================================================================== */
 
 /* ---- 6.1 Title bar / top bar -------------------------------------------------------------------------- */
-:is([class^="bar_"],[class*=" bar_"]):has([class*="winButtons_"]),
+:is([class^="bar_"],[class*=" bar_"]):has(> [class*="winButtons_"], > * > [class*="winButtons_"], > * > * > [class*="winButtons_"]),
 [class*="titleBar_"] {
   background: var(--cyb-void);
   box-shadow: 0 1px 0 var(--cyb-line);
@@ -4251,7 +4254,7 @@ html {
 
 /* the server list and the title bar are the same Void, so their junction cannot show a step */
 [class*="guilds_"],
-:is([class^="bar_"],[class*=" bar_"]):has([class*="winButtons_"]) {
+:is([class^="bar_"],[class*=" bar_"]):has(> [class*="winButtons_"], > * > [class*="winButtons_"], > * > * > [class*="winButtons_"]) {
   background-color: var(--cyb-void);
 }
 
@@ -4351,7 +4354,7 @@ html {
   }
 
   /* the event effects (section 5c): the decoration goes, the system colours stay */
-  [id^="chat-messages-"]:not(:has(~ [id^="chat-messages-"])) > [class*="message_"]::after,
+  [id^="chat-messages-"]:is(:last-child, [data-cyb-last]) > [class*="message_"]::after,
   [class*="blobContainer_"]::before,
   [data-list-item-id^="channels___"]:not([role="button"])::before,
   [class*="lookFilled_"]::before,
@@ -4370,7 +4373,7 @@ html {
   /* the HUD details (section 5d): the radar screen, the ring segments and the layer around the pointer go, the system colours stay */
   [class*="sidebar_"] > [class*="panels_"] [class*="connection_"]::before,
   [class*="sidebar_"] > [class*="panels_"] [class*="connection_"]::after,
-  foreignObject:has(~ rect[mask]) [class*="avatarStack_"]::after {
+  svg:has(> rect[mask]) > foreignObject [class*="avatarStack_"]::after {
     background-image: none;
   }
 
@@ -4415,8 +4418,8 @@ html {
   [class*="sidebar_"]:has([class*="speaking_"]) > [class*="panels_"] [class*="rtcConnectionStatusLabel_"]::after,
   [class*="sidebar_"] > [class*="panels_"]:has([class*="rtcConnectionStatusConnecting_"]) [class*="rtcConnectionStatusLabel_"]::after,
   [class*="notice_"]:is([class*="colorBrand_"], [class*="colorCustom_"], [class*="colorInfo_"], [class*="colorWarning_"], [class*="colorDanger_"], [class*="colorStreamerMode_"]),
-  [id^="chat-messages-"]:not(:has(~ [id^="chat-messages-"])) > [class*="message_"],           /* the event effects (5c) */
-  [id^="chat-messages-"]:not(:has(~ [id^="chat-messages-"])) > [class*="message_"]::after,
+  [id^="chat-messages-"]:is(:last-child, [data-cyb-last]) > [class*="message_"],           /* the event effects (5c) */
+  [id^="chat-messages-"]:is(:last-child, [data-cyb-last]) > [class*="message_"]::after,
   [class*="spoilerContent_"]:not([class*="hidden_"]):focus,
   [id^="chat-messages-"] [class*="imageWrapper_"]::after,
   [id^="chat-messages-"] [class*="embedFull_"]::after,
