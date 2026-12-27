@@ -1,7 +1,7 @@
 /**
  * @name CyberneticSettings
  * @author CYBERNETIC
- * @version 2.5.0
+ * @version 2.6.0
  * @description A settings panel for the CYBERNETIC theme: a button next to the inbox icon opens it. Seven colour schemes (one hue slider colours the whole palette), fonts, corners, contrast and focus, Lite mode and a switch for every effect (and four optional atmosphere effects: a nebula behind the chat, stardust behind the server icons, a runner on the window edge, a CRT roll; four that move only when something happens: the newest message arrives with a shake and a scan, a shock ring on press, classified hidden spoilers, a holo sheen and corner marks on pictures; and three HUD details: a radar in the call panel, a status ring on avatars, and a light with a fine grid that follows the mouse pointer), applied at once and remembered. Profiles you can export as text, a scheme per server, a schedule. Diagnostics: a table of states, theme check, frame test and live monitor, styles and fonts on the page, environment, connection, self-test, log and a report to send; also show element, screen tour, automatic saving, update of the theme from an address you give. A new panel (categories on the left, a search box, a page of what you changed) with the old one kept as „Класически вид“. Since 2.1.0 the plugin updates itself together with the theme (one button, no restart).
  */
 
@@ -86,7 +86,7 @@
 function createCyberneticSettings(host) {
   "use strict";
   host = host || {};
-  var VERSION = "2.5.0";
+  var VERSION = "2.6.0";
   var PANEL_ID = "cybernetic-settings-panel";
   var STYLE_ID = "cybernetic-settings-overrides";
   var UI_STYLE_ID = "cybernetic-settings-ui";
@@ -104,7 +104,7 @@ function createCyberneticSettings(host) {
   var CUR_ID = "cybernetic-cursor";                                                  /* the layer of the light and grid around the pointer (1.8.0) */
   var CUR_SIZE = 440, CUR_CELL = 96;                                                 /* what the theme says (--cyb-cur-size, --cyb-cur-cell), if it says nothing */
   var UPD_KEY = "~upd";                                                              /* saved next to the choices: the address of the theme file and what the checks found (1.9.0) */
-  var UI_KEY = "~ui";                                                                /* saved next to the choices: which panel the pеrson uses, "new" or "classic" (2.0.0) */
+  var UI_KEY = "~ui";                                                                /* saved next to the choices: which panel the person uses, "new" or "classic" (2.0.0) */
   var UPD_PROBE_ID = "cybernetic-settings-update-probe", UPD_LIVE_ID = "cybernetic-settings-update-live";
   var UPD_URL_MAX = 400;
   var UPD_WAIT = typeof host.updWaitMs === "number" ? host.updWaitMs : 15000;          /* how long a check or the loading of the file may take */
@@ -151,7 +151,7 @@ function createCyberneticSettings(host) {
      screens; exact = the theme matches the class name exactly (another class name ends the same). plugin/build.py rewrites
      this line from the theme build (data/hooks.json), so the plugin always checks the names its own theme version uses. */
   var HOOKS = /*HOOKS*/[["attachmentContainer",0,0],["autocomplete",0,0],["autocompleteRow",0,0],["autocompleteRowHeading",0,0],["avatarSpeakingOutline",0,0],["avatarStack",0,0],["bar",0,1],["barFill",0,0],["blobContainer",0,0],["blockquoteDivider",0,0],["button",0,0],["buttons",0,0],["channelTextArea",2,0],["chatContent",2,0],["checkbox",0,0],["codeInline",0,0],["colorBrand",0,0],["colorCustom",0,0],["colorDanger",0,0],["colorGreen",0,0],["colorInfo",0,0],["colorPrimary",0,0],["colorRed",0,0],["colorStreamerMode",0,0],["colorWarning",0,0],["connection",0,0],["contentRegion",0,0],["contentWrapper",0,0],["critical-primary",0,0],["critical-secondary",0,0],["divider",0,0],["drawerSizingWrapper",0,0],["edited",0,0],["embedAuthor",0,0],["embedFooter",0,0],["embedFull",0,0],["embedImage",0,0],["embedThumbnail",0,0],["embedTitle",0,0],["ephemeral",0,0],["expressive",0,0],["filenameLinkWrapper",0,0],["folderGroupBackground",0,0],["forumPost",0,0],["grabber",0,0],["groupStart",0,0],["guilds",1,0],["header",0,1],["headerContent",0,0],["hidden",0,0],["icon-only",0,0],["iconBadge",0,0],["iconWrapper",0,0],["imageWrapper",0,0],["inputDefault",0,0],["isUnread",0,0],["item",0,0],["jumpToPresentBar",0,0],["listItem",0,1],["lookFilled",0,0],["lookLink",0,0],["lookOutlined",0,0],["markup",0,0],["members",0,0],["membersGroup",0,0],["membersWrap",0,0],["mentioned",0,0],["message",0,0],["messageListItem",0,0],["modeMuted",0,0],["modeSelected",0,0],["nameTag",0,0],["navButton",0,0],["navButtonActive",0,0],["newMessagesBar",0,0],["notice",0,0],["numberBadge",0,0],["overlay-primary",0,0],["overlay-secondary",0,0],["panels",1,0],["popout",0,0],["popover",0,0],["postTitleText",0,0],["primary",0,1],["privateChannels",0,0],["reaction",0,0],["reactionCount",0,0],["reactionMe",0,0],["repliedMessage",0,0],["replying",0,0],["result",0,0],["rounded",0,0],["rtcConnectionQualityAverage",0,0],["rtcConnectionQualityBad",0,0],["rtcConnectionStatusConnecting",0,0],["rtcConnectionStatusError",0,0],["rtcConnectionStatusLabel",0,0],["scrollableContainer",2,0],["scrollbarDefault",0,0],["scrollbarGhost",0,0],["scrollbarGhostHairline",0,0],["searchBar",0,0],["secondary",0,1],["selectedSource",0,0],["side",0,1],["sidebar",1,0],["sidebarList",0,0],["sidebarListRounded",0,0],["sidebarRegion",0,0],["source",0,0],["sourceName",0,0],["sourcePreviewContainer",0,0],["sourceTypeButtons",0,0],["speaking",0,0],["spoilerContent",0,0],["spoilerWarning",0,0],["standardSidebarView",0,0],["systemMessage",0,0],["threadMessageAccessory",0,0],["threadName",0,0],["tile",0,0],["titleBar",1,0],["titleWrapper",2,1],["toolbar",2,0],["tooltipBrand",0,0],["tooltipGreen",0,0],["tooltipGrey",0,0],["tooltipPointer",0,0],["tooltipPointerBg",0,0],["tooltipPrimary",0,0],["tooltipRed",0,0],["tree",0,1],["unfocused",0,0],["unreadPill",0,0],["upperContainer",2,0],["username",0,0],["winButton",0,0],["winButtonClose",0,0],["winButtonMinMax",0,0],["winButtons",0,0],["wordmark",0,0],["wordmarkWindows",0,0]]/*END-HOOKS*/;
-  var HOOKS_THEME = /*HOOKS-VERSION*/"2.5.0"/*END-HOOKS-VERSION*/;
+  var HOOKS_THEME = /*HOOKS-VERSION*/"2.6.0"/*END-HOOKS-VERSION*/;
   var HOOK_LABELS = { titleBar: "заглавна лента", guilds: "списък със сървъри", sidebar: "колона с канали", panels: "панел на потребителя",
     chatContent: "чат", upperContainer: "заглавие на канала", titleWrapper: "име на канала", toolbar: "бутони в заглавието", channelTextArea: "поле за съобщения", scrollableContainer: "кутия на полето" };
 
@@ -191,7 +191,14 @@ function createCyberneticSettings(host) {
     ] },
     { key: "B", title: "Режим", open: true, items: [
       sw("lite-mode", "Lite режим", "За слаби компютри и стрийминг: нищо не се движи, няма растер, сиянието е по-слабо. Видът остава.", 0),
-      sw("line-motion", "Движение на линиите", "Изключено: линиите остават неподвижни, но светят.")
+      sw("line-motion", "Движение на линиите", "Изключено: линиите остават неподвижни, но светят."),
+      pl(ch("anim-fps", "Кадри на анимациите", "„Гладко“: ъглите, дъждът, снегът и облаците се прерисуват по-рядко, без видима разлика; бързите линии са на кадрите на екрана. „Балансирано“: над 100 Hz и бързите линии са на 60–80 кадъра. „Пестеливо“: всичко около 30. „Според екрана“: без ограничения.", 1,
+        [{ v: 0, label: "Според екрана" }, { v: 1, label: "Гладко" }, { v: 2, label: "Балансирано" }, { v: 3, label: "Пестеливо" }]))
+    ] },
+    { key: "AP", title: "Автопилот", tool: "pilot", open: true, items: [
+      pl(sw("autopilot", "Автопилот", "Разглежда компютъра и сам държи изключени тежките неща, ако силите не стигат; следи и кадрите. Нищо не включва сам и не трие твоите избори.", 0)),
+      pl(ch("autopilot-level", "Ниво на Автопилота", "„Сам“ избира според компютъра и слиза надолу, ако кадрите паднат. Другите са твърди нива.", 0,
+        [{ v: 0, label: "Сам" }, { v: 1, label: "Максимум" }, { v: 2, label: "Балансиран" }, { v: 3, label: "Пестелив" }, { v: 4, label: "Минимален" }]))
     ] },
     { key: "C", title: "Линии", open: true, items: [
       sw("fx-orbit", "Орбита", "Кометата около полето за съобщения и твоя панел."),
@@ -472,7 +479,9 @@ function createCyberneticSettings(host) {
     upd = cleanUpd(null); updTouched = false;
     uiPref = "new"; uiTouched = false;
     seenVer = ""; seenParts = []; alerted = []; hadPlugin = false;
+    PILOT.mine = {}; PILOT.base = 0; PILOT.down = 0; PILOT.why = []; PILOT.hw = null; PILOT.set = {}; PILOT.level = 0;
     if (saved && typeof saved === "object") {
+      pilotLoad(saved);
       hadPlugin = !!saved[HELLO_KEY];
       seenVer = typeof saved[SEEN_KEY] === "string" ? saved[SEEN_KEY].slice(0, 12) : "";
       seenParts = cleanNames(saved[PARTS_KEY]); alerted = cleanNames(saved[ALERTED_KEY]);
@@ -513,11 +522,13 @@ function createCyberneticSettings(host) {
   }
   /* a Lite the plugin forces (automatic saving, the frame test) must not look like the person's own choice in the panel */
   function forcing() { return !!(auto.battery || auto.fps || testForce); }
-  function beforeForce() { if (!forcing()) liteBase = effective(BY_ID["lite-mode"]); }
+  function beforeForce() { if (!forcing()) liteBase = pilotVal("lite-mode") !== undefined ? ownValue("lite-mode") : effective(BY_ID["lite-mode"]); }
   function liteNow() { return val("lite-mode") === 1 || auto.battery || auto.fps; }
   /* what is on screen: the layer of a server or of the schedule first, then the person's own choice, then whatever the page says */
   function val(id) {
     if (ovl[id] !== undefined) return ovl[id];
+    var p = pilotVal(id);
+    if (p !== undefined) return p;
     if (state[id] !== undefined) return state[id];
     if (id === "lite-mode" && forcing()) return liteBase;
     return effective(BY_ID[id]);
@@ -541,6 +552,7 @@ function createCyberneticSettings(host) {
      Only what the panel has set is written, so everything else stays exactly as the theme file and Quick CSS say. */
   function cssText() {
     var parts = [], user, layer;
+    pilotSync();
     ITEMS.forEach(function (it) {
       if (it.plugin || state[it.id] === undefined) return;
       parts.push("--" + it.id + ":" + cssValue(it, state[it.id]));
@@ -555,6 +567,8 @@ function createCyberneticSettings(host) {
   function econEase() { return "steps(" + Math.max(12, Math.min(900, Math.round(30 * val("line-speed")))) + ", end)"; }
   function autoCss() {
     var d = [];
+    /* what the Autopilot holds goes first: a server's rule, the schedule and a forced Lite win over it */
+    ITEMS.forEach(function (it) { var p; if (it.plugin || ovl[it.id] !== undefined) return; p = pilotVal(it.id); if (p !== undefined) d.push("--" + it.id + ":" + cssValue(it, p)); });
     /* the layer of a server or of the schedule goes first: a forced Lite below wins over it */
     ITEMS.forEach(function (it) { if (!it.plugin && ovl[it.id] !== undefined) d.push("--" + it.id + ":" + cssValue(it, ovl[it.id])); });
     if (testForce) {
@@ -593,6 +607,7 @@ function createCyberneticSettings(host) {
     if (seenVer) out[SEEN_KEY] = seenVer;
     if (seenParts.length) out[PARTS_KEY] = seenParts.slice();
     if (alerted.length) out[ALERTED_KEY] = alerted.slice();
+    if (state["autopilot"] === 1) { out[PM_KEY] = Object.keys(PILOT.mine); if (PILOT.base) out[PILOT_KEY] = { b: PILOT.base }; }
     try { if (host.save) host.save(out); } catch (e) { /* the settings still work for this session */ }
   }
   function scheduleSave() {
@@ -643,6 +658,12 @@ function createCyberneticSettings(host) {
     return (p.l ? "с цвят, шрифт и форма" : "само ефекти и вид") + " · " + (n ? n + (n === 1 ? " настройка" : " настройки") : "всичко по подразбиране");
   }
 
+  function pilotLoad(saved) {
+    var b = saved[PILOT_KEY] ? +saved[PILOT_KEY].b : 0;
+    cleanNames(saved[PM_KEY]).forEach(function (id) { if (BY_ID[id]) PILOT.mine[id] = 1; });
+    if (b === 1 || b === 2 || b === 3 || b === 4) PILOT.base = b;
+  }
+
   function rememberUndo() { lastUndo = { state: copy(state), profiles: copy(profiles), touched: profilesTouched, servers: copy(servers), sched: copy(sched) }; }
   function undo() {
     if (!lastUndo) return;
@@ -663,7 +684,7 @@ function createCyberneticSettings(host) {
 
   function applyProfile(p) {
     rememberUndo();
-    profileKeys(p).forEach(function (k) { if (p.s[k] !== undefined) state[k] = p.s[k]; else delete state[k]; });
+    profileKeys(p).forEach(function (k) { if (p.s[k] !== undefined) { state[k] = p.s[k]; pilotMine(k); } else delete state[k]; });
     apply(true);
     toast("CYBERNETIC: профил „" + p.n + "“ е приложен.", [{ label: "Върни", run: undo }], 8000);
   }
@@ -816,6 +837,7 @@ function createCyberneticSettings(host) {
     if (!r.ok) return r;
     rememberUndo();
     state = r.set; profiles = r.profiles; profilesTouched = true; servers = r.servers; sched = r.sched;
+    PILOT.mine = {}; PILOT.down = 0;
     changedLists();
     apply(true);
     toast("CYBERNETIC: внесох " + Object.keys(r.set).length + " настройки, " + r.profiles.length + " профила, " + Object.keys(r.servers).length + " правила за сървъри и " + r.sched.length + " за график.", [{ label: "Върни", run: undo }], 15000);
@@ -973,6 +995,8 @@ function createCyberneticSettings(host) {
     r(P + " .cyb-ui-hue::-webkit-slider-thumb", "margin-top:-4px");
     r(P + " .cyb-ui-locked .cyb-ui-main," + P + " .cyb-ui-locked .cyb-ui-rng," + P + " .cyb-ui-locked .cyb-ui-sw", "opacity:.55");
     r(P + " .cyb-ui-lock", "font-size:12px;line-height:1.35;color:var(--c-warn)");
+    r(P + " .cyb-ui-lock.cyb-ui-bypilot", "color:var(--c-cyan)");
+    r(P + " .cyb-ui-pilot", "display:flex;flex-direction:column;gap:3px;margin:6px 0 8px");
     r(P + " .cyb-ui-plist," + P + " .cyb-ui-rlist", "display:grid;gap:4px;margin:6px 0;padding:0;list-style:none");
     r(P + " .cyb-ui-prow," + P + " .cyb-ui-rrow", "display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:6px 8px;border:1px solid var(--c-line);border-radius:3px;font-size:13px;line-height:1.35");
     r(P + " .cyb-ui-rrow.here", "border-color:var(--c-cyan)");
@@ -1043,7 +1067,7 @@ function createCyberneticSettings(host) {
   }
 
   function applyPreset(p) {
-    EFFECT_KEYS.forEach(function (k) { state[k] = p.set[k] !== undefined ? p.set[k] : DEFAULTS[k]; });
+    EFFECT_KEYS.forEach(function (k) { state[k] = p.set[k] !== undefined ? p.set[k] : DEFAULTS[k]; pilotMine(k); });
     apply(true);
   }
   function presetActive(p) {
@@ -1052,6 +1076,7 @@ function createCyberneticSettings(host) {
   /* forget every choice made in the panel: the theme goes back to what its file and Quick CSS say */
   function resetAll() {
     state = {};
+    PILOT.mine = {}; PILOT.down = 0;
     apply(true);
   }
 
@@ -1075,6 +1100,13 @@ function createCyberneticSettings(host) {
     return "";
   }
 
+  /* the line under a setting: why it is locked, or that the Autopilot holds it */
+  function lockNote(node, id) {
+    var lock = lockText(id), by = lock ? "" : pilotNote(id);
+    setText(node, lock || by);
+    node.classList.toggle("cyb-ui-bypilot", !!by);
+  }
+
   /* a choice: a few values side by side as buttons (radio buttons underneath, so the arrow keys and a screen reader work). The fonts also
      get a seat for "none of these" that shows when the page's font is none of the offered ones, for instance one set in Quick CSS. */
   function buildChoice(it) {
@@ -1090,7 +1122,7 @@ function createCyberneticSettings(host) {
       var lab = el("label", "cyb-ui-opt"), inp = el("input");
       inp.type = "radio"; inp.name = "cyb-ui-o-" + it.id; inp.value = String(o.v); inp.id = "cyb-o-" + it.id + "-" + String(o.v).replace(/[^A-Za-z0-9_-]/g, "");
       if (hidden) { lab.hidden = true; inp.disabled = true; }
-      else inp.addEventListener("change", function () { if (inp.checked) { state[it.id] = o.v; apply(true); } });
+      else inp.addEventListener("change", function () { if (inp.checked) { state[it.id] = o.v; pilotMine(it.id); apply(true); } });
       lab.appendChild(inp); lab.appendChild(doc.createTextNode(o.label));
       fs.appendChild(lab);
       radios[String(o.v)] = inp;
@@ -1142,13 +1174,14 @@ function createCyberneticSettings(host) {
     if (it.kind === "switch") {
       var b = el("button", "cyb-ui-sw"); b.type = "button"; b.id = id; b.setAttribute("role", "switch"); b.setAttribute("aria-labelledby", t.id);
       b.appendChild(el("span", "cyb-ui-knob"));
-      b.addEventListener("click", function () { state[it.id] = val(it.id) ? 0 : 1; apply(true); });
+      b.addEventListener("click", function () { state[it.id] = val(it.id) ? 0 : 1; pilotMine(it.id); apply(true); });
       row.appendChild(b); ui.switches[it.id] = b;
     } else if (it.kind === "range") {
       var o = el("output", "cyb-ui-out"); o.setAttribute("for", id);
       var r = el("input", "cyb-ui-rng" + (it.cls ? " " + it.cls : "")); r.type = "range"; r.id = id; r.min = String(it.min); r.max = String(it.max); r.step = String(it.step); r.setAttribute("aria-labelledby", t.id);
       r.addEventListener("input", function () {
         state[it.id] = parseFloat(r.value);
+        pilotMine(it.id);
         if (it.selects) state["cyb-scheme"] = it.selects;          /* moving the hue slider is asking for scheme 5 */
         apply(true);
       });
@@ -1238,6 +1271,7 @@ function createCyberneticSettings(host) {
       else if (g.tool === "rules") buildRulesTool(rows);
       else if (g.tool === "update") buildUpdateTool(rows);
       else if (g.tool === "styles") buildStylesGroup(rows);
+      else if (g.tool === "pilot") buildPilotTool(rows);
       else buildDiagTool(g.tool, rows);
     });
     renderProfiles();
@@ -1300,7 +1334,7 @@ function createCyberneticSettings(host) {
         if (c2.custom) c2.custom.hidden = v !== "~custom";
       }
       if (row) { row.classList.toggle("cyb-ui-inert", !!inert[it.id]); row.classList.toggle("cyb-ui-locked", lk); }
-      if (ui.locks[it.id]) ui.locks[it.id].textContent = lockText(it.id);
+      if (ui.locks[it.id]) lockNote(ui.locks[it.id], it.id);
     });
     SCHEMES.forEach(function (sc) { ui.schemes[sc.n].checked = sc.n === val("cyb-scheme"); ui.schemes[sc.n].disabled = !!ovlWhy["cyb-scheme"]; });
     ui.lite.hidden = !liteNow();
@@ -1315,6 +1349,7 @@ function createCyberneticSettings(host) {
                                                   : "Плъгинът е " + VERSION + ", а темата е " + vs.themeVer + ". " + (plugOffer() ? "„Обнови“ в „Обновяване“ ще смени и плъгина сам." : "Обнови и двата файла от един пакет. Подробности: Проверка на темата.");
     }
     renderAuto();
+    renderPilot();
     renderUpdate();
     PRESETS.forEach(function (p) { ui.presets[p.id].setAttribute("aria-pressed", presetActive(p) ? "true" : "false"); });
     renderProfileState();
@@ -1356,6 +1391,7 @@ function createCyberneticSettings(host) {
 
   function open() {
     if (!started) return;
+    win.clearTimeout(panelSweep); panelSweep = 0;
     if (!panel) buildPanel();
     if (!panel.isConnected) doc.body.appendChild(panel);
     panel.hidden = false;
@@ -1372,6 +1408,7 @@ function createCyberneticSettings(host) {
     panel.hidden = true;
     isOpen = false;
     try { diagOnClose(); } catch (eD) { /* the diagnostics must not stop the panel from closing */ }
+    panelLater();
     if (btn) {
       btn.setAttribute("aria-expanded", "false");
       if (refocus) { try { btn.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
@@ -1937,6 +1974,8 @@ function createCyberneticSettings(host) {
     idleTick();
     syncCursor();
     xtraSync();
+    cadLife();
+    pilotLife();
   }
 
   function toggleLite() {
@@ -1951,6 +1990,7 @@ function createCyberneticSettings(host) {
     }
     on = val("lite-mode") ? 0 : 1;
     state["lite-mode"] = on;
+    pilotMine("lite-mode");
     apply(true);
     toast("CYBERNETIC: Lite " + (on ? "е включен" : "е изключен") + " (Ctrl+Shift+L)", null, 3000);
   }
@@ -4386,6 +4426,11 @@ function createCyberneticSettings(host) {
              alertN: 0, gone: {}, audio: null, sndAt: 0, bgTimer: 0, snowMonth: -1 };
 
   var NEWS = [
+    ["2.6.0", [
+      "Бавните анимации се прерисуват по-рядко, затова видеокартата работи по-малко (настройка „Кадри на анимациите“).",
+      "Нов „Автопилот“ (Производителност): разглежда компютъра и сам олекотява, ако е нужно.",
+      "Дъждът и снегът са по-леки, а затвореният панел освобождава паметта си."
+    ]],
     ["2.5.0", [
       "Темата и плъгинът са по-леки: ново съобщение вече не кара Discord да преизчислява целия чат.",
       "Matrix дъждът не се рисува наново при всяка смяна на канал.",
@@ -4455,10 +4500,10 @@ function createCyberneticSettings(host) {
     r("#" + XT_HUD + " b", "font-weight:700;color:" + cyan);
     r("#" + XT_HUD + "[hidden]", "display:none");
     /* the snow: two layers of dots, each moves down by exactly one tile, so the loop has no seam; only transform is animated */
-    r("#" + XT_SNOW, "position:fixed;inset:0;z-index:2147481000;pointer-events:none;overflow:hidden;opacity:.6");
-    r("#" + XT_SNOW + " i", "position:absolute;left:-240px;top:-240px;width:calc(100% + 240px);height:calc(100% + 240px);background-size:240px 240px;animation:cyb-snow-a 13s linear infinite;animation-play-state:var(--cyb-play,running)");
+    r("#" + XT_SNOW, "position:fixed;inset:0;z-index:2147481000;pointer-events:none;overflow:hidden");
+    r("#" + XT_SNOW + " i", "position:absolute;left:-240px;top:-240px;width:calc(100% + 240px);height:calc(100% + 240px);background-size:240px 240px;animation:cyb-snow-a 13s linear infinite;animation-play-state:var(--cyb-play,running);opacity:.6");
     r("#" + XT_SNOW + " i:first-child", "background-image:radial-gradient(1.6px 1.6px at 20px 30px," + cyan + " 50%,transparent 100%),radial-gradient(1.2px 1.2px at 130px 80px,#fff 50%,transparent 100%),radial-gradient(1.8px 1.8px at 70px 160px," + pink + " 50%,transparent 100%),radial-gradient(1px 1px at 190px 210px,#fff 50%,transparent 100%),radial-gradient(1.3px 1.3px at 215px 130px," + cyan + " 50%,transparent 100%)");
-    r("#" + XT_SNOW + " i:last-child", "opacity:.55;animation-name:cyb-snow-b;animation-duration:21s;background-image:radial-gradient(1px 1px at 40px 110px,#fff 50%,transparent 100%),radial-gradient(1px 1px at 160px 20px," + cyan + " 50%,transparent 100%),radial-gradient(.9px .9px at 100px 220px,#fff 50%,transparent 100%),radial-gradient(1.1px 1.1px at 200px 170px," + pink + " 50%,transparent 100%)");
+    r("#" + XT_SNOW + " i:last-child", "opacity:.33;animation-name:cyb-snow-b;animation-duration:21s;background-image:radial-gradient(1px 1px at 40px 110px,#fff 50%,transparent 100%),radial-gradient(1px 1px at 160px 20px," + cyan + " 50%,transparent 100%),radial-gradient(.9px .9px at 100px 220px,#fff 50%,transparent 100%),radial-gradient(1.1px 1.1px at 200px 170px," + pink + " 50%,transparent 100%)");
     out.push("@keyframes cyb-snow-a{from{transform:translate3d(0,0,0)}to{transform:translate3d(240px,240px,0)}}");
     out.push("@keyframes cyb-snow-b{from{transform:translate3d(240px,0,0)}to{transform:translate3d(0,240px,0)}}");
     out.push("@media (prefers-reduced-motion:reduce){#" + XT_SNOW + "{display:none}}");
@@ -4615,8 +4660,8 @@ function createCyberneticSettings(host) {
     GROUPS.forEach(function (g) {
       g.items.forEach(function (it) {
         var words = (KW[it.id] || "") + " " + g.title, v = val(it.id), o;
-        if (it.kind === "switch") add(it.title, v ? "включено" : "изключено", words, function () { state[it.id] = val(it.id) ? 0 : 1; apply(true); toast("CYBERNETIC: " + it.title + " — " + (val(it.id) ? "включено" : "изключено"), null, 2000); });
-        else if (it.kind === "choice") it.options.forEach(function (opt) { add(it.title + ": " + opt.label, v === opt.v ? "избрано" : "", words, function () { state[it.id] = opt.v; apply(true); }); });
+        if (it.kind === "switch") add(it.title, v ? "включено" : "изключено", words, function () { state[it.id] = val(it.id) ? 0 : 1; pilotMine(it.id); apply(true); toast("CYBERNETIC: " + it.title + " — " + (val(it.id) ? "включено" : "изключено"), null, 2000); });
+        else if (it.kind === "choice") it.options.forEach(function (opt) { add(it.title + ": " + opt.label, v === opt.v ? "избрано" : "", words, function () { state[it.id] = opt.v; pilotMine(it.id); apply(true); }); });
         else if (it.kind === "scheme") SCHEMES.forEach(function (s) { add("Цветова схема: " + s.name, val("cyb-scheme") === s.n ? "избрано" : "", "цвят тема палитра " + s.sub, function () { state["cyb-scheme"] = s.n; apply(true); }); });
         else { o = it.kind === "range" ? String(+Number(v).toFixed(2)) + (it.unit || "") : v === null ? "авто" : v; add(it.title, o + " · отвори", words, function () { show(g.key); }); }
       });
@@ -4834,7 +4879,7 @@ function createCyberneticSettings(host) {
   function setStyleValues(set) {
     styleKeys().forEach(function (k) {
       if (!BY_ID[k]) return;
-      if (set[k] !== undefined) state[k] = set[k]; else delete state[k];
+      if (set[k] !== undefined) { state[k] = set[k]; pilotMine(k); } else delete state[k];
     });
     apply(true);
   }
@@ -4918,7 +4963,9 @@ function createCyberneticSettings(host) {
         g.fillText(glyphs.charAt(Math.floor(r() * glyphs.length)), x, y);
       }
     }
-    return c.toDataURL("image/png");
+    var url = c.toDataURL("image/png");
+    c.width = c.height = 0;
+    return url;
   }
   function rainWanted() { return started && themeOn() && val("rain") === 1 && !liteNow() && val("cyb-contrast") !== 1 && val("line-motion") !== 0 && !mqOn("prefers-reduced-motion: reduce"); }
   function rainRemove() { if (RS.box) { RS.box.remove(); RS.box = null; } RS.sig = ""; }
@@ -5010,9 +5057,9 @@ function createCyberneticSettings(host) {
     var out = "", cyan = "var(--cyb-cyan,#00F0FF)";
     if (rainWanted()) {
       out += '[class*="chatContent_"]{position:relative;isolation:isolate}' +
-        "#" + XT_RAIN + "{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;opacity:" + (val("rain-op") / 100) + "}" +
-        "#" + XT_RAIN + " i{position:absolute;left:0;right:0;top:-" + TILE_H + "px;bottom:0;background-size:" + TILE_W + "px " + TILE_H + "px;animation:cyb-rain 11s linear infinite;animation-play-state:var(--cyb-play,running)}" +
-        "#" + XT_RAIN + " i:last-child{opacity:.5;background-position:270px 0;animation-duration:19s}" +
+        "#" + XT_RAIN + "{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}" +
+        "#" + XT_RAIN + " i{position:absolute;left:0;right:0;top:-" + TILE_H + "px;bottom:0;background-size:" + TILE_W + "px " + TILE_H + "px;animation:cyb-rain 11s linear infinite;animation-play-state:var(--cyb-play,running);opacity:" + (val("rain-op") / 100) + "}" +
+        "#" + XT_RAIN + " i:last-child{opacity:" + (val("rain-op") / 200) + ";background-position:270px 0;animation-duration:19s}" +
         "@keyframes cyb-rain{from{transform:translate3d(0,0,0)}to{transform:translate3d(0," + TILE_H + "px,0)}}";
     }
     out += cursorCss();
@@ -5063,6 +5110,371 @@ function createCyberneticSettings(host) {
     MK.last = newestIn(list);                                            /* opening a channel is not an arrival */
     MK.obs = new win.MutationObserver(markNew);
     MK.obs.observe(list, { childList: true });
+  }
+
+  /* ===== Кадри на анимациите и „Автопилот“ (2.6.0) ===== */
+
+  /* ---- the frame cadence ----
+     Chromium draws a new frame only when something on the screen changes. An endless animation that moves on every frame keeps the
+     graphics card working at the full rate of the screen; one that moves in steps does not. The steps are set on the effect through
+     the Web Animations API, so the keyframes, their easing, the colours and the speed stay those of the theme: every step shows a
+     frame the smooth animation would have shown, only less often. The steps of all animations are lined up on one grid in the middle
+     of the screen's frame: otherwise they would take turns and the screen would be drawn as often as before. */
+  var CAD = { mraf: 0, hz: 0, g0: 0, on: false, timer: 0, raf: 0, meas: 0, at: 0, mine: typeof WeakMap === "function" ? new WeakMap() : null };
+  /* fast: the eye follows it (the comets, the runner, the roll, the sweeping lights, the radar beam); mid: small or slow shapes;
+     slow: the pulsing corners, the clouds and the dust. Each was checked for how far it moves in one step at these rates. */
+  var CAD_TIER = {
+    "cyb-orbit": "fast", "cyb-orbit-angle": "fast", "cyb-run": "fast", "cyb-roll": "fast", "cyb-scan": "fast", "cyb-stream": "fast",
+    "cyb-radar": "fast", "cyb-trace": "mid", "cyb-voice": "mid", "cyb-eq": "mid", "cyb-seek": "mid",
+    "cyb-hazard": "mid", "cyb-breathe": "mid", "cyb-rain": "mid", "cyb-snow-a": "mid", "cyb-snow-b": "mid",
+    "cyb-bracket": "slow", "cyb-nebula": "slow", "cyb-dust": "slow"
+  };
+  var CAD_RATES = [60, 75, 90, 100, 120, 144, 165, 180, 200, 240, 360];
+  /* steps per second an animation gets on a screen of `hz` pictures a second; 0 = leave it as smooth as the screen.
+     mode 1 "smooth": the fast ones never below 60 (on 144 Hz: 72), the others a half and a quarter of that.
+     mode 2 "saving": everything about 30 a second, the slow ones 15. */
+  function cadRate(name, mode, hz, econ) {
+    var tier = CAD_TIER[name], R = hz || 60, d, f;
+    if (!tier || !mode) return 0;
+    if (econ && name === "cyb-orbit-angle") return 0;        /* "economical orbit": the theme steps that one itself (--cyb-econ-ease) */
+    if (mode === 3) { f = R / Math.max(1, Math.ceil(R / 31)); return tier === "slow" ? f / 2 : f; }
+    d = Math.max(1, Math.floor(R / 60 + 0.05)); f = R / d;
+    if (tier === "fast") return mode === 2 && d > 1 ? f : 0;      /* the moving lines: every frame of the screen, unless "balanced" */
+    return tier === "slow" ? f / 4 : f / 2;
+  }
+  function cadHz() { return host.cadHz || CAD.hz || 60; }
+  function snapHz(x) {
+    var i;
+    for (i = 0; i < CAD_RATES.length; i++) if (Math.abs(CAD_RATES[i] - x) / CAD_RATES[i] < 0.045) return CAD_RATES[i];
+    return x > 66 ? Math.round(x) : 60;                        /* anything slower is the page being busy, not the screen */
+  }
+  /* the next step of this animation is moved onto the grid: a shift of at most half a step, which cannot be seen */
+  function cadAlign(a, t, n, P) {
+    var st = a.startTime, now = doc.timeline && doc.timeline.currentTime, per = t.duration / n, b, d;
+    if (st === null || st === undefined || now === null || now === undefined || !CAD.g0) return;
+    st = Number(st); now = Number(now);
+    b = st + t.delay + Math.ceil((now - st - t.delay) / per) * per;
+    d = CAD.g0 + Math.round((b - CAD.g0) / P) * P - b;
+    if (Math.abs(d) > 1.5) a.startTime = st + d;
+  }
+  function cadStep(a, mode, econ) {
+    var name = a.animationName, t, rate, n, want;
+    if (!name || !CAD_TIER[name] || !a.effect) return;
+    t = a.effect.getTiming();
+    if (!(t.iterations > 1000) || !(t.duration > 0)) return;   /* the endless ones only: a burst or a flick stays as it is */
+    rate = cadRate(name, mode, cadHz(), econ);
+    n = rate ? Math.max(2, Math.round(t.duration * rate / 1000)) : 0;
+    if (!n && !CAD.mine.has(a)) return;
+    want = n ? "steps(" + n + ")" : "linear";
+    if (t.easing !== want) a.effect.updateTiming({ easing: want });
+    if (n) CAD.mine.set(a, 1); else CAD.mine.delete(a);
+    if (n && a.playState === "running") cadAlign(a, t, n, 1000 / rate);
+  }
+  function cadPass(ts) {
+    var mode, econ, P, x, list, i;
+    CAD.raf = 0;
+    if (!started || !CAD.on || !doc.getAnimations) return;
+    mode = val("anim-fps"); econ = !!val("econ-orbit");
+    P = 1000 / cadHz();
+    /* the grid stays in the middle of the frames; only the slow drift between the two clocks is corrected */
+    if (!CAD.g0) CAD.g0 = ts + P / 2;
+    else { x = (((ts + P / 2 - CAD.g0) % P) + P) % P; CAD.g0 += x > P / 2 ? x - P : x; }
+    list = doc.getAnimations();
+    for (i = 0; i < list.length; i++) { try { cadStep(list[i], mode, econ); } catch (e) { /* this one stays smooth */ } }
+  }
+  function cadSync() { if (CAD.on && !CAD.raf) CAD.raf = win.requestAnimationFrame(cadPass); }
+  function cadOnStart(e) { if (CAD_TIER[e.animationName]) cadSync(); }
+  function cadTick() {
+    if (auto.idle || auto.bg || doc.visibilityState !== "visible") return;
+    if (Date.now() - CAD.at > 300000) cadMeasure();             /* the window may be on another screen by now */
+    /* once a second, without asking for a frame of its own: the time of the last frame keeps the same grid */
+    var ts = doc.timeline && doc.timeline.currentTime;
+    if (ts === null || ts === undefined) cadSync(); else if (!CAD.raf) cadPass(Number(ts));
+  }
+  /* the refresh rate of the screen: the shortest common gap between two frames */
+  function cadMeasure() {
+    var gen = ++CAD.meas, gaps = [], last = 0;
+    CAD.at = Date.now();
+    function f(ts) {
+      CAD.mraf = 0;
+      if (gen !== CAD.meas || !CAD.on) return;
+      if (last) gaps.push(ts - last);
+      last = ts;
+      if (gaps.length < 40) { CAD.mraf = win.requestAnimationFrame(f); return; }
+      gaps.sort(num);
+      CAD.hz = snapHz(1000 / gaps[12]);                        /* the longer gaps are the page's, not the screen's */
+      cadSync();
+    }
+    if (CAD.mraf) win.cancelAnimationFrame(CAD.mraf);
+    CAD.mraf = win.requestAnimationFrame(f);
+  }
+  function cadLife() {
+    var want = started && val("anim-fps") !== 0 && !!(CAD.mine && doc.getAnimations && win.requestAnimationFrame);
+    if (want && !CAD.on) {
+      CAD.on = true;
+      doc.addEventListener("animationstart", cadOnStart, true);
+      CAD.timer = win.setInterval(cadTick, 1000);
+      if (!CAD.hz || Date.now() - CAD.at > 300000) cadMeasure();   /* measured once; again only when it may be old */
+    } else if (!want && CAD.on) cadStop();
+    cadSync();
+  }
+  function cadStop() {
+    var list, i;
+    if (!CAD.on) return;
+    CAD.on = false; CAD.meas++; CAD.g0 = 0;
+    doc.removeEventListener("animationstart", cadOnStart, true);
+    win.clearInterval(CAD.timer); CAD.timer = 0;
+    if (CAD.raf) { win.cancelAnimationFrame(CAD.raf); CAD.raf = 0; }
+    if (CAD.mraf) { win.cancelAnimationFrame(CAD.mraf); CAD.mraf = 0; }
+    list = doc.getAnimations ? doc.getAnimations() : [];
+    for (i = 0; i < list.length; i++) {
+      if (!CAD.mine.has(list[i])) continue;
+      try { list[i].effect.updateTiming({ easing: "linear" }); } catch (e) { /* gone already */ }
+      CAD.mine.delete(list[i]);
+    }
+  }
+
+  /* ---- „Автопилот“ ----
+     It looks at the computer (graphics card, processor, memory, screen, battery) and keeps the heavy effects off where they would
+     cost too much. It never switches an effect on, never writes over the person's choices (it is a layer on top of them, like a
+     server's rule), and what the person changes while it is on stays theirs. */
+  var PM_KEY = "~pm", PILOT_KEY = "~pilot", PILOT_EVERY = 40000;
+  var PILOT = { raf: 0, set: {}, level: 0, base: 0, down: 0, hw: null, why: [], mine: {}, timer: 0, first: 0, busy: false, bad: 0, good: 0, scanned: false, now: false };
+  var PILOT_NAMES = ["", "Максимум", "Балансиран", "Пестелив", "Минимален"];
+  var PILOT_SETS = {
+    1: { "anim-fps": 1 },
+    2: { "anim-fps": 2, "snow": 0, "ncur-trail": 0 },
+    3: { "anim-fps": 3, "snow": 0, "rain": 0, "ncur-trail": 0, "fx-cursor": 0, "fx-nebula": 0, "fx-dust": 0, "fx-runner": 0, "fx-roll": 0, "fx-holo": 0, "fx-radar": 0, "hud-fps": 0 },
+    4: { "lite-mode": 1, "anim-fps": 3, "snow": 0, "rain": 0, "ncur-trail": 0, "hud-fps": 0 }
+  };
+
+  function pilotLevel() {
+    var pick;
+    if (val("autopilot") !== 1) return 0;
+    pick = val("autopilot-level");
+    if (pick) return pick;
+    if (!PILOT.base) return 0;                                 /* not looked at yet: nothing changes */
+    return PILOT.base === 4 ? 4 : Math.min(3, PILOT.base + PILOT.down);
+  }
+  /* what the autopilot holds right now; called before anything is written on the page */
+  function pilotSync() {
+    var l = pilotLevel(), s = PILOT_SETS[l], set = {}, k;
+    for (k in s) if (BY_ID[k]) set[k] = s[k];
+    PILOT.level = l; PILOT.set = set;
+  }
+  function ownValue(id) { return state[id] !== undefined ? state[id] : DEFAULTS[id]; }
+  function pilotVal(id) {
+    var v = PILOT.set[id];
+    if (v === undefined || PILOT.mine[id]) return undefined;
+    if (id === "anim-fps") return Math.max(v, ownValue(id));   /* never less saving than the person asked for */
+    return v;
+  }
+  /* the person chose this one: the autopilot leaves it alone from now on */
+  function pilotMine(id) {
+    if (id === "autopilot" || id === "autopilot-level") {
+      PILOT.mine = {}; PILOT.down = 0; PILOT.bad = PILOT.good = 0;
+      if (id === "autopilot") PILOT.now = true;
+      return;
+    }
+    PILOT.mine[id] = 1;
+  }
+
+  /* "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00005917) Direct3D11 vs_5_0 ps_5_0, D3D11)" -> "Intel UHD Graphics 620" */
+  function gpuName(r) {
+    var s = String(r || "");
+    if (/^ANGLE \(/.test(s)) s = s.replace(/^ANGLE \([^,]*,\s*/, "").replace(/,[^,()]*\)?$/, "");
+    return s.replace(/\(0x[0-9a-f]{1,8}\)?/ig, "").replace(/\s*(Direct3D|D3D\d+|vs_\d|OpenGL|Vulkan)[\s\S]*$/i, "").replace(/\((R|TM)\)/ig, "").replace(/\s+/g, " ").trim();
+  }
+  /* 0 software, 1 weak, 2 middle, 3 strong. The name is all there is to go by; an unknown card counts as a middle one. */
+  function gpuTier(name, soft, cores) {
+    var s = String(name || "").toLowerCase();
+    if (soft) return 0;
+    if (!s) return 2;
+    if (/rtx|\brx\s?[5-9]\d{3}\b|\brx\s?(4[7-9]0|5[7-9]0)\b|gtx\s?(10[6-8]0|16\d0|9[78]0)|\barc\b.*\b[ab]\d{3}\b|apple m\d/.test(s)) return 3;
+    if (/\bhd graphics|uhd graphics|\bgma\b|\bgt\s?\d{3,4}\b|\bgeforce\s\d{3}m?\b|\b[89]\d0mx?\b|\bmx1[1-5]0\b|radeon r[2-7]\b|radeon hd [2-6]\d{3}|mali|adreno|powervr|videocore/.test(s)) return 1;
+    if (/radeon graphics/.test(s) && !(cores >= 12)) return 1;
+    return 2;
+  }
+  /* hardware -> a level and the reasons for it (1 = everything, 4 = software rendering: nothing moves) */
+  function pilotRate(h) {
+    var cls = gpuTier(h.name, h.soft, h.cores), l = [4, 3, 2, 1][cls];
+    var why = [["софтуерно рисуване, без видеокарта", "слаба или вградена видеокарта", "средна видеокарта", "мощна видеокарта"][cls]];
+    if (cls) {
+      if (h.cores && h.cores <= 4) { l = Math.max(l, h.cores <= 2 ? 3 : 2); why.push(h.cores + " нишки на процесора"); }
+      if (h.mem && h.mem <= 4) { l = Math.max(l, h.mem <= 2 ? 3 : 2); why.push("малко памет (" + h.mem + " GB)"); }
+      if (h.w * h.h > 4500000 && l >= 2) { l++; why.push("голям екран"); }
+      if (h.battery) { l++; why.push("на батерия"); }
+      l = Math.min(3, l);
+    }
+    if (l < 3 && h.fps && h.fps < Math.min(h.hz || 60, 60) * 0.7) { l++; why.push("кадрите падат (" + Math.round(h.fps) + " к/с)"); }
+    return { level: l, cls: cls, why: why };
+  }
+  function pilotHardware() {
+    var n = win.navigator, sc = win.screen || {}, d = win.devicePixelRatio || 1, g, h;
+    if (host.pilotHw) return Promise.resolve(copy(host.pilotHw));        /* the tests say what the computer is */
+    g = probeGpu();
+    h = { name: gpuName(g.renderer), soft: !!g.soft, cores: +n.hardwareConcurrency || 0, mem: +n.deviceMemory || 0,
+      w: Math.round((sc.width || win.innerWidth) * d), h: Math.round((sc.height || win.innerHeight) * d), battery: false };
+    if (!n.getBattery) return Promise.resolve(h);
+    return n.getBattery().then(function (b) { h.battery = b.charging === false; return h; }, function () { return h; });
+  }
+  /* the frames that really come in `ms`; 0 = not measured, the window is not in front */
+  function pilotSample(ms) {
+    return new Promise(function (resolve) {
+      var t0 = 0, n = 0;
+      if (host.pilotFps !== undefined) { resolve(host.pilotFps); return; }
+      if (!started || doc.visibilityState !== "visible" || !doc.hasFocus()) { resolve(0); return; }
+      function f(ts) {
+        PILOT.raf = 0;
+        if (!started || doc.visibilityState !== "visible" || !doc.hasFocus()) { resolve(0); return; }
+        if (!t0) t0 = ts; else n++;
+        if (ts - t0 < ms) { PILOT.raf = win.requestAnimationFrame(f); return; }
+        resolve(n * 1000 / (ts - t0));
+      }
+      PILOT.raf = win.requestAnimationFrame(f);
+    });
+  }
+  function pilotShow() { open(); revealGroup("AP"); }
+  function pilotScan(user) {
+    if (!started || PILOT.busy || val("autopilot") !== 1) return;
+    PILOT.busy = true; renderPilot();
+    pilotHardware().then(function (h) {
+      return pilotSample(1500).then(function (fps) { h.fps = fps; h.hz = cadHz(); return h; });
+    }).then(function (h) {
+      var r, before = PILOT.level;
+      PILOT.busy = false;
+      if (!started || val("autopilot") !== 1) { renderPilot(); return; }
+      r = pilotRate(h);
+      PILOT.hw = h; PILOT.why = r.why; PILOT.base = r.level; PILOT.down = 0; PILOT.bad = PILOT.good = 0; PILOT.scanned = true;
+      dlog("info", "автопилот", "Ниво " + PILOT_NAMES[r.level] + " (" + r.why.join(", ") + ")");
+      apply(false); scheduleSave();
+      if (user || before !== PILOT.level) toast("CYBERNETIC Автопилот: ниво „" + PILOT_NAMES[PILOT.level] + "“.", [{ label: "Виж", run: pilotShow }], 8000);
+    }).catch(function (e) {
+      PILOT.busy = false;
+      dlog("warn", "автопилот", "Огледът не успя: " + String((e && e.message) || e));
+      renderPilot();
+    });
+  }
+  /* while the level is the autopilot's own: two bad samples in a row step down, a long smooth stretch steps back up */
+  function pilotWatch() {
+    var target;
+    if (!started || PILOT.busy || val("autopilot") !== 1) return;
+    if (battery && PILOT.hw && !host.pilotHw && (battery.charging === false) !== PILOT.hw.battery) { pilotScan(false); return; }
+    if (val("autopilot-level") || !PILOT.base || PILOT.base === 4 || auto.idle || auto.bg || testRun || pick) return;
+    target = Math.min(cadHz(), 60);
+    pilotSample(2000).then(function (fps) {
+      var was = PILOT.level;
+      if (!fps || !started || val("autopilot") !== 1 || val("autopilot-level")) return;
+      if (fps < target * 0.72) { PILOT.bad++; PILOT.good = 0; }
+      else if (fps > target * 0.93) { PILOT.good++; PILOT.bad = 0; }
+      else PILOT.bad = PILOT.good = 0;
+      if (PILOT.bad >= 2 && PILOT.base + PILOT.down < 3) { PILOT.down++; PILOT.bad = 0; }
+      else if (PILOT.good >= 15 && PILOT.down > 0) { PILOT.down--; PILOT.good = 0; }
+      else return;
+      apply(false);
+      dlog("info", "автопилот", "Ниво " + PILOT_NAMES[PILOT.level] + " (кадри " + Math.round(fps) + " к/с)");
+      toast("CYBERNETIC Автопилот: " + (PILOT.level > was ? "кадрите паднаха, минах на ниво „" : "отново върви гладко, върнах ниво „") + PILOT_NAMES[PILOT.level] + "“.", [{ label: "Виж", run: pilotShow }], 8000);
+    });
+  }
+  function pilotLife() {
+    if (!started || val("autopilot") !== 1) { pilotStop(); return; }
+    if (!PILOT.timer) PILOT.timer = win.setInterval(pilotWatch, host.pilotEvery || PILOT_EVERY);
+    if (PILOT.now) {                                           /* just switched on by the person: look right away */
+      PILOT.now = false; PILOT.scanned = false;
+      win.clearTimeout(PILOT.first);
+      PILOT.first = win.setTimeout(function () { PILOT.first = 0; pilotScan(true); }, 60);
+    } else if (!PILOT.scanned && !PILOT.busy && !PILOT.first) {
+      PILOT.first = win.setTimeout(function () { PILOT.first = 0; pilotScan(false); }, PILOT.base ? (host.pilotLater || 6000) : 60);
+    }
+  }
+  function pilotStop() {
+    if (PILOT.raf) { win.cancelAnimationFrame(PILOT.raf); PILOT.raf = 0; PILOT.busy = false; }
+    win.clearInterval(PILOT.timer); PILOT.timer = 0;
+    win.clearTimeout(PILOT.first); PILOT.first = 0;
+    PILOT.scanned = false; PILOT.now = false; PILOT.down = 0; PILOT.bad = PILOT.good = 0;
+  }
+
+  /* ---- what the panel shows ---- */
+  function pilotText(id, v) {
+    var it = BY_ID[id], o;
+    if (it.kind === "choice") { o = optionOf(it, v); return it.title + ": " + (o ? o.label : v); }
+    return it.title + ": " + (v ? "включено" : "изключено");
+  }
+  /* a line under a setting the autopilot holds differently from the person's own choice */
+  function pilotNote(id) {
+    var v = ovl[id] === undefined ? pilotVal(id) : undefined;
+    return v === undefined || v === ownValue(id) ? "" : "Автопилотът го държи така. Смениш ли го, остава твоето.";
+  }
+  function buildPilotTool(rows) {
+    var p = {}, row;
+    p.state = el("div", "cyb-ui-note", "");
+    p.state.setAttribute("role", "status");
+    p.info = el("div", "cyb-ui-pilot");
+    p.scan = chip("Сканирай пак", function () { pilotScan(true); });
+    p.all = chip("Остави всичко на Автопилота", function () { PILOT.mine = {}; PILOT.down = 0; apply(false); scheduleSave(); });
+    row = el("div", "cyb-ui-btns"); row.appendChild(p.scan); row.appendChild(p.all);
+    rows.appendChild(p.state); rows.appendChild(p.info); rows.appendChild(row);
+    ui.pilot = p;
+    renderPilot();
+  }
+  function pilotLine(box, name, text) {
+    var d = el("div", "cyb-ui-small");
+    d.appendChild(el("b", "", name + ": "));
+    d.appendChild(doc.createTextNode(text));
+    box.appendChild(d);
+  }
+  function renderPilot() {
+    var p = ui && ui.pilot, on, h, held = [], mine = [], sig;
+    if (!p) return;
+    on = val("autopilot") === 1;
+    if (on) Object.keys(PILOT.set).forEach(function (id) {
+      var v = pilotVal(id);
+      if (PILOT.mine[id]) mine.push(BY_ID[id].title);
+      else if (v !== undefined && v !== ownValue(id)) held.push(pilotText(id, v));
+    });
+    h = PILOT.hw;
+    sig = JSON.stringify([on, PILOT.busy, PILOT.level, h, PILOT.why, held, mine, val("autopilot-level")]);
+    if (p.sig === sig) return;
+    p.sig = sig;
+    p.scan.hidden = !on;
+    p.all.hidden = !mine.length;
+    setText(p.state, !on ? "Изключен е. Включи „Автопилот“ отгоре: ще разгледа компютъра и ще избере кое да олекоти."
+      : PILOT.busy ? "Разглеждам компютъра…"
+      : PILOT.level ? "Ниво „" + PILOT_NAMES[PILOT.level] + "“" + (val("autopilot-level") ? " (избрано от теб)." : " (избрано от Автопилота).")
+      : "Още не съм разгледал компютъра.");
+    p.info.textContent = "";
+    if (!on) return;
+    if (h) {
+      pilotLine(p.info, "Видеокарта", h.name || "не се чете");
+      if (h.cores) pilotLine(p.info, "Процесор", h.cores + " нишки");
+      if (h.mem) pilotLine(p.info, "Памет", h.mem >= 8 ? "8 GB или повече" : "около " + h.mem + " GB");
+      pilotLine(p.info, "Екран", h.w + "×" + h.h + ", " + (h.hz || cadHz()) + " Hz");
+      if (h.battery) pilotLine(p.info, "Захранване", "на батерия");
+      if (h.fps) pilotLine(p.info, "Кадри при огледа", Math.round(h.fps) + " в секунда");
+      if (PILOT.why.length) pilotLine(p.info, "Защо това ниво", PILOT.why.join(", "));
+    }
+    pilotLine(p.info, "Държи по-леко", held.length ? held.join("; ") : "нищо: всичко е, както си го избрал");
+    if (mine.length) pilotLine(p.info, "Твои избори (не ги пипа)", mine.join(", "));
+  }
+
+  /* ---- the panel's memory: a closed panel that nobody comes back to is taken down, and built again when it is opened ---- */
+  var PANEL_KEEP = 180000, panelSweep = 0;
+  function panelLater() { win.clearTimeout(panelSweep); panelSweep = win.setTimeout(panelFree, host.panelKeepMs || PANEL_KEEP); }
+  /* text the person typed there and has not saved or imported yet */
+  function panelHoldsTyped() {
+    var p = ui && ui.prof, u = ui && ui.upd, a;
+    if (p && (p.name.value || p.imp.value)) return true;
+    a = u && u.touched ? String(u.url.value).trim() : "";
+    return !!a && a !== upd.u;
+  }
+  function panelFree() {
+    panelSweep = 0;
+    if (!started || !panel || isOpen) return;
+    if (pick || tour.running || testRun) { panelLater(); return; }        /* these come back to the panel */
+    if (panelHoldsTyped()) return;
+    try { diagOnClose(); } catch (eD) { /* the monitor goes with the panel */ }
+    try { panel.remove(); } catch (e) { /* gone already */ }
+    panel = null; ui = null; uiView = ""; uiQuery = ""; themeTextCache = null;
   }
 
   /* ===== Диагностика (2.2.0) ===== *//* ---------------------------------------------------------------------------------------------------------------
@@ -5477,7 +5889,7 @@ function createCyberneticSettings(host) {
      --------------------------------------------------------------------------------------------------------------- */
   function collectStore() {
     var r = { at: Date.now(), has: false, why: "", keys: 0, bytes: 0, items: 0, badValues: 0, unknown: [], unknownN: 0, profiles: -1, servers: 0, sched: 0, hasUpd: false, ui: "", hello: false, dirty: dirty, same: null, mem: {}, core: null }, saved = null, special = {}, k, json = "", cl, it, ids = 0;
-    special[HELLO_KEY] = 1; special[PROFILES_KEY] = 1; special[SERVERS_KEY] = 1; special[SCHED_KEY] = 1; special[UPD_KEY] = 1; special[UI_KEY] = 1; special[SEEN_KEY] = 1; special[PARTS_KEY] = 1; special[ALERTED_KEY] = 1;
+    special[HELLO_KEY] = 1; special[PROFILES_KEY] = 1; special[SERVERS_KEY] = 1; special[SCHED_KEY] = 1; special[UPD_KEY] = 1; special[UI_KEY] = 1; special[SEEN_KEY] = 1; special[PARTS_KEY] = 1; special[PM_KEY] = 1; special[PILOT_KEY] = 1; special[ALERTED_KEY] = 1;
     try { saved = host.load ? host.load() : null; } catch (e) { r.why = "read"; saved = null; }
     if (typeof saved === "string") { try { saved = JSON.parse(saved); } catch (e1) { r.why = "json"; saved = null; } }
     r.has = !!saved && typeof saved === "object";
@@ -5620,7 +6032,7 @@ function createCyberneticSettings(host) {
           else if (it.kind === "choice") { lo[it.id] = it.options[0].v; hi[it.id] = it.options[it.options.length - 1].v; }
           else if (it.kind === "scheme") { lo[it.id] = 1; hi[it.id] = 7; }
         });
-        try { state = lo; ovl = {}; a = cssText(); state = hi; b = cssText(); } finally { state = keepState; ovl = keepOvl; }
+        try { state = lo; ovl = {}; a = cssText(); state = hi; b = cssText(); } finally { state = keepState; ovl = keepOvl; pilotSync(); }
         if (bad.test(a) || bad.test(b)) return "в текста има " + (bad.exec(a) || bad.exec(b))[0];
         if (a.indexOf(":root:root{") === -1 || b.indexOf(":root:root{") === -1) return "няма :root:root";
         return true;
@@ -6094,6 +6506,8 @@ function createCyberneticSettings(host) {
         ["линкове", info && themeLinks(info).length ? themeLinks(info).map(shortLink).join(", ") : ""],
         ["части на екрана", k.present + " от " + k.total + (k.missing.length ? " · липсват: " + k.missing.map(function (x) { return x.name; }).join(", ") : "")],
         ["Lite", liteNow() ? "да" + (auto.battery ? " (батерия)" : auto.fps ? " (кадри)" : "") : "не"],
+        ["Автопилот", val("autopilot") !== 1 ? "изключен" : PILOT.level ? "ниво " + PILOT_NAMES[PILOT.level] + (PILOT.why.length ? " (" + PILOT.why.join(", ") + ")" : "") : "още не е разгледал компютъра"],
+        ["кадри на анимациите", (optionOf(BY_ID["anim-fps"], val("anim-fps")) || {}).label + " · екран ≈ " + cadHz() + " Hz"],
         ["схема", scheme().name + (val("cyb-scheme") === 5 ? ", нюанс " + val("cyb-hue") : "")],
         ["график и сървър", (ovlSched && ovlSched.profile ? "графикът действа" : "графикът не действа") + " · " + (ovlServer ? "правило за сървъра" : "без правило за сървъра")],
         ["избрани в панела", JSON.stringify(overrides())]]);
@@ -6841,7 +7255,7 @@ function createCyberneticSettings(host) {
     { id: "a11y", title: "Достъпност", sub: "Висок контраст и по-силен контур при фокус.", icon: "eye", groups: ["K"] },
     { id: "fx", cap: "Ефекти и скорост", title: "Ефекти", sub: "Какво се случва, когато нещо стане: ново съобщение, говорене, банер.", icon: "fx", groups: ["D", "E"] },
     { id: "atmos", title: "Атмосфера", sub: "Слоеве върху целия прозорец: растер, решетка, мъглявина, курсор.", icon: "layers", groups: ["F"] },
-    { id: "perf", title: "Производителност", sub: "Lite режим, движение на линиите и автоматично пестене.", icon: "bolt", groups: ["B", "Q"] },
+    { id: "perf", title: "Производителност", sub: "Автопилот, Lite режим, кадри на анимациите и автоматично пестене.", icon: "bolt", groups: ["AP", "B", "Q"] },
     { id: "profiles", cap: "Управление", title: "Профили и правила", sub: "Снимки на настройките, схема за всеки сървър и график.", icon: "user", groups: ["L", "M"] },
     { id: "extras", title: "Екстри", sub: "Режим за стрийм, мини дисплей, команден прозорец, звуци, сняг и предупреждения.", icon: "fx", groups: ["AA"] },
     { id: "diag", title: "Диагностика", sub: "Състояние, кадри, стилове, среда, връзка, самопроверка, дневник и доклад за изпращане, и инструментите: проверка на темата, покажи елемент, обиколка на екраните.", icon: "pulse", groups: ["S", "N", "T", "U", "V", "W", "X", "Y", "O", "P", "Z"] },
@@ -6880,9 +7294,13 @@ function createCyberneticSettings(host) {
     "cyb-contrast": "контраст ярък достъпност accessibility четливост", "cyb-focus": "фокус контур tab клавиатура достъпност outline",
     "auto-idle": "неактивност пауза бездействие спри украсата idle", "auto-idle-min": "минути неактивност пауза", "auto-battery": "батерия лаптоп lite зареждане",
     "auto-battery-pct": "батерия процент праг", "auto-fps": "кадри fps паднали lite автоматично", "auto-fps-min": "кадри fps праг",
-    "hotkey-lite": "клавиш пряк път shortcut ctrl shift l бърз lite", "econ-orbit": "икономична орбита кадри 30 пестене"
+    "hotkey-lite": "клавиш пряк път shortcut ctrl shift l бърз lite", "econ-orbit": "икономична орбита кадри 30 пестене",
+    "anim-fps": "кадри fps анимации гладко плавно балансирано пестене видеокарта gpu натоварване херца hz 30 60 144",
+    "autopilot": "автопилот автоматично адаптивно хардуер компютър слаб мощен видеокарта процесор памет настрой сам auto adaptive",
+    "autopilot-level": "автопилот ниво максимум балансиран пестелив минимален качество"
   };
   var TOOL_KW = {
+    AP: "автопилот хардуер видеокарта процесор памет екран батерия сканирай слаб мощен компютър адаптивно",
     L: "профили профил запази приложи презапиши изтрий пренос износ внос експорт импорт копирай друг компютър текст игра стрийм нощ спокойно",
     M: "сървър сървъри график правило час нощ схема по сървър време",
     N: "проверка тема версия части елементи здраве диагностика плъгин класове селектори",
@@ -6901,7 +7319,7 @@ function createCyberneticSettings(host) {
   var GBY = {}, GROUP_OF = {}, CAT_OF = {}, CATBY = {};
   GROUPS.forEach(function (g) { GBY[g.key] = g; g.items.forEach(function (it) { GROUP_OF[it.id] = g.key; }); });
   CATS.forEach(function (c) { CATBY[c.id] = c; c.groups.forEach(function (k) { CAT_OF[k] = c; }); });
-  var QUICK = ["lite-mode", "line-motion"];                                  /* mirrored on the first page */
+  var QUICK = ["autopilot", "lite-mode", "line-motion"];                                  /* mirrored on the first page */
   /* small line drawings for the list of categories: "f:" in front of a path = filled */
   var ICONS = {
     home: ["M4 4h7v7H4z", "M13 4h7v7h-7z", "M4 13h7v7H4z", "M13 13h7v7h-7z"],
@@ -7183,7 +7601,7 @@ function createCyberneticSettings(host) {
     back.type = "button";
     back.title = "Върни началната стойност";
     back.setAttribute("aria-label", "Върни началната стойност: " + itemTitle(it));
-    back.addEventListener("click", safe(function () { delete state[it.id]; apply(true); }));
+    back.addEventListener("click", safe(function () { delete state[it.id]; pilotMine(it.id); apply(true); }));
     li.appendChild(name); li.appendChild(el("span", "cyb-ui-chgval", valueText(it, state[it.id]))); li.appendChild(back);
     return li;
   }
@@ -7228,7 +7646,7 @@ function createCyberneticSettings(host) {
     row.appendChild(main);
     b.type = "button"; b.id = bid; b.setAttribute("role", "switch"); b.setAttribute("aria-labelledby", t.id);
     b.appendChild(el("span", "cyb-ui-knob"));
-    b.addEventListener("click", function () { state[id] = val(id) ? 0 : 1; apply(true); });
+    b.addEventListener("click", function () { state[id] = val(id) ? 0 : 1; pilotMine(id); apply(true); });
     row.appendChild(b);
     ui.quick.push({ id: id, row: row, btn: b, lock: lock });
     return row;
@@ -7237,7 +7655,7 @@ function createCyberneticSettings(host) {
     var q, p, f, ch, row, armed = 0, armTimer = 0;
     function add(h, searchable, words) { sec.appendChild(h.card); ce.cards.push({ el: h.card, searchable: searchable, items: null, hay: norm(h.title + " " + (words || "") + " " + c.title) }); }
 
-    q = homeCard("Бързо", "Двата превключвателя, които се ползват най-често. Същите са и в „" + CATBY.perf.title + "“.");
+    q = homeCard("Бързо", "Трите превключвателя, които се ползват най-често. Същите са и в „" + CATBY.perf.title + "“.");
     QUICK.forEach(function (id) { q.body.appendChild(quickRow(id)); });
     q.title = "Бързо";
     add(q, false);
@@ -7339,6 +7757,7 @@ function createCyberneticSettings(host) {
     else if (g.tool === "rules") buildRulesTool(rows);
     else if (g.tool === "update") buildUpdateTool(rows);
     else if (g.tool === "styles") buildStylesGroup(rows);
+    else if (g.tool === "pilot") buildPilotTool(rows);
     else buildDiagTool(g.tool, rows);
     entry.hay = norm([cardTitleOf(g), g.note || "", TOOL_KW[key] || "", c.title].join(" "));
     return entry;
@@ -7493,7 +7912,7 @@ function createCyberneticSettings(host) {
       qk.btn.disabled = lk;
       qk.row.classList.toggle("cyb-ui-inert", !!inert[qk.id]);
       qk.row.classList.toggle("cyb-ui-locked", lk);
-      setText(qk.lock, lockText(qk.id));
+      lockNote(qk.lock, qk.id);
     });
     updateRail();
     syncNotices();
@@ -7607,6 +8026,8 @@ function createCyberneticSettings(host) {
     startUpd();
     try { xtraStart(); } catch (eX) { dlog("error", "екстри", "Не тръгнаха: " + String((eX && eX.message) || eX)); }
     try { diagStart(); } catch (eD) { /* the diagnostics must not stop the plugin from starting */ }
+    cadLife();
+    pilotLife();
   }
 
   function stop(opts) {
@@ -7616,6 +8037,10 @@ function createCyberneticSettings(host) {
     stopCursor();
     stopUpd(!!(opts && opts.swap));
     stopAuto();
+    cadStop();
+    pilotStop();
+    PILOT.set = {}; PILOT.level = 0;
+    win.clearTimeout(panelSweep); panelSweep = 0;
     try { xtraStop(); } catch (eX) { /* the extras must not stop the plugin from stopping */ }
     stopPick(true);
     stopTour();
@@ -8048,7 +8473,7 @@ function cybSaveKept(kept) {
 module.exports = class CyberneticSettings {
   start() {
     this.runner = createCyberneticRunner({
-      core: createCyberneticSettings, version: "2.5.0", load: cybLoadKept, save: cybSaveKept,
+      core: createCyberneticSettings, version: "2.6.0", load: cybLoadKept, save: cybSaveKept,
       host: { load: cybLoad, save: cybSave, themeInfo: cybThemeInfo, fetchText: cybFetchText, writeTheme: cybWriteTheme, restoreTheme: cybRestoreTheme, pluginFile: "CyberneticSettings.plugin.js" },
     });
     this.runner.start();
