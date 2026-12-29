@@ -97,7 +97,7 @@ import definePlugin, { OptionType } from "@utils/types";
 function createCyberneticSettings(host) {
   "use strict";
   host = host || {};
-  var VERSION = "2.6.0";
+  var VERSION = "2.7.0";
   var PANEL_ID = "cybernetic-settings-panel";
   var STYLE_ID = "cybernetic-settings-overrides";
   var UI_STYLE_ID = "cybernetic-settings-ui";
@@ -162,7 +162,7 @@ function createCyberneticSettings(host) {
      screens; exact = the theme matches the class name exactly (another class name ends the same). plugin/build.py rewrites
      this line from the theme build (data/hooks.json), so the plugin always checks the names its own theme version uses. */
   var HOOKS = /*HOOKS*/[["attachmentContainer",0,0],["autocomplete",0,0],["autocompleteRow",0,0],["autocompleteRowHeading",0,0],["avatarSpeakingOutline",0,0],["avatarStack",0,0],["bar",0,1],["barFill",0,0],["blobContainer",0,0],["blockquoteDivider",0,0],["button",0,0],["buttons",0,0],["channelTextArea",2,0],["chatContent",2,0],["checkbox",0,0],["codeInline",0,0],["colorBrand",0,0],["colorCustom",0,0],["colorDanger",0,0],["colorGreen",0,0],["colorInfo",0,0],["colorPrimary",0,0],["colorRed",0,0],["colorStreamerMode",0,0],["colorWarning",0,0],["connection",0,0],["contentRegion",0,0],["contentWrapper",0,0],["critical-primary",0,0],["critical-secondary",0,0],["divider",0,0],["drawerSizingWrapper",0,0],["edited",0,0],["embedAuthor",0,0],["embedFooter",0,0],["embedFull",0,0],["embedImage",0,0],["embedThumbnail",0,0],["embedTitle",0,0],["ephemeral",0,0],["expressive",0,0],["filenameLinkWrapper",0,0],["folderGroupBackground",0,0],["forumPost",0,0],["grabber",0,0],["groupStart",0,0],["guilds",1,0],["header",0,1],["headerContent",0,0],["hidden",0,0],["icon-only",0,0],["iconBadge",0,0],["iconWrapper",0,0],["imageWrapper",0,0],["inputDefault",0,0],["isUnread",0,0],["item",0,0],["jumpToPresentBar",0,0],["listItem",0,1],["lookFilled",0,0],["lookLink",0,0],["lookOutlined",0,0],["markup",0,0],["members",0,0],["membersGroup",0,0],["membersWrap",0,0],["mentioned",0,0],["message",0,0],["messageListItem",0,0],["modeMuted",0,0],["modeSelected",0,0],["nameTag",0,0],["navButton",0,0],["navButtonActive",0,0],["newMessagesBar",0,0],["notice",0,0],["numberBadge",0,0],["overlay-primary",0,0],["overlay-secondary",0,0],["panels",1,0],["popout",0,0],["popover",0,0],["postTitleText",0,0],["primary",0,1],["privateChannels",0,0],["reaction",0,0],["reactionCount",0,0],["reactionMe",0,0],["repliedMessage",0,0],["replying",0,0],["result",0,0],["rounded",0,0],["rtcConnectionQualityAverage",0,0],["rtcConnectionQualityBad",0,0],["rtcConnectionStatusConnecting",0,0],["rtcConnectionStatusError",0,0],["rtcConnectionStatusLabel",0,0],["scrollableContainer",2,0],["scrollbarDefault",0,0],["scrollbarGhost",0,0],["scrollbarGhostHairline",0,0],["searchBar",0,0],["secondary",0,1],["selectedSource",0,0],["side",0,1],["sidebar",1,0],["sidebarList",0,0],["sidebarListRounded",0,0],["sidebarRegion",0,0],["source",0,0],["sourceName",0,0],["sourcePreviewContainer",0,0],["sourceTypeButtons",0,0],["speaking",0,0],["spoilerContent",0,0],["spoilerWarning",0,0],["standardSidebarView",0,0],["systemMessage",0,0],["threadMessageAccessory",0,0],["threadName",0,0],["tile",0,0],["titleBar",1,0],["titleWrapper",2,1],["toolbar",2,0],["tooltipBrand",0,0],["tooltipGreen",0,0],["tooltipGrey",0,0],["tooltipPointer",0,0],["tooltipPointerBg",0,0],["tooltipPrimary",0,0],["tooltipRed",0,0],["tree",0,1],["unfocused",0,0],["unreadPill",0,0],["upperContainer",2,0],["username",0,0],["winButton",0,0],["winButtonClose",0,0],["winButtonMinMax",0,0],["winButtons",0,0],["wordmark",0,0],["wordmarkWindows",0,0]]/*END-HOOKS*/;
-  var HOOKS_THEME = /*HOOKS-VERSION*/"2.6.0"/*END-HOOKS-VERSION*/;
+  var HOOKS_THEME = /*HOOKS-VERSION*/"2.7.0"/*END-HOOKS-VERSION*/;
   var HOOK_LABELS = { titleBar: "заглавна лента", guilds: "списък със сървъри", sidebar: "колона с канали", panels: "панел на потребителя",
     chatContent: "чат", upperContainer: "заглавие на канала", titleWrapper: "име на канала", toolbar: "бутони в заглавието", channelTextArea: "поле за съобщения", scrollableContainer: "кутия на полето" };
 
@@ -491,8 +491,10 @@ function createCyberneticSettings(host) {
     uiPref = "new"; uiTouched = false;
     seenVer = ""; seenParts = []; alerted = []; hadPlugin = false;
     PILOT.mine = {}; PILOT.base = 0; PILOT.down = 0; PILOT.why = []; PILOT.hw = null; PILOT.set = {}; PILOT.level = 0;
+    pin = null; backRes = null;
     if (saved && typeof saved === "object") {
       pilotLoad(saved);
+      pin = cleanPin(saved[PIN_KEY]);
       hadPlugin = !!saved[HELLO_KEY];
       seenVer = typeof saved[SEEN_KEY] === "string" ? saved[SEEN_KEY].slice(0, 12) : "";
       seenParts = cleanNames(saved[PARTS_KEY]); alerted = cleanNames(saved[ALERTED_KEY]);
@@ -619,6 +621,7 @@ function createCyberneticSettings(host) {
     if (seenParts.length) out[PARTS_KEY] = seenParts.slice();
     if (alerted.length) out[ALERTED_KEY] = alerted.slice();
     if (state["autopilot"] === 1) { out[PM_KEY] = Object.keys(PILOT.mine); if (PILOT.base) out[PILOT_KEY] = { b: PILOT.base }; }
+    if (pin) out[PIN_KEY] = copy(pin);
     try { if (host.save) host.save(out); } catch (e) { /* the settings still work for this session */ }
   }
   function scheduleSave() {
@@ -1055,6 +1058,22 @@ function createCyberneticSettings(host) {
     r(P + " .cyb-ui-upd", "display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-color:var(--cyb-online,#B6FF3C);background:color-mix(in srgb,var(--cyb-online,#B6FF3C) 9%,var(--c-panel))");
     r(P + " .cyb-ui-upd>span", "flex:1 1 12em;min-width:0");
 
+    /* 2.7.0: going back to an older version, and the question before every step back (it lies over everything, outside the panel) */
+    var ASK = "#" + CONFIRM_ID;
+    r(ASK, VARS.concat(["-webkit-app-region:no-drag", "color-scheme:dark", "position:fixed", "inset:0", "z-index:2147482600", "display:flex", "align-items:center",
+      "justify-content:center", "box-sizing:border-box", "padding:16px", "background:rgba(3,5,8,.68)", 'font-family:var(--cyb-font-ui,Rajdhani,"Exo 2",system-ui,sans-serif)',
+      "font-size:14px", "line-height:1.4", "font-weight:500", "letter-spacing:.01em", "text-transform:none", "text-align:left", "color:var(--c-text)"]).join(";"));
+    r(ASK + " *", "box-sizing:border-box");
+    r(ASK + " .cyb-ui-confirmbox", "width:min(440px,100%);max-height:100%;overflow:auto;padding:16px 18px;background:var(--c-panel);border:1px solid var(--c-line2);border-top-color:var(--c-warn);border-radius:4px;box-shadow:0 18px 50px rgba(0,0,0,.7)");
+    r(ASK + " .cyb-ui-confirmh", "margin:0 0 8px;font-size:16px;font-weight:700;color:var(--c-strong)");
+    r(ASK + " .cyb-ui-confirmt", "margin:0 0 6px");
+    r(ASK + " .cyb-ui-btns", "display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin:14px 0 0");
+    r(ASK + " .cyb-ui-chip", "padding:6px 12px;border:1px solid var(--c-line2);border-radius:3px;background:var(--c-raised);color:var(--c-strong);font-family:inherit;font-weight:700;font-size:12px;line-height:1.3;letter-spacing:.1em;text-transform:uppercase;cursor:pointer");
+    r(ASK + " .cyb-ui-chip:hover", "border-color:var(--c-cyan);color:var(--c-cyan)");
+    r(ASK + " .cyb-ui-chip:focus-visible", "outline:2px solid var(--c-cyan);outline-offset:2px");
+    r(ASK + " .cyb-ui-chip.cyb-ui-confirmyes", "border-color:var(--c-warn);color:var(--c-warn)");
+    r(ASK + " .cyb-ui-chip.cyb-ui-confirmyes:hover", "background:color-mix(in srgb,var(--c-warn) 14%,var(--c-raised))");
+
     try { cssDiag(out, P, MONO); } catch (e0) { /* the diagnostics go without their look */ }
     try { cssNew(out, P); } catch (e) { /* the classic panel does not need it */ }
     out.push("@media (prefers-reduced-motion:reduce){" + P + " .cyb-ui-knob{transition:none}}");
@@ -1247,6 +1266,7 @@ function createCyberneticSettings(host) {
     ui.updNote.appendChild(el("span", "", ""));
     ui.updNote.appendChild(chip("Обнови", function () { updAll(!!updNewer(true)); }));
     ui.updNote.hidden = true;
+    cybPinBanner(body);
     body.appendChild(ui.updNote);
 
     var pres = el("div", "cyb-ui-presets"); pres.setAttribute("role", "group"); pres.setAttribute("aria-label", "Готови комбинации");
@@ -1419,6 +1439,7 @@ function createCyberneticSettings(host) {
     panel.hidden = true;
     isOpen = false;
     try { diagOnClose(); } catch (eD) { /* the diagnostics must not stop the panel from closing */ }
+    closeConfirm();
     panelLater();
     if (btn) {
       btn.setAttribute("aria-expanded", "false");
@@ -3893,7 +3914,7 @@ function createCyberneticSettings(host) {
   }
   function updSuggest() {
     var l = themeLinks(updInfo), i, c;
-    for (i = 0; i < l.length; i++) { c = updCleanUrl(l[i]); if (c.url) return c.url; }
+    for (i = 0; i < l.length; i++) { c = updCleanUrl(l[i]); if (c.url) return c.url.replace(/\/versions\/\d+\.\d+\//, "/"); }      /* never the older one */
     return "";
   }
   function updInfoRefresh() {
@@ -3909,7 +3930,7 @@ function createCyberneticSettings(host) {
   /* the line under the address: { text, kind } */
   function updStatus() {
     var res = updRes, now = themeVersion(), v, c = updCleanUrl(upd.u), tail, how, when = upd.c ? updAgo(Date.now() - upd.c) : "";
-    if (updRun) return { text: updRun === "check" ? "Проверявам…" : "Обновявам…", kind: "" };
+    if (updRun) return { text: updRun === "check" ? "Проверявам…" : updRun === "back" ? "Връщам по-стара версия…" : "Обновявам…", kind: "" };
     if (!res) {
       if (!c.url) return { text: updSuggest() ? "Намерих адреса на темата в Online Themes и го сложих горе. Натисни „Провери“." : "Още няма адрес. Сложи го горе и натисни „Провери“.", kind: "" };
       if (upd.v) return updIsNewer(upd.v, now) ? { text: "На адреса има " + upd.v + " (сега е " + (now || "?") + ")" + (when ? ", проверено " + when : "") + ".", kind: "ok" }
@@ -4105,9 +4126,11 @@ function createCyberneticSettings(host) {
       } catch (e2) { fin({ state: "load" }); }
     });
   }
-  /* the core at the address, checked: { state: "ok", version, need, text } or { state, why? (a code, with "bad"), text? (a detail) } */
-  function plugFetch() {
-    return (host.fetchText ? plugLoadText(PLUG_URL) : plugLoadLink(PLUG_URL)).then(function (r) {
+  /* the core at the address, checked: { state: "ok", version, need, text } or { state, why? (a code, with "bad"), text? (a detail) }.
+     url: another capsule of the same repository (an older version); without it, the newest */
+  function plugFetch(url) {
+    var u = url || PLUG_URL;
+    return (host.fetchText ? plugLoadText(u) : plugLoadLink(u)).then(function (r) {
       var v;
       if (r.state !== "ok") return r;
       v = plugVerify(r.cap);
@@ -4130,7 +4153,10 @@ function createCyberneticSettings(host) {
     return p;
   }
   /* the newest version, of the theme or of the plugin, that "Обнови" can put in place: for the dot on the button and on "Обновяване" */
-  function updAny() { return updNewer() || plugOffer(); }
+  function updAny() {
+    var v = updNewer() || plugOffer();
+    return v && cybPinned() && verCmp(v, upd.s) !== 1 ? "" : v;      /* on an older version the dot is only for something newer than what was left */
+  }
 
   function plugErrText(res) {
     var w = res.why;
@@ -4240,30 +4266,372 @@ function createCyberneticSettings(host) {
     if (say.length) toast(say.join(" "), null, ms);
   }
 
+  /* CYB-PINNED-BEGIN: gone back to an older version. A package made for that sets host.cybPin: say so and offer the way back.
+     The same text goes into the packages for the older versions (tools/make-rollback.mjs reads it from here), so it only uses what every
+     core since 2.3.0 has: el, chip, toast, plugApply, plugErrText, updRun. */
+  function cybPinned() { return host.cybPin && typeof host.cybPin.v === "string" ? host.cybPin : null; }
+  /* the newest core from GitHub takes over, and it puts the newest theme back when it starts */
+  function cybNewest() {
+    if (updRun) { toast("Изчакай малко: обновяването още работи.", null, 6000); return; }
+    toast("Взимам най-новата версия…", null, 6000);
+    plugApply("").then(function (r) {
+      if (!r || r.kind === "swapped") return;
+      toast("Най-новата версия не дойде: " + (r.kind === "err" ? plugErrText(r) : "на адреса още няма по-нова.") + " Нищо не е променено.", null, 14000);
+    });
+  }
+  function cybPinBanner(parent) {
+    var p = cybPinned(), box;
+    if (!p) return null;
+    box = el("div", "cyb-ui-note cyb-ui-upd cyb-ui-pinned", "");
+    box.setAttribute("role", "status");
+    box.appendChild(el("span", "", "Върнат си на по-стара версия: " + p.v + " (плъгин и тема). Настройките ти се пазят."));
+    box.appendChild(chip("Най-новата версия", cybNewest));
+    parent.appendChild(box);
+    return box;
+  }
+  /* the note the runner leaves for this core when it has just taken over, said in its own words; true when it was */
+  function cybPinHello(n) {
+    var p = cybPinned();
+    if (!p || !n || !n.ok) return false;
+    toast("Готово: вече си на версия " + p.v + ". Когато искаш, се връщаш на най-новата с един бутон.", [{ label: "Най-новата версия", run: cybNewest }], 25000);
+    return true;
+  }
+  /* CYB-PINNED-END */
+
+  /* ---------------------------------------------------------------------------------------------------------------
+     Going back to an older version, and forward again (2.7.0)
+     "Обновяване" → "По-стари версии": the plugin and the theme go back together to the last release of an older line, after a question.
+     An older version is in the repository in versions/<line>/ (built by tools/make-rollback.mjs): the theme of that release and a package
+     of its plugin. The package of the line M.m is numbered x.y.(9000 + M * 100 + m), above every release, so the runner keeps it after a
+     restart; it keeps the settings that the older code does not know, and it offers the way back. Coming back is taking the newest core
+     again: that core finds the note left in the settings (~pin), puts the theme back as it was and lets the automatic update be as before.
+     --------------------------------------------------------------------------------------------------------------- */
+  var PIN_KEY = "~pin", CONFIRM_ID = "cybernetic-settings-confirm", PKG_FROM = 9000;
+  var CONFIRM_ARM = typeof host.confirmArmMs === "number" ? host.confirmArmMs : 500;     /* a double click must not answer the question */
+  var BACK = [                                                        /* newest first; v = the version of the theme of that release */
+    { line: "2.6", v: "2.6.0", about: "по-лека графика и Автопилот" },
+    { line: "2.5", v: "2.5.1", about: "олекотени тема и плъгин" },
+    { line: "2.4", v: "2.4.0", about: "цели стилове, дъжд зад чата, неонов курсор" },
+    { line: "2.3", v: "2.3.0", about: "режим за стрийм, мини HUD, командно меню" }
+  ];
+  var pin = null, backRes = null, confirmEl = null, confirmFrom = null;
+
+  /* "2.5" for the number of a package (2.7.9205), "" for a version */
+  function pkgName(v) {
+    var p = verParts(v);
+    return p && p[2] >= PKG_FROM ? Math.floor((p[2] - PKG_FROM) / 100) + "." + ((p[2] - PKG_FROM) % 100) : "";
+  }
+  /* the root of the repository: where plugin/core.css lies, without that part */
+  function backBase() { return PLUG_URL.replace(/[?#].*$/, "").replace(/plugin\/[^\/]*$/, ""); }
+  function linkBase(l) { return updBase(String(l).replace(/^\s*@(?:light|dark)\s+/i, "")); }
+  function vencordSettings() {
+    try {
+      var s = win.Vencord && win.Vencord.Settings;
+      return s && Array.isArray(s.themeLinks) ? s : null;
+    } catch (e) { return null; }
+  }
+  /* can this Discord go back: a runner that may run new code, and a theme the plugin can change */
+  function canBack() {
+    var i = plugInfo();
+    if (!i || !i.canSwap || cybPinned()) return false;
+    return host.writeTheme ? !!host.fetchText : !!vencordSettings();
+  }
+
+  function cleanPin(x) {
+    function list(a) { return Array.isArray(a) ? a.filter(function (s) { return typeof s === "string" && s.length < 600; }).slice(0, 120) : null; }
+    function ver(v) { return verParts(v) ? String(v) : ""; }
+    if (!x || typeof x !== "object" || !verParts(x.v) || typeof x.url !== "string") return null;
+    return {
+      line: String(x.line || "").slice(0, 8), v: String(x.v), url: x.url.slice(0, 600), at: +x.at || 0, links: list(x.links), themes: list(x.themes),
+      upd: x.upd && typeof x.upd === "object" ? { x: x.upd.x ? 1 : 0, s: ver(x.upd.s), t: ver(x.upd.t), q: ver(x.upd.q), u: updCleanUrl(x.upd.u).url, w: updCleanUrl(x.upd.w).url } : null,
+      profiles: Array.isArray(x.profiles) ? x.profiles.slice(0, MAX_PROFILES) : null, keep: list(x.keep)
+    };
+  }
+
+  /* ---- the question ---- */
+  function closeConfirm() {
+    var from = confirmFrom;
+    if (!confirmEl) return;
+    win.removeEventListener("keydown", confirmKey, true);
+    confirmEl.remove();
+    confirmEl = null; confirmFrom = null;
+    if (from && from.isConnected && typeof from.focus === "function") { try { from.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
+  }
+  function confirmKey(e) {
+    var b, i;
+    if (!confirmEl) return;
+    e.stopPropagation();                                              /* what is typed while asking does not reach the page behind */
+    if (e.key === "Escape") { e.preventDefault(); closeConfirm(); return; }
+    if (e.key === "Tab") {                                                                        /* the focus stays in the question */
+      b = confirmEl.querySelectorAll("button");
+      i = Array.prototype.indexOf.call(b, doc.activeElement);
+      e.preventDefault();
+      b[(i + (e.shiftKey ? b.length - 1 : 1) + b.length) % b.length].focus();
+    }
+  }
+  /* asks before something that takes the person away from where they are; "Отказ" has the focus, Esc and a click beside it say no */
+  function askConfirm(title, lines, yes, onYes) {
+    var back, box, row, no, ok, from = doc.activeElement, since = Date.now();
+    closeConfirm();
+    back = el("div"); back.id = CONFIRM_ID;
+    box = el("div", "cyb-ui-confirmbox");
+    box.setAttribute("role", "alertdialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", title);
+    box.appendChild(el("div", "cyb-ui-confirmh", title));
+    lines.forEach(function (t) { box.appendChild(el("div", "cyb-ui-confirmt", t)); });
+    no = chip("Отказ", closeConfirm);
+    ok = chip(yes, function () {
+      if (Date.now() - since < CONFIRM_ARM) return;
+      closeConfirm();
+      onYes();
+    });
+    ok.className += " cyb-ui-confirmyes";
+    row = el("div", "cyb-ui-btns"); row.appendChild(no); row.appendChild(ok);
+    box.appendChild(row); back.appendChild(box);
+    back.addEventListener("click", function (e) { e.stopPropagation(); if (e.target === back) closeConfirm(); });
+    back.addEventListener("mousedown", function (e) { e.stopPropagation(); });
+    confirmEl = back; confirmFrom = from;
+    doc.body.appendChild(back);
+    win.addEventListener("keydown", confirmKey, true);
+    no.focus();
+  }
+
+  /* ---- the theme ---- */
+  /* puts the theme of the older version in place: Vencord — the link in Online Themes is changed (and a theme file of the same name is
+     switched off); BetterDiscord — the file is written. Resolves { ok, links, themes } or { ok: false, why } */
+  function pinTheme(url, probe) {
+    var V, orig, links = [], themes, placed = false, before = themeVersion();
+    if (host.writeTheme) {
+      return updWrite(probe.text, probe).then(function (w) {
+        return w && (w.kind === "applied" || w.kind === "written") ? { ok: true, links: null, themes: null }
+          : { ok: false, why: "Темата не се записа: " + updErrText(w || { why: "write" }) };
+      });
+    }
+    V = vencordSettings();
+    if (!V) return Promise.resolve({ ok: false, why: "Не мога да сменя линка на темата от тук." });
+    orig = { links: V.themeLinks.slice().map(String), themes: Array.isArray(V.enabledThemes) ? V.enabledThemes.slice().map(String) : null };
+    updUndoLive();                                        /* an update put on top would stay above the older theme */
+    orig.links.forEach(function (l) {
+      if (!/cybernetic/i.test(l)) links.push(l);
+      else if (!placed) { placed = true; links.push((/^@(?:light|dark) /.exec(l) || [""])[0] + url); }
+    });
+    if (!placed) links.push(url);
+    V.themeLinks = links;
+    if (orig.themes) {
+      themes = orig.themes.filter(function (t) { return !/cybernetic/i.test(t); });
+      if (themes.length !== orig.themes.length) V.enabledThemes = themes;
+    }
+    return updSettle(probe.version, before, UPD_WAIT).then(function (good) {
+      if (good) return { ok: true, links: orig.links, themes: orig.themes };
+      V.themeLinks = orig.links;
+      if (orig.themes) V.enabledThemes = orig.themes;
+      return { ok: false, why: "Темата " + probe.version + " не се показа на екрана (още е " + (themeVersion() || "?") + "). Може друго копие да е над нея, например в Quick CSS." };
+    });
+  }
+  /* the theme as it was before going back: the links and the files of Vencord; in BetterDiscord the newest file */
+  function restoreTheme(p) {
+    var V, cur, orig, mine, res, add, url;
+    if (host.writeTheme) {
+      if (verCmp(themeVersion(), p.v) === 1) return;                    /* a newer one is there already */
+      url = updCleanUrl(upd.u).url || backBase() + "CYBERNETIC.theme.css";
+      updFetch(url).then(function (r) {
+        if (!started) return null;
+        if (r.state === "ok" && verCmp(r.version, p.v) === 1) return updWrite(r.text, r);
+        return host.restoreTheme ? host.restoreTheme() : null;
+      }).then(null, function () { /* the normal update still offers the newest one */ });
+      return;
+    }
+    V = vencordSettings();
+    if (!V) return;
+    mine = linkBase(p.url);
+    cur = V.themeLinks.slice().map(String);
+    if (!cur.some(function (l) { return linkBase(l) === mine; })) return;          /* the person changed the links since: they stay */
+    orig = p.links || [];
+    res = orig.slice();
+    cur.forEach(function (l) {
+      var b = linkBase(l);
+      if (b !== mine && !orig.some(function (o) { return linkBase(o) === b; })) res.push(l);
+    });
+    V.themeLinks = res;
+    if (p.themes && Array.isArray(V.enabledThemes)) {
+      add = p.themes.filter(function (t) { return /cybernetic/i.test(t) && V.enabledThemes.indexOf(t) === -1; });
+      if (add.length) V.enabledThemes = V.enabledThemes.concat(add);
+    }
+    freshTheme();
+  }
+  /* Discord may still hold an older copy of that address in its cache (GitHub lets it for five minutes): when what shows after a moment
+     is older than what was there before going back, the file is loaded past the cache and switched on, the way an update is */
+  function freshTheme() {
+    var want = verCmp(upd.v, VERSION) === 1 ? upd.v : VERSION;
+    updSettle(want, "", UPD_POLL_MAX).then(function (good) {
+      if (!good && started && !updRun && themeOn() && verCmp(themeVersion(), want) === -1) updApply(false);
+    });
+  }
+  /* what an older version could not hold in a saved profile (settings it does not know) goes back in */
+  function restoreProfiles(p) {
+    if (!p.profiles || !p.keep) return;
+    profiles.forEach(function (pr) {
+      var was = p.profiles.filter(function (x) { return x && x.id === pr.id; })[0];
+      if (!was || !was.s || typeof was.s !== "object" || !pr.s) return;
+      p.keep.forEach(function (k) {
+        if (BY_ID[k] && was.s[k] !== undefined && pr.s[k] === undefined && valid(BY_ID[k], was.s[k])) { pr.s[k] = was.s[k]; profilesTouched = true; }
+      });
+    });
+  }
+  /* this core is the newest again (or the swap did not go through): the theme, the automatic update and the profiles are put back */
+  function healPin() {
+    var p = pin, u;
+    if (!p) return false;
+    pin = null;
+    try { restoreTheme(p); } catch (e) { dlog("warn", "версии", "Темата не се върна: " + String((e && e.message) || e)); }
+    u = p.upd;
+    if (u) {                                             /* only what going back set is undone: a choice made since then stays */
+      if (upd.x === 0) upd.x = u.x;
+      upd.s = u.s; upd.t = u.t; upd.q = u.q;
+      if (upd.u === u.w || /\/versions\/\d+\.\d+\//.test(upd.u)) upd.u = u.u;
+      updTouched = true;
+    }
+    restoreProfiles(p);
+    dirty = true;
+    flushSave();
+    return true;
+  }
+
+  /* ---- going back ---- */
+  function backSay(kind, text) { backRes = text ? { kind: kind, text: text } : null; renderUpdate(); }
+  /* the package first, then the theme, and nothing is changed until both are here; then the theme, the note and the swap */
+  function backTo(e) {
+    var i = plugInfo(), tok, base = backBase() + "versions/" + e.line + "/";
+    if (updRun || !canBack()) return Promise.resolve(false);
+    tok = ++updToken;
+    updRun = "back";
+    backSay("", "Свалям версия " + e.line + "…");
+    function gone() { return !started || tok !== updToken; }
+    function fail(text) {
+      if (gone()) return false;
+      updRun = "";
+      dlog("warn", "версии", "Връщане към " + e.line + ": " + text);
+      backSay("bad", text);
+      toast("Не върнах версия " + e.line + ": " + text, null, 14000);
+      return false;
+    }
+    return plugFetch(base + "core.css").then(function (r) {
+      if (gone()) return false;
+      if (r.state !== "ok") return fail(plugErrText({ why: r.state === "bad" ? r.why : r.state, text: r.text || "" }) + " Нищо не е променено.");
+      if (pkgName(r.version) !== e.line) return fail("Файлът не е пакетът за " + e.line + ". Нищо не е променено.");
+      if ((r.need || 0) > (i.api || 0)) return fail(plugErrText({ why: "host" }) + " Нищо не е променено.");
+      if (i.bad && i.bad.indexOf(r.version) !== -1) return fail("Версия " + e.line + " не тръгна на този компютър и не я пробвам пак. Нищо не е променено.");
+      return updRemote(base + "CYBERNETIC.theme.css", false).then(function (t) {
+        if (gone()) return false;
+        if (t.state !== "ok" || t.version !== e.v) return fail("Темата " + e.v + " не дойде. " + updErrText({ why: t.state === "ok" ? "nover" : t.state, text: t.why || "" }) + " Нищо не е променено.");
+        backSay("", "Слагам версия " + e.line + "…");
+        return pinTheme(base + "CYBERNETIC.theme.css", t).then(function (done) {
+          var newest, told, main;
+          if (gone()) return false;
+          if (!done.ok) return fail(done.why + " Нищо не е променено.");
+          /* the older plugin checks the address of the newest theme, not the one of the older one it would find in Online Themes */
+          main = updCleanUrl(upd.u).url || updCleanUrl((done.links || []).filter(function (l) { return /cybernetic/i.test(l); })[0]).url || backBase() + "CYBERNETIC.theme.css";
+          pin = { line: e.line, v: e.v, url: base + "CYBERNETIC.theme.css", at: Date.now(), links: done.links, themes: done.themes,
+                  upd: { x: upd.x, s: upd.s, t: upd.t, q: upd.q, u: upd.u, w: main }, profiles: copy(profiles), keep: null };
+          newest = verCmp(upd.v, VERSION) === 1 ? upd.v : VERSION;
+          told = verCmp(upd.p, VERSION) === 1 ? upd.p : VERSION;
+          upd.u = main;
+          upd.x = 0; upd.s = newest; upd.t = newest; upd.q = told;     /* the older version must not come back here by itself, nor keep saying there is a newer one */
+          updTouched = true; dirty = true;
+          flushSave();
+          return host.core.swap({ version: r.version, text: r.text, say: "" }).then(function (s) {
+            if (gone()) return true;                                    /* it went through: this core is stopped */
+            if (s && s.ok) return true;
+            healPin();
+            return fail(plugErrText({ why: (s && s.why) || "swap", version: e.line, text: (s && s.text) || "" }) + " Темата е върната, както беше.");
+          });
+        });
+      });
+    }).then(null, function (x) { return fail("Нещо не се получи (" + String((x && x.message) || x).slice(0, 80) + ")."); });
+  }
+  function askBack(e) {
+    if (updRun || !canBack()) return;
+    askConfirm("Да върна ли версия " + e.line + "?", [
+      "Плъгинът и темата заедно се връщат към " + e.line + " (" + e.about + "), без рестарт.",
+      "Новото след " + e.line + " няма да го има, докато не се върнеш. Настройките ти се пазят.",
+      "Връщаш се на най-новата с бутона „Най-новата версия“ горе в панела."
+    ], "Да, върни " + e.line, function () { backTo(e); });
+  }
+  /* the theme alone, to what it was before the last update (the plugin stays): asked as well, a click by mistake costs nothing */
+  function askThemeBack() {
+    if (updRun) return;
+    askConfirm("Да върна ли предишната тема?", [
+      host.writeTheme ? "Темата се връща на тази отпреди последното обновяване (файлът .bak)." : "Темата се връща на тази отпреди последното обновяване, до следващото стартиране.",
+      "Плъгинът не се пипа."
+    ], "Да, върни темата", function () { updBack(); });
+  }
+
+  /* ---- in the card of "Обновяване" ---- */
+  function buildVersions(f) {
+    var box = el("div", "cyb-ui-versions"), row = el("div", "cyb-ui-btns");
+    box.appendChild(el("hr", "cyb-ui-hr"));
+    box.appendChild(el("div", "cyb-ui-kv", "По-стари версии"));
+    box.appendChild(el("div", "cyb-ui-small", "Ако нещо в новата версия не ти харесва, върни плъгина и темата заедно към по-стара. Преди това питам. Настройките ти се пазят, а от старата версия се връщаш тук с бутона „Най-новата версия“."));
+    f.verChips = BACK.map(function (e) {
+      var b = chip("Върни " + e.line, function () { askBack(e); });
+      b.title = "Плъгин и тема " + e.line + ": " + e.about;
+      row.appendChild(b);
+      return b;
+    });
+    box.appendChild(row);
+    f.verStat = el("div", "cyb-ui-status"); f.verStat.setAttribute("role", "status");
+    box.appendChild(f.verStat);
+    f.verBox = box;
+    return box;
+  }
+  function renderVersions(f, busy) {
+    var ok;
+    if (!f.verBox) return;
+    ok = canBack();
+    f.verBox.hidden = !ok;
+    if (!ok) return;
+    f.verChips.forEach(function (b) { b.disabled = busy; });
+    setStatus(f.verStat, backRes ? backRes.text : "", backRes ? backRes.kind : "");
+    f.verStat.hidden = !backRes;
+  }
+
   /* ---- at the start: what the core that was stopped before this one (a swap) left, and what the runner says about it ---- */
   function plugAdoptLive(x) {
     if (!x || !x.el || x.el.nodeType !== 1 || x.el.id !== UPD_LIVE_ID || !x.el.parentNode) return;
     updLive = { el: x.el, url: String(x.url || ""), ver: String(x.ver || ""), off: Array.isArray(x.off) ? x.off.filter(function (s) { return s && typeof s === "object"; }) : [] };
   }
   function plugStart() {
-    var g = null, n = null, say = "";
+    var g = null, n = null, say = "", line;
     plugRes = null;
     try {
       g = host.core && typeof host.core.take === "function" ? host.core.take() : null;
       n = host.core && typeof host.core.takeNote === "function" ? host.core.takeNote() : null;
     } catch (e) { g = null; n = null; }
     if (g && g.live) plugAdoptLive(g.live);
+    if (cybPinHello(n)) n = null;                                  /* an older version was put on: it says so itself */
     if (n) {
-      if (n.ok && !n.back) { plugRes = { kind: "swapped", version: n.to, from: n.from, at: Date.now() }; say = "Плъгинът е обновен: " + n.from + " → " + n.to + ", без рестарт."; }
+      if (n.ok && !n.back) {
+        plugRes = { kind: "swapped", version: n.to, from: n.from, at: Date.now() };
+        say = pkgName(n.from) ? "Вече си на най-новата версия (" + n.to + ")." : "Плъгинът е обновен: " + n.from + " → " + n.to + ", без рестарт.";
+      }
       else if (n.ok) { plugRes = { kind: "back", version: n.to, from: n.from, at: Date.now() }; say = "Върнах вграденото ядро на плъгина (" + n.to + ")."; }
-      else { plugRes = { kind: "err", why: "start", version: n.to, text: n.why || "", at: Date.now() }; say = "Ядро " + n.to + " не тръгна" + (n.why ? " (" + n.why + ")" : "") + ": остава " + n.from + "."; }
+      else {
+        line = pkgName(n.to);
+        say = (line ? "Версия " + line : "Ядро " + n.to) + " не тръгна" + (n.why ? " (" + n.why + ")" : "") + ": остава " + n.from + ".";
+        if (line) backRes = { kind: "bad", text: say };
+        else plugRes = { kind: "err", why: "start", version: n.to, text: n.why || "", at: Date.now() };
+      }
       toast((g && g.say ? g.say + " " : "") + say, null, n.ok ? 9000 : 16000);
+    }
+    /* a newest core runs again (the button, a restart, a new plugin file): what going back changed is put back */
+    if (pin && !cybPinned()) {
+      healPin();
+      if (!n) toast("Вече си на " + VERSION + ". Темата е върната, както беше преди връщането назад.", null, 12000);
     }
     if (g && g.open) win.setTimeout(function () { if (started) updShowGroup(); }, 150);
   }
 
   function buildUpdateTool(rows) {
-    var f = { touched: false }, row, row2, row3, rowc;
+    var f = { touched: false }, row, row2, row3;
     rows.appendChild(el("div", "cyb-ui-small", (plugInfo() ? "Обновява темата и плъгина с един бутон. " : "Обновява само темата, не плъгина. ") + "Адресът е на файла на темата (в GitHub: отваряш файла, натискаш „Raw“ и копираш адреса от лентата). Заявка се праща само когато натиснеш „Провери“ или когато проверката при стартиране е включена." + (plugInfo() ? " Плъгинът се сваля само от репото на CYBERNETIC в GitHub (един фиксиран адрес) и се проверява, преди да се сложи." : "")));
     f.url = el("input", "cyb-ui-in cyb-ui-grow");
     f.url.type = "text"; f.url.spellcheck = false; f.url.autocomplete = "off"; f.url.placeholder = "https://raw.githubusercontent.com/…/CYBERNETIC.theme.css"; f.url.setAttribute("aria-label", "Адрес на файла на темата");
@@ -4276,7 +4644,7 @@ function createCyberneticSettings(host) {
     f.news = el("div", "cyb-ui-small", "");
     f.apply = chip("Обнови", function () { updAll(!!updNewer(true)); });
     f.force = chip("Презареди от линка", function () { updApply(true); });
-    f.back = chip("Върни предишната", function () { updBack(); });
+    f.back = chip("Върни предишната", function () { askThemeBack(); });
     f.link = chip("Свържи линка", function () { updConnect(); });
     row2 = el("div", "cyb-ui-btns");
     [f.apply, f.force, f.back, f.link].forEach(function (b) { row2.appendChild(b); });
@@ -4287,9 +4655,6 @@ function createCyberneticSettings(host) {
     f.plug.appendChild(f.plugText); f.plug.appendChild(f.plugCopy);
     if (plugInfo()) {                                                    /* only where a runner brings the core: without one the card is the one of 2.0.0, element for element */
       f.core = el("div", "cyb-ui-small", "");
-      f.coreBack = chip("Върни вграденото", function () { plugBack(); });
-      f.coreBack.title = "Връща ядрото от файла на плъгина; това, което работи сега, не се предлага пак, докато не излезе по-ново";
-      rowc = el("div", "cyb-ui-btns"); rowc.appendChild(f.coreBack);
     }
     f.pick = el("input"); f.pick.type = "file"; f.pick.accept = ".css,text/css"; f.pick.hidden = true;
     f.pick.setAttribute("aria-label", "Файл с тема CYBERNETIC");
@@ -4305,8 +4670,9 @@ function createCyberneticSettings(host) {
     row3 = el("div", "cyb-ui-btns");
     [f.autoCheck, f.autoApply, f.file, f.pick].forEach(function (b) { row3.appendChild(b); });
     rows.appendChild(row); rows.appendChild(f.kv); rows.appendChild(f.stat); rows.appendChild(f.news); rows.appendChild(row2);
-    rows.appendChild(f.plug); rows.appendChild(f.mode); if (f.core) { rows.appendChild(f.core); rows.appendChild(rowc); } rows.appendChild(row3);
+    rows.appendChild(f.plug); rows.appendChild(f.mode); if (f.core) rows.appendChild(f.core); rows.appendChild(row3);
     rows.appendChild(el("div", "cyb-ui-small", plugInfo() ? "„Обновявай сам“ слага новата версия на темата и на плъгина веднага щом я намери, без рестарт. Иначе получаваш съобщение с бутон „Обнови“." : "„Обновявай сам“ слага новата версия веднага щом я намери (само ако е за този плъгин). Иначе получаваш съобщение с бутон „Обнови“."));
+    if (plugInfo()) rows.appendChild(buildVersions(f));              /* only with a runner: without one the card is the one of 2.0.0 */
     ui.upd = f;
     onShown("R", function () { updInfoRefresh(); renderUpdate(); });
     renderUpdate();
@@ -4323,7 +4689,7 @@ function createCyberneticSettings(host) {
     var f = ui && ui.upd, n = ui && ui.updNote, newer = updNewer(), offer = updNewer(true), busy = !!updRun, now = themeVersion(), c, known, plug, want, pinfo = plugInfo(), pnew = plugOffer(), st, ptxt, pkind;
     refreshVerWarn();
     if (n) {
-      n.hidden = !(newer || pnew);
+      n.hidden = !(newer || pnew) || !!cybPinned();                /* on an older version its own note says it */
       if (newer || pnew) {
         setText(n.firstChild, pnew ? "Има нова версия: " + (newer ? "тема " + newer + ", " : "") + "плъгин " + pnew + "." : "Има нова версия на темата: " + newer + (updCompat(newer) ? "." : ". Тя е за по-нов плъгин."));
         n.lastChild.disabled = busy;
@@ -4367,10 +4733,9 @@ function createCyberneticSettings(host) {
     }
     if (f.core) {
       f.core.hidden = !pinfo;
-      f.coreBack.hidden = !(pinfo && pinfo.src === "kept");
-      f.coreBack.disabled = busy;
-      if (pinfo) setText(f.core, "Ядро на плъгина: " + (pinfo.version || VERSION) + (pinfo.src === "kept" ? " (свалено от GitHub; във файла на плъгина е " + pinfo.embedded + ")." : " (от файла на плъгина)."));
+      if (pinfo) setText(f.core, cybPinned() ? "Ядро на плъгина: " + VERSION + " (върната по-стара версия)." : "Ядро на плъгина: " + (pinfo.version || VERSION) + (pinfo.src === "kept" ? " (свалено от GitHub; във файла на плъгина е " + pinfo.embedded + ")." : " (от файла на плъгина)."));
     }
+    renderVersions(f, busy);
     setText(f.mode, updModeText());
     f.autoCheck.setAttribute("aria-pressed", upd.a ? "true" : "false");
     f.autoApply.setAttribute("aria-pressed", upd.x ? "true" : "false");
@@ -4437,6 +4802,11 @@ function createCyberneticSettings(host) {
              alertN: 0, gone: {}, audio: null, sndAt: 0, bgTimer: 0, snowMonth: -1 };
 
   var NEWS = [
+    ["2.7.0", [
+      "Вече има връщане към по-стара версия (Обновяване → По-стари версии), с въпрос за потвърждение.",
+      "С един бутон „Най-новата версия“ се връщаш напред. Настройките ти се пазят.",
+      "Махнат е бутонът „Върни вграденото“, с който лесно можеше да останеш на стара версия."
+    ]],
     ["2.6.0", [
       "Бавните анимации се прерисуват по-рядко, затова видеокартата работи по-малко (настройка „Кадри на анимациите“).",
       "Нов „Автопилот“ (Производителност): разглежда компютъра и сам олекотява, ако е нужно.",
@@ -5900,7 +6270,7 @@ function createCyberneticSettings(host) {
      --------------------------------------------------------------------------------------------------------------- */
   function collectStore() {
     var r = { at: Date.now(), has: false, why: "", keys: 0, bytes: 0, items: 0, badValues: 0, unknown: [], unknownN: 0, profiles: -1, servers: 0, sched: 0, hasUpd: false, ui: "", hello: false, dirty: dirty, same: null, mem: {}, core: null }, saved = null, special = {}, k, json = "", cl, it, ids = 0;
-    special[HELLO_KEY] = 1; special[PROFILES_KEY] = 1; special[SERVERS_KEY] = 1; special[SCHED_KEY] = 1; special[UPD_KEY] = 1; special[UI_KEY] = 1; special[SEEN_KEY] = 1; special[PARTS_KEY] = 1; special[PM_KEY] = 1; special[PILOT_KEY] = 1; special[ALERTED_KEY] = 1;
+    special[HELLO_KEY] = 1; special[PROFILES_KEY] = 1; special[SERVERS_KEY] = 1; special[SCHED_KEY] = 1; special[UPD_KEY] = 1; special[UI_KEY] = 1; special[SEEN_KEY] = 1; special[PARTS_KEY] = 1; special[PM_KEY] = 1; special[PILOT_KEY] = 1; special[ALERTED_KEY] = 1; special[PIN_KEY] = 1;
     try { saved = host.load ? host.load() : null; } catch (e) { r.why = "read"; saved = null; }
     if (typeof saved === "string") { try { saved = JSON.parse(saved); } catch (e1) { r.why = "json"; saved = null; } }
     r.has = !!saved && typeof saved === "object";
@@ -7317,7 +7687,7 @@ function createCyberneticSettings(host) {
     N: "проверка тема версия части елементи здраве диагностика плъгин класове селектори",
     O: "елемент покажи избери селектор правило css рамка сянка контур скелет инспектор диагностика",
     P: "обиколка екрани снимки f8 записване структура диагностика",
-    R: "обнови обновяване версия github адрес линк файл плъгин проверка raw нова",
+    R: "обнови обновяване версия github адрес линк файл плъгин проверка raw нова стара по-стара версии връщане върни назад downgrade rollback",
     S: "състояние проверка всичко таблица диагностика проблем наред грешка предупреждение общо здраве",
     T: "кадри fps измерване тест производителност монитор анимации памет натоварване лаг бавно живо наблюдение диагностика",
     U: "стилове теми листове други теми конфликт променливи шрифтове quick css vencord betterdiscord диагностика",
@@ -7826,6 +8196,7 @@ function createCyberneticSettings(host) {
     ui.updNote.hidden = true;
     ui.lite = el("div", "cyb-ui-note", "Lite е включен: нищо не се движи, растерът и атмосферата са махнати. Бледите настройки са запазени, но сега не действат.");
     ui.lite.setAttribute("role", "status");
+    cybPinBanner(ui.notices);
     [ui.warn, ui.verWarn, ui.updNote, ui.lite].forEach(function (n) { ui.notices.appendChild(n); });
 
     pane = el("div", "cyb-ui-pane"); pane.id = "cyb-ui-pane"; pane.setAttribute("role", "region"); pane.setAttribute("aria-label", "Настройки");
@@ -8067,6 +8438,7 @@ function createCyberneticSettings(host) {
     via = "";
     floating = false;
     hideToast();
+    closeConfirm();
     if (panel) { panel.remove(); panel = null; }
     ui = null;
     ovl = {}; ovlWhy = {}; ovlSched = null; ovlServer = null; curGuild = ""; lastUndo = null;
@@ -8107,7 +8479,7 @@ function createCyberneticSettings(host) {
    The rules, so that this can never leave you with no panel:
      - a core newer than the one in this file, that has not failed, is the one that runs; otherwise the core of this file;
      - a core that throws while it is built or started is never started again: its version is written down as bad and the core of this file runs;
-     - the core of this file can always be brought back by hand ("Върни вграденото" in the panel);
+     - the core of this file runs when no newer good one is kept (going back to an older release is "По-стари версии" in the panel);
      - a new core is taken only if this runner is new enough for it (a core says which API of the runner it needs);
      - nothing here fetches anything: the core downloads and checks the code (size, check sum, version) and only hands over the text.
    What is kept between two runs (in the same place as the settings, under the key "kept"): the code of the newer core, its sum (a damaged copy is
@@ -8418,7 +8790,7 @@ export default definePlugin({
     start() {
         runner = createCyberneticRunner({
             core: createCyberneticSettings,
-            version: "2.6.0",
+            version: "2.7.0",
             load: () => settings.store.kept,
             save: kept => { settings.store.kept = kept; },
             host: {
