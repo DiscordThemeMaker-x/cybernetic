@@ -1,7 +1,7 @@
 /**
  * @name CYBERNETIC
  * @author CYBERNETIC
- * @version 2.7.0
+ * @version 2.7.1
  * @description A human-machine interface for Discord desktop. Near-black panels, thin circuit borders, neon accents, scanlines and moving light traces. Seven colour schemes (one with a hue of your own), a switch for every effect, corner, font and contrast settings, and a Lite mode for weak machines and streaming. Works with Vencord, Vesktop and BetterDiscord.
  */
 
@@ -53,6 +53,8 @@
        :root { --fx-orbit: 0; }      switch one effect off (every effect has its own --fx-* switch, see section 2)
 
    CHANGES
+     2.7.1  Pictures and GIFs open more lightly: the full-window viewer is no longer painted as a card, and (with the
+            settings plugin) the endless decorations behind it stand still while it is open.
      2.7.0  No change to the look. The settings plugin can go back to an older version of the plugin and the theme (after a question)
             and forward again.
      2.6.0  No change to the look. The plugin redraws the slow animations less often and has an Autopilot that fits the settings to the
@@ -480,9 +482,9 @@
   --cyb-loops: calc(var(--cyb-motion) * 100000);   /* 0 -> animations have no effect (static lines) */
   --cyb-play: running;                             /* flips to paused while the window is unfocused (the plugin also pauses it after minutes without movement) */
   --cyb-orbit-ease: var(--cyb-econ-ease, linear);   /* message box orbit: the plugin's economical mode sets --cyb-econ-ease to steps(N, end), about half the repaints */
-  --cyb-version: "2.7.0";                          /* read by the settings plugin (theme check); always equal to @version in the header */
-  --cyb-plugin: "2.7.0";                           /* the newest settings plugin that goes with this release: the plugin's update group says so when its own version is lower */
-  --cyb-news: "Официално връщане към по-стара версия (с потвърждение) и обратно към най-новата с един бутон.";   /* one line for the update group of the plugin: what is new in this release (no quotes, at most 140 characters) */
+  --cyb-version: "2.7.1";                          /* read by the settings plugin (theme check); always equal to @version in the header */
+  --cyb-plugin: "2.7.1";                           /* the newest settings plugin that goes with this release: the plugin's update group says so when its own version is lower */
+  --cyb-news: "Снимките и GIF-овете се отварят по-леко: без плътна карта отгоре, а украсата отзад спира, докато ги гледаш.";   /* one line for the update group of the plugin: what is new in this release (no quotes, at most 140 characters) */
   --cyb-orbit-t:   var(--line-speed);
   --cyb-bracket-t: calc(var(--line-speed) * 0.9);
   --cyb-scan-t:    calc(var(--line-speed) * 1.5);
@@ -2436,9 +2438,11 @@ body::before {
 
 /* ---- 4.19 Modals ------------------------------------------------------------------------------------ */
 /* cards only: full-window layers (settings, app layers) also carry role="dialog" and must keep square corners. So does the
-   wide, invisible box Discord places the emoji / GIF / sticker picker in: the panel you see is inside it (4.16).
+   wide, invisible box Discord places the emoji / GIF / sticker picker in: the panel you see is inside it (4.16). So does
+   the full-window picture / GIF viewer: as a card it was an opaque sheet with big shadows over the whole window, extra
+   painting on every step of its opening.
    The last :not() is wrapped in :where() so that the weight of the rule stays what it was. */
-[role="dialog"]:not([class*="ayer_"]):not([class*="standardSidebarView_"]):not(:where([class*="positionContainer_"], :has([class*="positionContainer_"], [class*="drawerSizingWrapper_"]))) {
+[role="dialog"]:not([class*="ayer_"]):not([class*="standardSidebarView_"]):not(:where([class*="positionContainer_"], [class*="carouselModal_"], [class*="mediaModal_"], :has([class*="positionContainer_"], [class*="drawerSizingWrapper_"], [class*="carouselModal_"], [class*="mediaModal_"]))) {
   background: var(--cyb-raised);
   border: 1px solid var(--cyb-line-strong);
   border-top: 1px solid var(--cyb-cyan);

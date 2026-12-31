@@ -1,7 +1,7 @@
 /**
  * @name CyberneticSettings
  * @author CYBERNETIC
- * @version 2.7.0
+ * @version 2.7.1
  * @description A settings panel for the CYBERNETIC theme: a button next to the inbox icon opens it. Seven colour schemes (one hue slider colours the whole palette), fonts, corners, contrast and focus, Lite mode and a switch for every effect (and four optional atmosphere effects: a nebula behind the chat, stardust behind the server icons, a runner on the window edge, a CRT roll; four that move only when something happens: the newest message arrives with a shake and a scan, a shock ring on press, classified hidden spoilers, a holo sheen and corner marks on pictures; and three HUD details: a radar in the call panel, a status ring on avatars, and a light with a fine grid that follows the mouse pointer), applied at once and remembered. Profiles you can export as text, a scheme per server, a schedule. Diagnostics: a table of states, theme check, frame test and live monitor, styles and fonts on the page, environment, connection, self-test, log and a report to send; also show element, screen tour, automatic saving, update of the theme from an address you give. A new panel (categories on the left, a search box, a page of what you changed) with the old one kept as „Класически вид“. Since 2.1.0 the plugin updates itself together with the theme (one button, no restart).
  */
 
@@ -86,7 +86,7 @@
 function createCyberneticSettings(host) {
   "use strict";
   host = host || {};
-  var VERSION = "2.7.0";
+  var VERSION = "2.7.1";
   var PANEL_ID = "cybernetic-settings-panel";
   var STYLE_ID = "cybernetic-settings-overrides";
   var UI_STYLE_ID = "cybernetic-settings-ui";
@@ -151,7 +151,7 @@ function createCyberneticSettings(host) {
      screens; exact = the theme matches the class name exactly (another class name ends the same). plugin/build.py rewrites
      this line from the theme build (data/hooks.json), so the plugin always checks the names its own theme version uses. */
   var HOOKS = /*HOOKS*/[["attachmentContainer",0,0],["autocomplete",0,0],["autocompleteRow",0,0],["autocompleteRowHeading",0,0],["avatarSpeakingOutline",0,0],["avatarStack",0,0],["bar",0,1],["barFill",0,0],["blobContainer",0,0],["blockquoteDivider",0,0],["button",0,0],["buttons",0,0],["channelTextArea",2,0],["chatContent",2,0],["checkbox",0,0],["codeInline",0,0],["colorBrand",0,0],["colorCustom",0,0],["colorDanger",0,0],["colorGreen",0,0],["colorInfo",0,0],["colorPrimary",0,0],["colorRed",0,0],["colorStreamerMode",0,0],["colorWarning",0,0],["connection",0,0],["contentRegion",0,0],["contentWrapper",0,0],["critical-primary",0,0],["critical-secondary",0,0],["divider",0,0],["drawerSizingWrapper",0,0],["edited",0,0],["embedAuthor",0,0],["embedFooter",0,0],["embedFull",0,0],["embedImage",0,0],["embedThumbnail",0,0],["embedTitle",0,0],["ephemeral",0,0],["expressive",0,0],["filenameLinkWrapper",0,0],["folderGroupBackground",0,0],["forumPost",0,0],["grabber",0,0],["groupStart",0,0],["guilds",1,0],["header",0,1],["headerContent",0,0],["hidden",0,0],["icon-only",0,0],["iconBadge",0,0],["iconWrapper",0,0],["imageWrapper",0,0],["inputDefault",0,0],["isUnread",0,0],["item",0,0],["jumpToPresentBar",0,0],["listItem",0,1],["lookFilled",0,0],["lookLink",0,0],["lookOutlined",0,0],["markup",0,0],["members",0,0],["membersGroup",0,0],["membersWrap",0,0],["mentioned",0,0],["message",0,0],["messageListItem",0,0],["modeMuted",0,0],["modeSelected",0,0],["nameTag",0,0],["navButton",0,0],["navButtonActive",0,0],["newMessagesBar",0,0],["notice",0,0],["numberBadge",0,0],["overlay-primary",0,0],["overlay-secondary",0,0],["panels",1,0],["popout",0,0],["popover",0,0],["postTitleText",0,0],["primary",0,1],["privateChannels",0,0],["reaction",0,0],["reactionCount",0,0],["reactionMe",0,0],["repliedMessage",0,0],["replying",0,0],["result",0,0],["rounded",0,0],["rtcConnectionQualityAverage",0,0],["rtcConnectionQualityBad",0,0],["rtcConnectionStatusConnecting",0,0],["rtcConnectionStatusError",0,0],["rtcConnectionStatusLabel",0,0],["scrollableContainer",2,0],["scrollbarDefault",0,0],["scrollbarGhost",0,0],["scrollbarGhostHairline",0,0],["searchBar",0,0],["secondary",0,1],["selectedSource",0,0],["side",0,1],["sidebar",1,0],["sidebarList",0,0],["sidebarListRounded",0,0],["sidebarRegion",0,0],["source",0,0],["sourceName",0,0],["sourcePreviewContainer",0,0],["sourceTypeButtons",0,0],["speaking",0,0],["spoilerContent",0,0],["spoilerWarning",0,0],["standardSidebarView",0,0],["systemMessage",0,0],["threadMessageAccessory",0,0],["threadName",0,0],["tile",0,0],["titleBar",1,0],["titleWrapper",2,1],["toolbar",2,0],["tooltipBrand",0,0],["tooltipGreen",0,0],["tooltipGrey",0,0],["tooltipPointer",0,0],["tooltipPointerBg",0,0],["tooltipPrimary",0,0],["tooltipRed",0,0],["tree",0,1],["unfocused",0,0],["unreadPill",0,0],["upperContainer",2,0],["username",0,0],["winButton",0,0],["winButtonClose",0,0],["winButtonMinMax",0,0],["winButtons",0,0],["wordmark",0,0],["wordmarkWindows",0,0]]/*END-HOOKS*/;
-  var HOOKS_THEME = /*HOOKS-VERSION*/"2.7.0"/*END-HOOKS-VERSION*/;
+  var HOOKS_THEME = /*HOOKS-VERSION*/"2.7.1"/*END-HOOKS-VERSION*/;
   var HOOK_LABELS = { titleBar: "заглавна лента", guilds: "списък със сървъри", sidebar: "колона с канали", panels: "панел на потребителя",
     chatContent: "чат", upperContainer: "заглавие на канала", titleWrapper: "име на канала", toolbar: "бутони в заглавието", channelTextArea: "поле за съобщения", scrollableContainer: "кутия на полето" };
 
@@ -4791,6 +4791,10 @@ function createCyberneticSettings(host) {
              alertN: 0, gone: {}, audio: null, sndAt: 0, bgTimer: 0, snowMonth: -1 };
 
   var NEWS = [
+    ["2.7.1", [
+      "Снимките и GIF-овете се отварят по-леко: докато ги гледаш, украсата отзад стои на място и после продължава.",
+      "Темата вече не слага плътна карта със сенки върху целия прозорец със снимката."
+    ]],
     ["2.7.0", [
       "Вече има връщане към по-стара версия (Обновяване → По-стари версии), с въпрос за потвърждение.",
       "С един бутон „Най-новата версия“ се връщаш напред. Настройките ти се пазят.",
@@ -5543,7 +5547,7 @@ function createCyberneticSettings(host) {
   function cadPass(ts) {
     var mode, econ, P, x, list, i;
     CAD.raf = 0;
-    if (!started || !CAD.on || !doc.getAnimations) return;
+    if (!started || !CAD.on || VIEW.el || !doc.getAnimations) return;
     mode = val("anim-fps"); econ = !!val("econ-orbit");
     P = 1000 / cadHz();
     /* the grid stays in the middle of the frames; only the slow drift between the two clocks is corrected */
@@ -8373,6 +8377,62 @@ function createCyberneticSettings(host) {
   }
 
   /* ---------------------------------------------------------------------------------------------------------------
+     A picture or a GIF over the whole window (2.7.1)
+     --------------------------------------------------------------------------------------------------------------- */
+  /* Discord's viewer covers the window with a 92 % dark backdrop. The endless decorations behind it cannot be seen there, yet
+     they went on being redrawn exactly while the viewer was opening. While it is open they stand where they are and go on
+     from the same place when it closes. Only their speed is set to zero, so every other way of pausing them keeps working.
+     One-off effects, Discord's own animations and what is drawn over the viewer (scanlines, the runner, snow, the cursor)
+     are left alone. */
+  var VIEW_SEL = '[class*="carouselModal_"],[class*="mediaModal_"]';
+  var VIEW = { el: null, held: [], timer: 0 };
+
+  function viewOpened() {
+    var el, app, list, i, a, t;
+    if (!started || VIEW.el || !doc.getAnimations) return;
+    el = doc.querySelector(VIEW_SEL);
+    if (!el) return;
+    VIEW.el = el;
+    VIEW.timer = win.setInterval(viewWatch, 200);
+    app = doc.getElementById("app-mount");
+    if (!app) return;
+    list = doc.getAnimations();
+    for (i = 0; i < list.length; i++) {
+      a = list[i];
+      try {
+        t = a.effect && a.effect.target;
+        if (!t || !a.animationName || a.animationName.indexOf("cyb-") !== 0 || !app.contains(t) || el.contains(t)) continue;
+        if (!(a.effect.getTiming().iterations > 1000)) continue;
+        a.updatePlaybackRate(0);
+        VIEW.held.push(a);
+      } catch (e) { /* this one goes on moving */ }
+    }
+  }
+  /* closed: the viewer is gone from the page (it can also be drawn anew while it stays open) */
+  function viewWatch() {
+    if (VIEW.el && !VIEW.el.isConnected) VIEW.el = doc.querySelector(VIEW_SEL);
+    if (!VIEW.el) viewDone();
+  }
+  function viewDone() {
+    var i;
+    win.clearInterval(VIEW.timer); VIEW.timer = 0; VIEW.el = null;
+    if (!VIEW.held.length) return;
+    for (i = 0; i < VIEW.held.length; i++) { try { VIEW.held[i].updatePlaybackRate(1); } catch (e) { /* gone with its element */ } }
+    VIEW.held = [];
+    cadSync();
+  }
+  /* every way of opening it ends in a click (the keyboard's Enter too), and Discord draws the viewer just after */
+  function viewOnClick() {
+    if (VIEW.el) return;
+    win.requestAnimationFrame(viewOpened);
+    win.setTimeout(viewOpened, 100);
+    win.setTimeout(viewOpened, 400);
+    win.setTimeout(viewOpened, 1000);                            /* the first time Discord may still be loading it */
+  }
+  function viewStart() { doc.addEventListener("click", viewOnClick, true); }
+  function viewStop() { doc.removeEventListener("click", viewOnClick, true); viewDone(); }
+
+  /* ---------------------------------------------------------------------------------------------------------------
      Start / stop
      --------------------------------------------------------------------------------------------------------------- */
   function start() {
@@ -8399,6 +8459,7 @@ function createCyberneticSettings(host) {
     try { diagStart(); } catch (eD) { /* the diagnostics must not stop the plugin from starting */ }
     cadLife();
     pilotLife();
+    viewStart();
   }
 
   function stop(opts) {
@@ -8408,6 +8469,7 @@ function createCyberneticSettings(host) {
     stopCursor();
     stopUpd(!!(opts && opts.swap));
     stopAuto();
+    viewStop();
     cadStop();
     pilotStop();
     PILOT.set = {}; PILOT.level = 0;
@@ -8845,7 +8907,7 @@ function cybSaveKept(kept) {
 module.exports = class CyberneticSettings {
   start() {
     this.runner = createCyberneticRunner({
-      core: createCyberneticSettings, version: "2.7.0", load: cybLoadKept, save: cybSaveKept,
+      core: createCyberneticSettings, version: "2.7.1", load: cybLoadKept, save: cybSaveKept,
       host: { load: cybLoad, save: cybSave, themeInfo: cybThemeInfo, fetchText: cybFetchText, writeTheme: cybWriteTheme, restoreTheme: cybRestoreTheme, pluginFile: "CyberneticSettings.plugin.js" },
     });
     this.runner.start();
