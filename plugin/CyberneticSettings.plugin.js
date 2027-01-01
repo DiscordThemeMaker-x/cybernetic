@@ -1,7 +1,7 @@
 /**
  * @name CyberneticSettings
  * @author CYBERNETIC
- * @version 2.7.1
+ * @version 2.8.0
  * @description A settings panel for the CYBERNETIC theme: a button next to the inbox icon opens it. Seven colour schemes (one hue slider colours the whole palette), fonts, corners, contrast and focus, Lite mode and a switch for every effect (and four optional atmosphere effects: a nebula behind the chat, stardust behind the server icons, a runner on the window edge, a CRT roll; four that move only when something happens: the newest message arrives with a shake and a scan, a shock ring on press, classified hidden spoilers, a holo sheen and corner marks on pictures; and three HUD details: a radar in the call panel, a status ring on avatars, and a light with a fine grid that follows the mouse pointer), applied at once and remembered. Profiles you can export as text, a scheme per server, a schedule. Diagnostics: a table of states, theme check, frame test and live monitor, styles and fonts on the page, environment, connection, self-test, log and a report to send; also show element, screen tour, automatic saving, update of the theme from an address you give. A new panel (categories on the left, a search box, a page of what you changed) with the old one kept as „Класически вид“. Since 2.1.0 the plugin updates itself together with the theme (one button, no restart).
  */
 
@@ -86,7 +86,7 @@
 function createCyberneticSettings(host) {
   "use strict";
   host = host || {};
-  var VERSION = "2.7.1";
+  var VERSION = "2.8.0";
   var PANEL_ID = "cybernetic-settings-panel";
   var STYLE_ID = "cybernetic-settings-overrides";
   var UI_STYLE_ID = "cybernetic-settings-ui";
@@ -151,7 +151,7 @@ function createCyberneticSettings(host) {
      screens; exact = the theme matches the class name exactly (another class name ends the same). plugin/build.py rewrites
      this line from the theme build (data/hooks.json), so the plugin always checks the names its own theme version uses. */
   var HOOKS = /*HOOKS*/[["attachmentContainer",0,0],["autocomplete",0,0],["autocompleteRow",0,0],["autocompleteRowHeading",0,0],["avatarSpeakingOutline",0,0],["avatarStack",0,0],["bar",0,1],["barFill",0,0],["blobContainer",0,0],["blockquoteDivider",0,0],["button",0,0],["buttons",0,0],["channelTextArea",2,0],["chatContent",2,0],["checkbox",0,0],["codeInline",0,0],["colorBrand",0,0],["colorCustom",0,0],["colorDanger",0,0],["colorGreen",0,0],["colorInfo",0,0],["colorPrimary",0,0],["colorRed",0,0],["colorStreamerMode",0,0],["colorWarning",0,0],["connection",0,0],["contentRegion",0,0],["contentWrapper",0,0],["critical-primary",0,0],["critical-secondary",0,0],["divider",0,0],["drawerSizingWrapper",0,0],["edited",0,0],["embedAuthor",0,0],["embedFooter",0,0],["embedFull",0,0],["embedImage",0,0],["embedThumbnail",0,0],["embedTitle",0,0],["ephemeral",0,0],["expressive",0,0],["filenameLinkWrapper",0,0],["folderGroupBackground",0,0],["forumPost",0,0],["grabber",0,0],["groupStart",0,0],["guilds",1,0],["header",0,1],["headerContent",0,0],["hidden",0,0],["icon-only",0,0],["iconBadge",0,0],["iconWrapper",0,0],["imageWrapper",0,0],["inputDefault",0,0],["isUnread",0,0],["item",0,0],["jumpToPresentBar",0,0],["listItem",0,1],["lookFilled",0,0],["lookLink",0,0],["lookOutlined",0,0],["markup",0,0],["members",0,0],["membersGroup",0,0],["membersWrap",0,0],["mentioned",0,0],["message",0,0],["messageListItem",0,0],["modeMuted",0,0],["modeSelected",0,0],["nameTag",0,0],["navButton",0,0],["navButtonActive",0,0],["newMessagesBar",0,0],["notice",0,0],["numberBadge",0,0],["overlay-primary",0,0],["overlay-secondary",0,0],["panels",1,0],["popout",0,0],["popover",0,0],["postTitleText",0,0],["primary",0,1],["privateChannels",0,0],["reaction",0,0],["reactionCount",0,0],["reactionMe",0,0],["repliedMessage",0,0],["replying",0,0],["result",0,0],["rounded",0,0],["rtcConnectionQualityAverage",0,0],["rtcConnectionQualityBad",0,0],["rtcConnectionStatusConnecting",0,0],["rtcConnectionStatusError",0,0],["rtcConnectionStatusLabel",0,0],["scrollableContainer",2,0],["scrollbarDefault",0,0],["scrollbarGhost",0,0],["scrollbarGhostHairline",0,0],["searchBar",0,0],["secondary",0,1],["selectedSource",0,0],["side",0,1],["sidebar",1,0],["sidebarList",0,0],["sidebarListRounded",0,0],["sidebarRegion",0,0],["source",0,0],["sourceName",0,0],["sourcePreviewContainer",0,0],["sourceTypeButtons",0,0],["speaking",0,0],["spoilerContent",0,0],["spoilerWarning",0,0],["standardSidebarView",0,0],["systemMessage",0,0],["threadMessageAccessory",0,0],["threadName",0,0],["tile",0,0],["titleBar",1,0],["titleWrapper",2,1],["toolbar",2,0],["tooltipBrand",0,0],["tooltipGreen",0,0],["tooltipGrey",0,0],["tooltipPointer",0,0],["tooltipPointerBg",0,0],["tooltipPrimary",0,0],["tooltipRed",0,0],["tree",0,1],["unfocused",0,0],["unreadPill",0,0],["upperContainer",2,0],["username",0,0],["winButton",0,0],["winButtonClose",0,0],["winButtonMinMax",0,0],["winButtons",0,0],["wordmark",0,0],["wordmarkWindows",0,0]]/*END-HOOKS*/;
-  var HOOKS_THEME = /*HOOKS-VERSION*/"2.7.1"/*END-HOOKS-VERSION*/;
+  var HOOKS_THEME = /*HOOKS-VERSION*/"2.8.0"/*END-HOOKS-VERSION*/;
   var HOOK_LABELS = { titleBar: "заглавна лента", guilds: "списък със сървъри", sidebar: "колона с канали", panels: "панел на потребителя",
     chatContent: "чат", upperContainer: "заглавие на канала", titleWrapper: "име на канала", toolbar: "бутони в заглавието", channelTextArea: "поле за съобщения", scrollableContainer: "кутия на полето" };
 
@@ -208,7 +208,7 @@ function createCyberneticSettings(host) {
       sw("fx-trace", "Следа", "Отсечката по дъното на избрания канал."),
       sw("fx-burst", "Блясък при посочване", "Бърз блясък по бутон или иконка на сървър.")
     ] },
-    { key: "D", title: "Реагиращи ефекти", note: "Последните четири (от „Съобщението пристига“ надолу) се движат само в миг на събитие и в покой не струват нищо, затова са включени. Lite режим и изключеното движение махат „пристига“ и ударната вълна и спират блясъка по снимките; ивиците на спойлърите и скобите на снимките остават.", items: [
+    { key: "D", title: "Реагиращи ефекти", note: "От „Съобщението пристига“ надолу ефектите се движат само в миг на събитие и в покой не струват нищо, затова са включени. Lite режим и изключеното движение махат „пристига“, ударната вълна и прехода между канали и спират блясъка по снимките; ивиците на спойлърите и скобите на снимките остават. ID картата изчезва при Lite, а без движение остава без сканиране.", items: [
       sw("fx-focus", "Фокус при писане", "Кометата светва и сменя цвета си, докато пишеш."),
       sw("fx-alerts", "NEW и споменавания", "Блясък по линията NEW; споменаванията „дишат“."),
       sw("fx-appear", "Включване на менюта", "Кратко CRT примигване при менюта и подсказки."),
@@ -216,7 +216,9 @@ function createCyberneticSettings(host) {
       sw("fx-arrive", "Съобщението „пристига“", "Най-новото съобщение трепва, през него минава скан и отляво светва линия."),
       sw("fx-shock", "Ударна вълна", "Пръстен се разширява от сървър, канал или бутон, когато го натиснеш."),
       sw("fx-redact", "Засекретени спойлъри", "Скритият спойлър е с диагонални ивици, скритата снимка носи печат „ЗАСЕКРЕТЕНО“."),
-      sw("fx-holo", "Холо-блясък на снимки", "Ъглови скоби на снимките и embed-ите; при посочване през тях минава светла ивица.")
+      sw("fx-holo", "Холо-блясък на снимки", "Ъглови скоби на снимките и embed-ите; при посочване през тях минава светла ивица."),
+      pl(sw("fx-switch", "Преход при смяна на канал", "Кратък скан минава по чата, а името на канала трепва.")),
+      pl(sw("fx-idcard", "Профилът като ID карта", "Отворен профил получава ъглови скоби, етикет „ДОСИЕ“ и скан по аватара."))
     ] },
     { key: "E", title: "Ефекти при активност", note: "Радарът и статус-пръстенът са нови в 1.8.0 и са включени. Радарът го има само докато си в гласов канал; без движение остава неподвижна картина. Пръстенът е неподвижен, затова Lite не го маха.", items: [
       sw("fx-voice", "Глас", "Пръстен около говорещия и „signal bars“ в обаждане."),
@@ -224,6 +226,11 @@ function createCyberneticSettings(host) {
       sw("fx-radar", "Радар в панела", "Докато си в гласов канал, зад текста на гласовия панел се върти радар. Цветът му следва връзката (зелено, жълто, червено)."),
       sw("fx-ring", "Статус-пръстен", "Пръстен от сегменти по ръба на всеки аватар със статус. Цветът е статусът; „неактивен“ е три четвърти от пръстена, „не безпокой“ е почти затворен."),
       sw("fx-boot", "Стартово зареждане", "Панелите се включват един по един при прерисуване (смяна на сървър или ЛС).", 0)
+    ] },
+    { key: "BG", title: "Фон зад чата", open: true, tool: "wall", items: [
+      pl(sw("wall-on", "Моя снимка зад чата", "Показва избраната снимка или GIF зад съобщенията.", 0)),
+      pl(rg("wall-dim", "Притъмняване", "Колко да избледнее снимката, за да се чете текстът.", 0, 90, 5, 65, "%", 0)),
+      pl(rg("wall-blur", "Размазване", "0 е без размазване.", 0, 24, 1, 0, "px", 0))
     ] },
     { key: "F", title: "Слоеве и атмосфера", note: "Четирите ефекта от „Мъглявина“ надолу и светлината около курсора са изключени по подразбиране. Lite режим и висок контраст ги махат.", items: [
       sw("fx-scanlines", "Скенлайнове", "Тънкият неподвижен растер върху целия прозорец."),
@@ -318,13 +325,13 @@ function createCyberneticSettings(host) {
   ITEMS.forEach(function (it) { DEFAULTS[it.id] = it.kind === "colour" ? null : it.def; });
 
   /* presets touch only the effects (modes + switches), never the scheme, the look or the colours */
-  var EFFECT_KEYS = ["lite-mode", "line-motion", "fx-orbit", "fx-brackets", "fx-scan", "fx-stream", "fx-trace", "fx-burst", "fx-focus", "fx-alerts", "fx-appear", "fx-target", "fx-arrive", "fx-shock", "fx-redact", "fx-holo", "fx-voice", "fx-banner", "fx-radar", "fx-ring", "fx-boot", "fx-scanlines", "fx-nebula", "fx-dust", "fx-runner", "fx-roll", "fx-cursor"];
+  var EFFECT_KEYS = ["lite-mode", "line-motion", "fx-orbit", "fx-brackets", "fx-scan", "fx-stream", "fx-trace", "fx-burst", "fx-focus", "fx-alerts", "fx-appear", "fx-target", "fx-arrive", "fx-shock", "fx-redact", "fx-holo", "fx-voice", "fx-banner", "fx-radar", "fx-ring", "fx-boot", "fx-scanlines", "fx-nebula", "fx-dust", "fx-runner", "fx-roll", "fx-cursor", "fx-switch", "fx-idcard"];
   var PRESETS = [
     { id: "full", name: "Пълен", set: {} },
     { id: "calm", name: "Спокоен", set: { "line-motion": 0 } },
     { id: "lite", name: "Lite", set: { "lite-mode": 1 } },
-    { id: "core", name: "Само линиите", set: { "fx-burst": 0, "fx-focus": 0, "fx-alerts": 0, "fx-appear": 0, "fx-target": 0, "fx-arrive": 0, "fx-shock": 0, "fx-redact": 0, "fx-holo": 0, "fx-voice": 0, "fx-banner": 0, "fx-radar": 0, "fx-ring": 0 } },
-    { id: "none", name: "Всичко изключено", set: { "fx-orbit": 0, "fx-brackets": 0, "fx-scan": 0, "fx-stream": 0, "fx-trace": 0, "fx-burst": 0, "fx-focus": 0, "fx-alerts": 0, "fx-appear": 0, "fx-target": 0, "fx-arrive": 0, "fx-shock": 0, "fx-redact": 0, "fx-holo": 0, "fx-voice": 0, "fx-banner": 0, "fx-radar": 0, "fx-ring": 0, "fx-boot": 0, "fx-scanlines": 0, "fx-nebula": 0, "fx-dust": 0, "fx-runner": 0, "fx-roll": 0, "fx-cursor": 0 } },
+    { id: "core", name: "Само линиите", set: { "fx-burst": 0, "fx-focus": 0, "fx-alerts": 0, "fx-appear": 0, "fx-target": 0, "fx-arrive": 0, "fx-shock": 0, "fx-redact": 0, "fx-holo": 0, "fx-voice": 0, "fx-banner": 0, "fx-radar": 0, "fx-ring": 0, "fx-switch": 0, "fx-idcard": 0 } },
+    { id: "none", name: "Всичко изключено", set: { "fx-orbit": 0, "fx-brackets": 0, "fx-scan": 0, "fx-stream": 0, "fx-trace": 0, "fx-burst": 0, "fx-focus": 0, "fx-alerts": 0, "fx-appear": 0, "fx-target": 0, "fx-arrive": 0, "fx-shock": 0, "fx-redact": 0, "fx-holo": 0, "fx-voice": 0, "fx-banner": 0, "fx-radar": 0, "fx-ring": 0, "fx-boot": 0, "fx-scanlines": 0, "fx-nebula": 0, "fx-dust": 0, "fx-runner": 0, "fx-roll": 0, "fx-cursor": 0, "fx-switch": 0, "fx-idcard": 0 } },
     { id: "atmos", name: "Атмосфера", set: { "fx-nebula": 1, "fx-dust": 1, "fx-runner": 1, "fx-roll": 1 } }
   ];
 
@@ -373,6 +380,8 @@ function createCyberneticSettings(host) {
   var ovl = {}, ovlWhy = {};   /* the layer of the schedule and of the server above the person's choices: id -> value, id -> "sched" | "server". Never saved. */
   var ovlSched = null, ovlServer = null, curGuild = "";
   var lastUndo = null;         /* one step back after "apply a profile" or "import": { state, profiles, touched, servers, sched } */
+  var resetUndo = null;        /* what "Отмени" gives back after a reset: { state, mine, down, after } */
+  var delStack = [];           /* the deleted profiles, the latest last: { p, i } */
   /* the update of the theme (group R, 1.9.0) */
   var upd = { u: "", c: 0, v: "", p: "", a: 1, x: 1, t: "", s: "", q: "", m: 1 };   /* saved (~upd): address of the theme file, last check (ms), version and plugin version seen there, check at start, update by itself, version a message was shown for, version the person went back from, plugin version a message was shown for, m = the state is of 2.1.0 or later */
   var updTouched = false;      /* an address was saved or changed: only then is it written */
@@ -465,7 +474,9 @@ function createCyberneticSettings(host) {
     { id: "night", n: "Нощ", l: 1, s: { "cyb-scheme": 4, "line-motion": 0, "fx-scanlines": 0, "line-glow": 0.35 } }
   ];
   /* what l = 0 leaves alone */
-  var LOOK_KEYS = ["cyb-scheme", "cyb-hue", "line-color-a", "line-color-b", "line-color-focus-a", "line-color-focus-b", "line-color-voice", "cyb-font-ui", "cyb-font-msg", "cyb-corners", "cyb-dense", "cyb-contrast", "cyb-focus"];
+  var LOOK_KEYS = ["cyb-scheme", "cyb-hue", "line-color-a", "line-color-b", "line-color-focus-a", "line-color-focus-b", "line-color-voice", "cyb-font-ui", "cyb-font-msg", "cyb-corners", "cyb-dense", "cyb-contrast", "cyb-focus", "wall-on", "wall-dim", "wall-blur"];
+  /* a profile changes these only when it holds a value of its own: the picture stays yours when a profile says nothing */
+  var KEEP_KEYS = ["wall-on", "wall-dim", "wall-blur"];
 
   /* the names of parts of the theme as they are saved */
   function cleanNames(a) { return Array.isArray(a) ? a.filter(function (x) { return typeof x === "string" && /^[A-Za-z-]{1,40}$/.test(x); }).slice(0, 40) : []; }
@@ -586,6 +597,7 @@ function createCyberneticSettings(host) {
   function applyAuto() {
     if (styleEl) styleEl.textContent = cssText();
     syncCursor();
+    wpSync();
     updateUi();
   }
 
@@ -654,7 +666,10 @@ function createCyberneticSettings(host) {
     return s;
   }
   function profileActive(p) {
-    return profileKeys(p).every(function (k) { return (state[k] !== undefined ? state[k] : DEFAULTS[k]) === (p.s[k] !== undefined ? p.s[k] : DEFAULTS[k]); });
+    return profileKeys(p).every(function (k) {
+      if (p.s[k] === undefined && KEEP_KEYS.indexOf(k) !== -1) return true;
+      return (state[k] !== undefined ? state[k] : DEFAULTS[k]) === (p.s[k] !== undefined ? p.s[k] : DEFAULTS[k]);
+    });
   }
   function profileInfo(p) {
     var n = Object.keys(p.s).length;
@@ -687,7 +702,7 @@ function createCyberneticSettings(host) {
 
   function applyProfile(p) {
     rememberUndo();
-    profileKeys(p).forEach(function (k) { if (p.s[k] !== undefined) { state[k] = p.s[k]; pilotMine(k); } else delete state[k]; });
+    profileKeys(p).forEach(function (k) { if (p.s[k] !== undefined) { state[k] = p.s[k]; pilotMine(k); } else if (KEEP_KEYS.indexOf(k) === -1) delete state[k]; });
     apply(true);
     toast("CYBERNETIC: профил „" + p.n + "“ е приложен.", [{ label: "Върни", run: undo }], 8000);
   }
@@ -709,9 +724,31 @@ function createCyberneticSettings(host) {
   }
   function overwriteProfile(p) { p.s = snapshot(p.l); profilesTouched = true; changedLists(); }
   function deleteProfile(id) {
-    profiles = profiles.filter(function (p) { return p.id !== id; });
+    var i, p = null;
+    for (i = 0; i < profiles.length; i++) if (profiles[i].id === id) { p = profiles[i]; break; }
+    if (!p) return;
+    profiles.splice(i, 1);
+    delStack.push({ p: p, i: i });
+    if (delStack.length > MAX_PROFILES) delStack.shift();
+    if (lastUndo) lastUndo.profiles = lastUndo.profiles.filter(function (x) { return x.id !== id; });   /* "Върни" of something else must not bring it back */
     profilesTouched = true;
     changedLists();
+    toast("CYBERNETIC: профил „" + p.n + "“ е изтрит.", [{ label: "Отмени", run: function () { undoDelete(p.id); } }], 20000);
+  }
+  /* back to where it was in the list */
+  function undoDelete(id) {
+    var k, d;
+    for (k = delStack.length - 1; k >= 0; k--) if (delStack[k].p.id === id) break;
+    if (k < 0 || !started) return;
+    d = delStack[k];
+    if (profiles.length >= MAX_PROFILES) { toast("CYBERNETIC: няма място, профилите вече са " + MAX_PROFILES + ".", null, 5000); return; }
+    delStack.splice(k, 1);
+    if (profileById(id)) { renderProfiles(); return; }
+    profiles.splice(Math.min(d.i, profiles.length), 0, d.p);
+    if (lastUndo && !lastUndo.profiles.some(function (x) { return x.id === id; })) lastUndo.profiles.splice(Math.min(d.i, lastUndo.profiles.length), 0, copy(d.p));
+    profilesTouched = true;
+    changedLists();
+    toast("CYBERNETIC: профил „" + d.p.n + "“ е върнат.", null, 4000);
   }
   function restoreSeeds() {
     SEEDS.forEach(function (s) { if (!profileById(s.id) && profiles.length < MAX_PROFILES) profiles.push(copy(s)); });
@@ -1016,6 +1053,12 @@ function createCyberneticSettings(host) {
     r(P + " .cyb-ui-status.bad", "color:var(--c-warn)");
     r(P + " .cyb-ui-status.ok", "color:var(--cyb-online,#B6FF3C)");
     r(P + " .cyb-ui-here", "font:700 11px/1 " + MONO + ";color:var(--c-cyan)");
+    /* 2.8.0: the picture behind the chat */
+    r(P + " .cyb-ui-wall", "display:grid;gap:6px;margin:6px 0 4px");
+    r(P + " .cyb-ui-wallrow", "display:flex;align-items:center;gap:10px;min-width:0");
+    r(P + " .cyb-ui-wallrow .cyb-ui-small", "min-width:0;overflow-wrap:anywhere");
+    r(P + " .cyb-ui-wallpic", "flex:none;width:128px;height:72px;object-fit:cover;border:1px solid var(--c-line2);border-radius:3px;background:var(--c-void)");
+    r(P + " .cyb-ui-wall .cyb-ui-btns", "margin:0");
     r(P + " .cyb-ui-sw.cyb-ui-sw-sm", "width:36px;height:18px;border-radius:9px");
     r(P + " .cyb-ui-sw-sm .cyb-ui-knob", "left:2px;top:2px;width:12px;height:12px");
     r(P + ' .cyb-ui-sw-sm[aria-checked="true"] .cyb-ui-knob', "transform:translateX(18px)");
@@ -1094,20 +1137,35 @@ function createCyberneticSettings(host) {
   }
   /* forget every choice made in the panel: the theme goes back to what its file and Quick CSS say */
   function resetAll() {
+    var before = { state: copy(state), mine: copy(PILOT.mine), down: PILOT.down };
     state = {};
     PILOT.mine = {}; PILOT.down = 0;
+    resetUndo = null;
+    if (Object.keys(before.state).length) { before.after = JSON.stringify(state); resetUndo = before; }
     apply(true);
+    if (resetUndo && started) toast("CYBERNETIC: върнати са началните настройки.", [{ label: "Отмени", run: undoReset }], 20000);
+  }
+  /* the panel offers it only while nothing has been changed since */
+  function canUndoReset() { return !!resetUndo && JSON.stringify(state) === resetUndo.after; }
+  function undoReset() {
+    var b = resetUndo;
+    if (!b || !started) return;
+    resetUndo = null;
+    state = b.state; PILOT.mine = b.mine; PILOT.down = b.down;
+    apply(true);
+    toast("CYBERNETIC: настройките ти са върнати.", null, 4000);
   }
 
   function inertMap() {
     var off = {};
     var lite = liteNow(), still = lite || val("line-motion") === 0, hc = val("cyb-contrast") === 1;
     var atm = ["fx-nebula", "fx-dust", "fx-runner", "fx-roll", "atmos-strength", "roll-every"];
-    if (lite) ["line-motion", "fx-scanlines", "scanline-opacity", "grid-opacity", "vignette"].concat(atm).forEach(function (k) { off[k] = 1; });
-    if (hc) ["fx-scanlines", "scanline-opacity", "grid-opacity", "vignette"].concat(atm).forEach(function (k) { off[k] = 1; });
-    if (still) ["line-speed", "fx-burst", "fx-appear", "fx-boot", "fx-arrive", "fx-shock", "fx-runner", "fx-roll", "roll-every"].forEach(function (k) { off[k] = 1; });
+    if (lite) ["fx-idcard", "line-motion", "fx-scanlines", "scanline-opacity", "grid-opacity", "vignette"].concat(atm).forEach(function (k) { off[k] = 1; });
+    if (hc) ["fx-switch", "fx-idcard", "wall-on", "wall-dim", "wall-blur", "fx-scanlines", "scanline-opacity", "grid-opacity", "vignette"].concat(atm).forEach(function (k) { off[k] = 1; });
+    if (still) ["line-speed", "fx-burst", "fx-appear", "fx-boot", "fx-arrive", "fx-shock", "fx-switch", "fx-runner", "fx-roll", "roll-every"].forEach(function (k) { off[k] = 1; });
     if (lite || hc || still) off["fx-cursor"] = 1;
     if (val("cyb-scheme") !== 5) off["cyb-hue"] = 1;
+    if (val("wall-on") !== 1) off["wall-dim"] = off["wall-blur"] = 1;
     return off;
   }
   /* held by a server's rule or by the schedule (the hue also when the scheme is held: it is only for scheme 5) */
@@ -1292,6 +1350,7 @@ function createCyberneticSettings(host) {
       else if (g.tool === "update") buildUpdateTool(rows);
       else if (g.tool === "styles") buildStylesGroup(rows);
       else if (g.tool === "pilot") buildPilotTool(rows);
+      else if (g.tool === "wall") buildWallTool(rows);
       else buildDiagTool(g.tool, rows);
     });
     renderProfiles();
@@ -1302,6 +1361,8 @@ function createCyberneticSettings(host) {
     var rs = el("button", "cyb-ui-chip", "Върни началните настройки"); rs.type = "button";
     rs.addEventListener("click", resetAll);
     foot.appendChild(rs);
+    ui.resetUndo = chip("Отмени", undoReset); ui.resetUndo.title = "Връща настройките отпреди нулирането"; ui.resetUndo.hidden = true;
+    foot.appendChild(ui.resetUndo);
     foot.appendChild(el("span", "cyb-ui-small", "Промените се прилагат веднага и се запомнят."));
     body.appendChild(foot);
 
@@ -1371,6 +1432,8 @@ function createCyberneticSettings(host) {
     renderAuto();
     renderPilot();
     renderUpdate();
+    renderWall();
+    if (ui.resetUndo) ui.resetUndo.hidden = !canUndoReset();
     PRESETS.forEach(function (p) { ui.presets[p.id].setAttribute("aria-pressed", presetActive(p) ? "true" : "false"); });
     renderProfileState();
     renderRuleStatus();
@@ -1574,8 +1637,13 @@ function createCyberneticSettings(host) {
     clearTimeout(toastTimer); toastTimer = 0;
     if (toastEl) { toastEl.remove(); toastEl = null; }
   }
+  /* what goes into the log: the names of profiles are the person's own and stay out of it */
+  function logLine(text) {
+    if (!/^CYBERNETIC: профил „/.test(text)) return text;
+    return / е изтрит\.$/.test(text) ? "Изтрит е профил" : / е върнат\.$/.test(text) ? "Върнат е изтрит профил" : "Приложен е профил";
+  }
   function toast(text, actions, ms) {
-    try { dlog("info", "съобщение", /^CYBERNETIC: профил „/.test(String(text)) ? "Приложен е профил" : text); } catch (eL) { /* the log must not stop a message */ }
+    try { dlog("info", "съобщение", logLine(String(text))); } catch (eL) { /* the log must not stop a message */ }
     try {
       hideToast();
       toastEl = el("div", "", text);
@@ -3003,7 +3071,9 @@ function createCyberneticSettings(host) {
     f.list = el("ul", "cyb-ui-plist");
     rows.appendChild(f.list);
     f.restore = chip("Върни примерните профили", restoreSeeds);
-    row = el("div", "cyb-ui-btns"); row.appendChild(f.restore);
+    f.undel = chip("Върни изтрития", function () { var d = delStack[delStack.length - 1]; if (d) undoDelete(d.p.id); });
+    f.undel.hidden = true;
+    row = el("div", "cyb-ui-btns"); row.appendChild(f.restore); row.appendChild(f.undel);
     rows.appendChild(row);
 
     rows.appendChild(el("div", "cyb-ui-kv", "Нов профил от сегашните настройки"));
@@ -3069,6 +3139,8 @@ function createCyberneticSettings(host) {
     });
     if (!profiles.length) f.list.appendChild(el("li", "cyb-ui-small", "Няма профили."));
     f.restore.hidden = SEEDS.every(function (s) { return !!profileById(s.id); });
+    f.undel.hidden = !delStack.length;
+    if (delStack.length) f.undel.textContent = "Върни „" + delStack[delStack.length - 1].p.n + "“";
   }
   function renderProfileState() {
     if (!ui || !ui.profRow) return;
@@ -4298,6 +4370,7 @@ function createCyberneticSettings(host) {
   var PIN_KEY = "~pin", CONFIRM_ID = "cybernetic-settings-confirm", PKG_FROM = 9000;
   var CONFIRM_ARM = typeof host.confirmArmMs === "number" ? host.confirmArmMs : 500;     /* a double click must not answer the question */
   var BACK = [                                                        /* newest first; v = the version of the theme of that release */
+    { line: "2.7", v: "2.7.1", about: "по-леко отваряне на снимки и GIF" },
     { line: "2.6", v: "2.6.0", about: "по-лека графика и Автопилот" },
     { line: "2.5", v: "2.5.1", about: "олекотени тема и плъгин" },
     { line: "2.4", v: "2.4.0", about: "цели стилове, дъжд зад чата, неонов курсор" },
@@ -4791,6 +4864,11 @@ function createCyberneticSettings(host) {
              alertN: 0, gone: {}, audio: null, sndAt: 0, bgTimer: 0, snowMonth: -1 };
 
   var NEWS = [
+    ["2.8.0", [
+      "Своя снимка или GIF зад чата, с притъмняване и размазване (Атмосфера → Фон зад чата).",
+      "Кратък преход при смяна на канал и отворен профил като ID карта (Ефекти).",
+      "„Отмени“ след „Върни началните настройки“ и след изтриване на профил."
+    ]],
     ["2.7.1", [
       "Снимките и GIF-овете се отварят по-леко: докато ги гледаш, украсата отзад стои на място и после продължава.",
       "Темата вече не слага плътна карта със сенки върху целия прозорец със снимката."
@@ -5189,6 +5267,8 @@ function createCyberneticSettings(host) {
     hudSync();
     rainSync();
     trailSync();
+    wpSync();
+    idAll();
     if (!val("auto-bg") && auto.bg) { auto.bg = false; applyAuto(); }
     if (!val("palette")) palClose();
   }
@@ -5196,6 +5276,7 @@ function createCyberneticSettings(host) {
     hudTick();
     markSync();
     rainSync();                                                               /* another channel: the chat is a new box */
+    wpSync();
     trailSync();
     XS.alertN++;
     if (XS.alertN >= 20 && (XS.alertN - 20) % 20 === 0) partCheck();
@@ -5240,7 +5321,7 @@ function createCyberneticSettings(host) {
   function styleKeys() {
     var out = [];
     LOOK_KEYS.concat(EFFECT_KEYS, ["line-speed", "line-width", "line-glow", "scanline-opacity", "grid-opacity", "vignette", "rain"]).forEach(function (k) {
-      if (k !== "cyb-contrast" && k !== "cyb-focus" && k !== "lite-mode" && out.indexOf(k) === -1) out.push(k);
+      if (k !== "cyb-contrast" && k !== "cyb-focus" && k !== "lite-mode" && k.indexOf("wall-") !== 0 && out.indexOf(k) === -1) out.push(k);
     });
     return out;
   }
@@ -5248,7 +5329,7 @@ function createCyberneticSettings(host) {
     { id: "matrix", name: "Matrix", sub: "зелен терминал с падащи символи", set: { "cyb-scheme": 3, "cyb-font-ui": "mono", "cyb-corners": 3, "rain": 1, "fx-scanlines": 1, "scanline-opacity": 0.06, "vignette": 0.35, "line-glow": 0.7 } },
     { id: "synthwave", name: "Synthwave", sub: "розово и виолетово, решетка и мъглявина", set: { "cyb-scheme": 2, "cyb-font-ui": "exo2", "cyb-corners": 2, "grid-opacity": 0.06, "fx-nebula": 1, "fx-dust": 1, "line-glow": 0.85, "line-speed": 5 } },
     { id: "runner", name: "Blade Runner", sub: "нощен град: оранжево и тюркоаз", set: { "cyb-scheme": 7, "line-color-a": "#FF9E3D", "line-color-b": "#14B8B8", "line-color-focus-a": "#FF4F7B", "vignette": 0.5, "scanline-opacity": 0.05, "fx-nebula": 1, "fx-roll": 1, "line-speed": 9 } },
-    { id: "minimal", name: "Чист минимален", sub: "спокойно, без движение и украси", set: { "cyb-scheme": 6, "cyb-font-ui": "inter", "cyb-font-msg": "inter", "cyb-corners": 2, "line-motion": 0, "line-glow": 0.15, "fx-orbit": 0, "fx-brackets": 0, "fx-scan": 0, "fx-stream": 0, "fx-trace": 0, "fx-burst": 0, "fx-focus": 0, "fx-alerts": 0, "fx-appear": 0, "fx-target": 0, "fx-arrive": 0, "fx-shock": 0, "fx-redact": 0, "fx-holo": 0, "fx-voice": 0, "fx-banner": 0, "fx-radar": 0, "fx-ring": 0, "fx-scanlines": 0 } }
+    { id: "minimal", name: "Чист минимален", sub: "спокойно, без движение и украси", set: { "cyb-scheme": 6, "cyb-font-ui": "inter", "cyb-font-msg": "inter", "cyb-corners": 2, "line-motion": 0, "line-glow": 0.15, "fx-orbit": 0, "fx-brackets": 0, "fx-scan": 0, "fx-stream": 0, "fx-trace": 0, "fx-burst": 0, "fx-focus": 0, "fx-alerts": 0, "fx-appear": 0, "fx-target": 0, "fx-arrive": 0, "fx-shock": 0, "fx-redact": 0, "fx-holo": 0, "fx-voice": 0, "fx-banner": 0, "fx-radar": 0, "fx-ring": 0, "fx-scanlines": 0, "fx-switch": 0, "fx-idcard": 0 } }
   ];
   function setStyleValues(set) {
     styleKeys().forEach(function (k) {
@@ -5300,7 +5381,7 @@ function createCyberneticSettings(host) {
 
   function buildStylesGroup(rows) {
     var row = el("div", "cyb-ui-btns"), more = el("div", "cyb-ui-btns");
-    rows.appendChild(el("div", "cyb-ui-small", "Един бутон сменя цветовете, шрифта, ъглите, линиите и фона. Достъпността и Lite остават както са. След всяко натискане има „Върни“."));
+    rows.appendChild(el("div", "cyb-ui-small", "Един бутон сменя цветовете, шрифта, ъглите, линиите и фона. Твоята снимка зад чата, достъпността и Lite остават както са. След всяко натискане има „Върни“."));
     STYLES.forEach(function (s) { var b = chip(s.name, function () { applyStyle(s.id); }); b.title = s.sub; row.appendChild(b); });
     row.appendChild(chip("Оригинален", originalStyle));
     more.appendChild(chip("Изненадай ме", surprise));
@@ -5437,6 +5518,9 @@ function createCyberneticSettings(host) {
         "@keyframes cyb-rain{from{transform:translate3d(0,0,0)}to{transform:translate3d(0," + TILE_H + "px,0)}}";
     }
     out += cursorCss();
+    if (val("wall-on") === 1) out += wpCss();
+    if (val("fx-switch") === 1) out += swCss();
+    if (val("fx-idcard") === 1) out += idCss();
     if (trailWanted()) {
       out += "#" + XT_TRAIL + "{position:fixed;left:0;top:0;z-index:2147483000;pointer-events:none;opacity:0}#" + XT_TRAIL + ".on{opacity:1}" +
         "#" + XT_TRAIL + " i{position:fixed;left:-3px;top:-3px;width:7px;height:7px;border-radius:50%;background:" + cyan + ";box-shadow:0 0 8px " + cyan + ";opacity:.55}";
@@ -7628,7 +7712,7 @@ function createCyberneticSettings(host) {
     { id: "type", title: "Шрифт и форма", sub: "Шрифтове, ъгли и плътност на чата.", icon: "type", groups: ["I", "J"] },
     { id: "a11y", title: "Достъпност", sub: "Висок контраст и по-силен контур при фокус.", icon: "eye", groups: ["K"] },
     { id: "fx", cap: "Ефекти и скорост", title: "Ефекти", sub: "Какво се случва, когато нещо стане: ново съобщение, говорене, банер.", icon: "fx", groups: ["D", "E"] },
-    { id: "atmos", title: "Атмосфера", sub: "Слоеве върху целия прозорец: растер, решетка, мъглявина, курсор.", icon: "layers", groups: ["F"] },
+    { id: "atmos", title: "Атмосфера", sub: "Твоя снимка зад чата и слоеве върху целия прозорец: растер, решетка, мъглявина, курсор.", icon: "layers", groups: ["BG", "F"] },
     { id: "perf", title: "Производителност", sub: "Автопилот, Lite режим, кадри на анимациите и автоматично пестене.", icon: "bolt", groups: ["AP", "B", "Q"] },
     { id: "profiles", cap: "Управление", title: "Профили и правила", sub: "Снимки на настройките, схема за всеки сървър и график.", icon: "user", groups: ["L", "M"] },
     { id: "extras", title: "Екстри", sub: "Режим за стрийм, мини дисплей, команден прозорец, звуци, сняг и предупреждения.", icon: "fx", groups: ["AA"] },
@@ -7671,9 +7755,15 @@ function createCyberneticSettings(host) {
     "hotkey-lite": "клавиш пряк път shortcut ctrl shift l бърз lite", "econ-orbit": "икономична орбита кадри 30 пестене",
     "anim-fps": "кадри fps анимации гладко плавно балансирано пестене видеокарта gpu натоварване херца hz 30 60 144",
     "autopilot": "автопилот автоматично адаптивно хардуер компютър слаб мощен видеокарта процесор памет настрой сам auto adaptive",
-    "autopilot-level": "автопилот ниво максимум балансиран пестелив минимален качество"
+    "autopilot-level": "автопилот ниво максимум балансиран пестелив минимален качество",
+    "wall-on": "фон снимка картинка тапет собствена своя изображение чат background wallpaper gif гиф",
+    "wall-dim": "фон снимка притъмняване прозрачност четливост background dim",
+    "wall-blur": "фон снимка размазване замъгляване background blur",
+    "fx-switch": "преход смяна канал скан трепване глич glitch switch",
+    "fx-idcard": "профил профила id карта досие аватар скоби popout profile card"
   };
   var TOOL_KW = {
+    BG: "фон снимка картинка тапет изображение background wallpaper gif гиф избери смени махни премахни",
     AP: "автопилот хардуер видеокарта процесор памет екран батерия сканирай слаб мощен компютър адаптивно",
     L: "профили профил запази приложи презапиши изтрий пренос износ внос експорт импорт копирай друг компютър текст игра стрийм нощ спокойно",
     M: "сървър сървъри график правило час нощ схема по сървър време",
@@ -7731,7 +7821,7 @@ function createCyberneticSettings(host) {
   /* ---- the registry of controls, which updateUi() goes through: the same for both panels ---- */
   function newUi() {
     return { switches: {}, ranges: {}, colours: {}, rows: {}, schemes: {}, presets: {}, groups: {}, choices: {}, locks: {}, profRow: null, prof: null, rules: null, warn: null, verWarn: null, lite: null, health: null, fps: null, pick: null, skel: null, tour: null, auto: null, upd: null, updNote: null,
-      shown: {}, dx: {}, diag: null, viewBtn: null, failNote: null,
+      shown: {}, dx: {}, diag: null, viewBtn: null, failNote: null, resetUndo: null, wall: null,
       cats: {}, tabs: {}, itemEl: {}, quick: [], search: null, clear: null, pane: null, found: null, empty: null, notices: null, counts: {}, changed: null, changedDirty: true };
   }
 
@@ -8073,6 +8163,8 @@ function createCyberneticSettings(host) {
       resetAll();
     }));
     row = el("div", "cyb-ui-btns"); row.appendChild(ch.reset);
+    ui.resetUndo = chip("Отмени нулирането", safe(undoReset)); ui.resetUndo.hidden = true;
+    row.appendChild(ui.resetUndo);
     ch.body.appendChild(ch.empty); ch.body.appendChild(ch.list); ch.body.appendChild(ch.same.box); ch.body.appendChild(row);
     ui.changed = { list: ch.list, empty: ch.empty, count: ch.count, reset: ch.reset, same: ch.same };
     ch.title = "Променено от теб";
@@ -8132,6 +8224,7 @@ function createCyberneticSettings(host) {
     else if (g.tool === "update") buildUpdateTool(rows);
     else if (g.tool === "styles") buildStylesGroup(rows);
     else if (g.tool === "pilot") buildPilotTool(rows);
+    else if (g.tool === "wall") buildWallTool(rows);
     else buildDiagTool(g.tool, rows);
     entry.hay = norm([cardTitleOf(g), g.note || "", TOOL_KW[key] || "", c.title].join(" "));
     return entry;
@@ -8433,6 +8526,459 @@ function createCyberneticSettings(host) {
   function viewStop() { doc.removeEventListener("click", viewOnClick, true); viewDone(); }
 
   /* ---------------------------------------------------------------------------------------------------------------
+     A picture of your own behind the chat (2.8.0)
+     --------------------------------------------------------------------------------------------------------------- */
+  /* The picture stays in this computer's IndexedDB: not in the saved settings (those are written often and would grow by
+     megabytes) and nowhere else. A still photo is kept no larger than the screen needs, so it does not sit in memory at the
+     camera's size, and a blurred one is drawn small once and stretched, which looks the same and costs next to nothing
+     afterwards. A GIF stays as it is and stands on its first frame while Discord is not in front, while you are away, with
+     the movement off and in Lite. */
+  var WP_ID = "cybernetic-wallpaper", WP_ATTR = "data-cyb-wall", WP_DB = "cybernetic-wallpaper", WP_STORE = "picture", WP_KEY = "current";
+  var WP_MAX_FILE = 30, WP_MAX_ANIM = 15, WP_MAX_SIDE = 2560, WP_THUMB = 320;                   /* megabytes, megabytes, pixels, pixels */
+  var WP = { rec: null, loaded: false, loading: false, box: null, urls: { main: "", still: "", blur: "", thumb: "" }, blurKey: "", job: 0, timer: 0, msg: "", bad: false, busy: false, gone: null, seq: 0, mo: null, watched: null };
+
+  function wpCss() {
+    return '[class*="chatContent_"][' + WP_ATTR + "]{position:relative;isolation:isolate}" +
+      "#" + WP_ID + "{position:absolute;inset:0;z-index:-2;overflow:hidden;pointer-events:none;contain:strict}" +
+      "#" + WP_ID + " i{position:absolute;inset:0;background-position:center;background-size:cover;background-repeat:no-repeat}";
+  }
+
+  /* the little database: one record, the picture in use */
+  function wpTx(mode, run) {
+    return new Promise(function (ok, no) {
+      var open;
+      try { open = win.indexedDB.open(WP_DB, 1); } catch (e) { no(e); return; }
+      open.onupgradeneeded = function () { open.result.createObjectStore(WP_STORE); };
+      open.onerror = open.onblocked = function () { no(open.error || new Error("IndexedDB")); };
+      open.onsuccess = function () {
+        var db = open.result, tx, req;
+        try { tx = db.transaction(WP_STORE, mode); req = run(tx.objectStore(WP_STORE)); } catch (e) { db.close(); no(e); return; }
+        tx.oncomplete = function () { var v = req.result; db.close(); ok(v); };
+        tx.onerror = tx.onabort = function () { var err = tx.error; db.close(); no(err || new Error("IndexedDB")); };
+      };
+    });
+  }
+  function wpLoad() {
+    var seq = WP.seq;
+    if (WP.loaded || WP.loading) return;
+    WP.loading = true;
+    wpTx("readonly", function (s) { return s.get(WP_KEY); }).then(function (rec) {
+      if (seq !== WP.seq || !started) return;
+      WP.loading = false; WP.loaded = true;
+      if (rec && rec.blob && rec.w > 0 && rec.h > 0) { WP.rec = rec; wpUrls(); }
+      wpSync(); renderWall();
+    }, function (e) {
+      if (seq !== WP.seq || !started) return;
+      WP.loading = false; WP.loaded = true;
+      dlog("warn", "фон", "Запазената снимка не можа да се прочете (" + ((e && e.name) || "грешка") + ").");
+      renderWall();
+    });
+  }
+
+  function wpRevoke(url) { if (url) { try { win.URL.revokeObjectURL(url); } catch (e) { /* gone already */ } } }
+  function wpDropUrls() {
+    wpRevoke(WP.urls.main); wpRevoke(WP.urls.still); wpRevoke(WP.urls.blur); wpRevoke(WP.urls.thumb);
+    WP.urls.main = WP.urls.still = WP.urls.blur = WP.urls.thumb = "";
+    WP.blurKey = ""; WP.job++;
+    win.clearTimeout(WP.timer); WP.timer = 0;
+  }
+  function wpUrls() {
+    wpDropUrls();
+    WP.urls.main = win.URL.createObjectURL(WP.rec.blob);
+    if (WP.rec.still) WP.urls.still = win.URL.createObjectURL(WP.rec.still);
+    if (WP.rec.thumb) WP.urls.thumb = win.URL.createObjectURL(WP.rec.thumb);
+  }
+
+  /* a canvas of w × h with the picture on it, blurred by so many pixels of the canvas; drawn a little over the edges, so
+     that the blur does not fade them */
+  function wpDraw(src, w, h, blur) {
+    var c = doc.createElement("canvas"), g, m = blur > 0 ? Math.ceil(blur * 3) : 0;
+    c.width = w; c.height = h;
+    g = c.getContext("2d");
+    g.imageSmoothingQuality = "high";
+    if (blur > 0) g.filter = "blur(" + blur.toFixed(2) + "px)";
+    g.drawImage(src, -m, -m, w + 2 * m, h + 2 * m);
+    return c;
+  }
+  function wpEncode(c) {
+    return new Promise(function (ok, no) {
+      c.toBlob(function (b) { c.width = c.height = 0; if (b) ok(b); else no(new Error("encode")); }, "image/webp", 0.9);
+    });
+  }
+  /* a GIF, or a WebP with the animation flag in its header */
+  function wpAnimated(file) {
+    if (file.type === "image/gif") return Promise.resolve(true);
+    if (file.type !== "image/webp") return Promise.resolve(false);
+    return file.slice(0, 32).arrayBuffer().then(function (buf) {
+      var a = new Uint8Array(buf);
+      return a.length > 20 && a[12] === 0x56 && a[13] === 0x50 && a[14] === 0x38 && a[15] === 0x58 && (a[20] & 2) !== 0;
+    });
+  }
+
+  /* the blurred picture: drawn once, at a third of the size it is shown at or less, and stretched back */
+  function wpPlanBlur(blur, host, still) {
+    var hw = host.clientWidth || win.innerWidth, hh = host.clientHeight || win.innerHeight;
+    var key = blur + "|" + Math.round(hw / 120) + "x" + Math.round(hh / 120) + "|" + (still ? "s" : "m");
+    if (key === WP.blurKey) return;
+    WP.blurKey = key;
+    win.clearTimeout(WP.timer);
+    WP.timer = win.setTimeout(function () { WP.timer = 0; wpBake(blur, hw, hh, still ? WP.rec && WP.rec.still : WP.rec && WP.rec.blob); }, WP.urls.blur ? 150 : 0);
+  }
+  function wpBake(blur, hw, hh, src) {
+    var job = ++WP.job;
+    if (!src || !started) return;
+    win.createImageBitmap(src).then(function (b) {
+      var cover = Math.max(hw / b.width, hh / b.height), k = Math.min(1, cover / Math.max(1, blur / 3)), c;
+      c = wpDraw(b, Math.max(1, Math.round(b.width * k)), Math.max(1, Math.round(b.height * k)), blur * k / cover);
+      b.close();
+      return wpEncode(c);
+    }).then(function (out) {
+      var old;
+      if (job !== WP.job || !started) return;
+      old = WP.urls.blur; WP.urls.blur = win.URL.createObjectURL(out);
+      wpSync();
+      wpRevoke(old);
+    }).catch(function (e) {
+      var old;
+      dlog("warn", "фон", "Снимката не можа да се размаже (" + ((e && e.name) || "грешка") + ").", "wp-blur");
+      if (job !== WP.job || !started) return;
+      old = WP.urls.blur; WP.urls.blur = win.URL.createObjectURL(src);              /* better the picture without the blur than nothing */
+      wpSync();
+      wpRevoke(old);
+    });
+  }
+
+  function wpWanted() { return started && !!WP.rec && val("wall-on") === 1 && val("cyb-contrast") !== 1 && themeOn(); }
+  function wpStill() {
+    return !!(WP.rec && WP.rec.anim && WP.urls.still &&
+      (liteNow() || val("line-motion") === 0 || auto.bg || auto.idle || PILOT.level >= 3 || mqOn("prefers-reduced-motion: reduce")));
+  }
+  function wpWatch(node) {
+    if (node === WP.watched || !win.MutationObserver) return;
+    if (WP.mo) WP.mo.disconnect();
+    WP.watched = node;
+    if (!node) return;
+    WP.mo = WP.mo || new win.MutationObserver(wpSync);
+    WP.mo.observe(node, { childList: true });
+  }
+  function wpOff() {
+    var h;
+    if (!WP.box) return;
+    h = WP.box.parentNode;
+    WP.box.remove(); WP.box = null;
+    if (h && h.removeAttribute) h.removeAttribute(WP_ATTR);
+  }
+  /* the picture is in the chat that is on screen; another channel is often another box */
+  function wpSync() {
+    var host, pic, blur, still, url, filter = "", inset = "0px", op;
+    if (!started) return;
+    if (!WP.loaded) { if (val("wall-on") === 1) wpLoad(); return; }
+    if (!wpWanted()) { wpOff(); wpWatch(null); return; }
+    host = doc.querySelector('[class*="chatContent_"]');
+    if (!host) { wpOff(); return; }                       /* the watch stays: the new chat is usually put in the same place */
+    if (!WP.box || WP.box.parentNode !== host) {
+      wpOff();
+      WP.box = el("div"); WP.box.id = WP_ID; WP.box.setAttribute("aria-hidden", "true");
+      WP.box.appendChild(el("i"));
+      host.appendChild(WP.box);
+    }
+    if (!host.hasAttribute(WP_ATTR)) host.setAttribute(WP_ATTR, "");
+    wpWatch(host.parentNode);
+    pic = WP.box.firstChild;
+    blur = val("wall-blur"); still = wpStill();
+    url = still ? WP.urls.still : WP.urls.main;
+    if (blur > 0) {
+      if (WP.rec.anim && !still) { filter = "blur(" + blur + "px)"; inset = -2 * blur + "px"; }     /* a moving one is blurred as it moves */
+      else { wpPlanBlur(blur, host, still); url = WP.urls.blur; }                                  /* nothing until the blurred one is drawn */
+    }
+    if (pic.getAttribute("data-u") !== url) { pic.setAttribute("data-u", url); pic.style.backgroundImage = url ? 'url("' + url + '")' : ""; }
+    if (pic.getAttribute("data-f") !== filter) { pic.setAttribute("data-f", filter); pic.style.filter = filter; pic.style.inset = inset; }
+    op = String((100 - val("wall-dim")) / 100);
+    if (WP.box.getAttribute("data-o") !== op) { WP.box.setAttribute("data-o", op); WP.box.style.opacity = op; }
+  }
+
+  function wpSay(msg, bad) { WP.msg = msg; WP.bad = !!bad; renderWall(); }
+  function wpUse(rec) { WP.rec = rec; WP.loaded = true; WP.loading = false; wpUrls(); wpSync(); renderWall(); }
+  function wpKeep(rec, done) {
+    var seq = WP.seq;
+    wpTx("readwrite", function (s) { return s.put(rec, WP_KEY); }).then(function () { if (seq === WP.seq) wpSay(done); }, function (e) {
+      dlog("warn", "фон", "Снимката не можа да се запази на диска (" + ((e && e.name) || "грешка") + ").");
+      if (seq === WP.seq) wpSay("Снимката се вижда, но не можа да се запази на диска: ще изчезне при рестарт.", true);
+    });
+  }
+  function wpImport(file) {
+    var seq, anim = false, name;
+    if (WP.busy || !file || !started) return;
+    if (!/^image\//.test(file.type || "")) { wpSay("Това не е снимка.", true); return; }
+    if (file.size > WP_MAX_FILE * 1048576) { wpSay("Файлът е по-голям от " + WP_MAX_FILE + " MB.", true); return; }
+    name = String(file.name || "снимка").slice(0, 80);
+    WP.busy = true; seq = ++WP.seq; wpSay("Подготвям снимката…");
+    wpAnimated(file).then(function (a) {
+      anim = a;
+      if (a && file.size > WP_MAX_ANIM * 1048576) throw new Error("size");
+      return win.createImageBitmap(file);
+    }).then(function (b) {
+      var k = Math.min(1, WP_MAX_SIDE / Math.max(b.width, b.height)), w = Math.max(1, Math.round(b.width * k)), h = Math.max(1, Math.round(b.height * k)), out;
+      var tk = Math.min(1, WP_THUMB / Math.max(b.width, b.height)), thumb;
+      thumb = wpEncode(wpDraw(b, Math.max(1, Math.round(b.width * tk)), Math.max(1, Math.round(b.height * tk)), 0));
+      if (anim) out = wpEncode(wpDraw(b, w, h, 0)).then(function (first) { return { blob: file, still: first, w: b.width, h: b.height }; });
+      else if (k === 1 && /^image\/(jpeg|webp)$/.test(file.type) && file.size <= 1572864) out = Promise.resolve({ blob: file, still: null, w: w, h: h });
+      else out = wpEncode(wpDraw(b, w, h, 0)).then(function (small) { return { blob: small, still: null, w: w, h: h }; });
+      return Promise.all([out, thumb]).then(function (r) { r[0].thumb = r[1]; if (b.close) b.close(); return r[0]; });
+    }).then(function (r) {
+      var rec;
+      if (seq !== WP.seq || !started) return;
+      rec = { v: 1, name: name, anim: anim, w: r.w, h: r.h, size: r.blob.size, blob: r.blob, still: r.still, thumb: r.thumb };
+      WP.gone = null; WP.busy = false;
+      wpUse(rec);
+      state["wall-on"] = 1; pilotMine("wall-on"); apply(true);
+      wpKeep(rec, "Готово: снимката е зад чата.");
+    }).catch(function (e) {
+      if (seq !== WP.seq) return;
+      WP.busy = false;
+      wpSay(e && e.message === "size" ? "Анимираната снимка е по-голяма от " + WP_MAX_ANIM + " MB." : "Снимката не можа да се отвори.", true);
+      dlog("warn", "фон", "Избраният файл не можа да се отвори (" + ((e && e.name) || "грешка") + ").");
+    });
+  }
+  function wpRemove() {
+    if (!WP.rec) return;
+    WP.gone = { rec: WP.rec, on: state["wall-on"] };
+    WP.seq++; WP.busy = false; WP.rec = null; WP.loaded = true; WP.loading = false;
+    wpDropUrls(); wpOff(); wpWatch(null);
+    delete state["wall-on"]; apply(true);
+    wpTx("readwrite", function (s) { return s["delete"](WP_KEY); }).catch(function (e) { dlog("warn", "фон", "Снимката не можа да се изтрие от диска (" + ((e && e.name) || "грешка") + ")."); });
+    wpSay("Снимката е махната.");
+    toast("CYBERNETIC: снимката зад чата е махната.", [{ label: "Отмени", run: wpUndo }], 20000);
+  }
+  function wpUndo() {
+    var g = WP.gone;
+    if (!g || !started) return;
+    WP.gone = null; WP.seq++;
+    wpUse(g.rec);
+    if (g.on !== undefined) state["wall-on"] = g.on;
+    apply(true);
+    wpKeep(g.rec, "Снимката е върната.");
+  }
+  function wpStop() {
+    wpOff(); wpWatch(null); wpDropUrls();
+    WP.seq++; WP.rec = null; WP.loaded = false; WP.loading = false; WP.busy = false; WP.gone = null; WP.msg = ""; WP.bad = false; WP.mo = null;
+  }
+
+  /* the panel: a small preview, the buttons, and what happened */
+  function wpSize(n) { return n >= 1048576 ? (n / 1048576).toFixed(1).replace(".", ",") + " MB" : Math.max(1, Math.round(n / 1024)) + " KB"; }
+  function buildWallTool(rows) {
+    var w = {}, box = el("div", "cyb-ui-wall"), head = el("div", "cyb-ui-wallrow"), btns = el("div", "cyb-ui-btns"), pick = el("input");
+    box.appendChild(el("div", "cyb-ui-small", "Снимка или GIF зад съобщенията. Остава само на този компютър. Размазването на GIF товари повече."));
+    w.pic = el("img", "cyb-ui-wallpic"); w.pic.alt = "Избраната снимка";
+    w.info = el("div", "cyb-ui-small");
+    head.appendChild(w.pic); head.appendChild(w.info);
+    pick.type = "file"; pick.accept = "image/*"; pick.hidden = true; pick.className = "cyb-ui-wallfile";
+    pick.setAttribute("aria-label", "Снимка или GIF за фона");
+    pick.addEventListener("change", function () { var f = pick.files && pick.files[0]; if (f) wpImport(f); pick.value = ""; });
+    w.choose = chip("Избери снимка…", function () { pick.click(); });
+    w.remove = chip("Премахни", wpRemove);
+    w.undo = chip("Отмени махането", wpUndo);
+    btns.appendChild(w.choose); btns.appendChild(w.remove); btns.appendChild(w.undo); btns.appendChild(pick);
+    w.stat = el("div", "cyb-ui-status cyb-ui-wallstat"); w.stat.setAttribute("role", "status");
+    box.appendChild(head); box.appendChild(btns); box.appendChild(w.stat);
+    rows.insertBefore(box, rows.firstChild);
+    ui.wall = w;
+    wpLoad();
+    renderWall();
+  }
+  function renderWall() {
+    var w = ui && ui.wall, r = WP.rec, u;
+    if (!w) return;
+    u = r ? WP.urls.thumb || WP.urls.still || WP.urls.main : "";
+    if ((w.pic.getAttribute("src") || "") !== u) { if (u) w.pic.setAttribute("src", u); else w.pic.removeAttribute("src"); }
+    w.pic.hidden = !r;
+    setText(w.info, r ? r.name + " · " + r.w + " × " + r.h + " · " + wpSize(r.size) + (r.anim ? " · анимирана" : "") : WP.loaded ? "Още няма избрана снимка." : "Зареждам…");
+    w.remove.hidden = !r;
+    w.undo.hidden = !(WP.gone && !r);
+    w.choose.disabled = w.remove.disabled = WP.busy;
+    setText(w.choose, r ? "Смени снимката…" : "Избери снимка…");
+    setText(w.stat, WP.msg);
+    w.stat.hidden = !WP.msg;
+    w.stat.classList.toggle("bad", WP.bad);
+  }
+
+  /* ---------------------------------------------------------------------------------------------------------------
+     Another channel: a scan goes down the chat and the channel's name glitches once (2.8.0)
+     --------------------------------------------------------------------------------------------------------------- */
+  /* Discord gives no event for it, so the address is read where a switch can come from: the window's title changes with the
+     channel, and a click or a key may start one. Nothing runs between switches, and one switch costs two short animations. */
+  var SW_ID = "cybernetic-switch";
+  var SW = { key: "", obs: null, timers: [], box: null, fall: 0, runs: 0, raf: 0 };
+
+  function swCss() {
+    return "#" + SW_ID + "{position:fixed;z-index:100;overflow:hidden;pointer-events:none;contain:strict}" +
+      "#" + SW_ID + " i{position:absolute;inset:0;transform:translate3d(0,-100%,0);background:linear-gradient(to bottom,transparent calc(100% - 96px)," +
+      "color-mix(in srgb,var(--cyb-cyan,#00F0FF) 13%,transparent) calc(100% - 2px),var(--cyb-cyan,#00F0FF) calc(100% - 2px))}";
+  }
+  /* the server and the channel of the address; a link to a message in the same channel is not a switch */
+  function swKey() {
+    var m = /^\/channels\/([^\/]+)(?:\/([^\/]+))?/.exec(String((win.location && win.location.pathname) || ""));
+    return m ? m[1] + "/" + (m[2] || "") : "";
+  }
+  function swWanted() {
+    return started && val("fx-switch") === 1 && !liteNow() && val("line-motion") !== 0 && val("cyb-contrast") !== 1 &&
+      !auto.bg && !auto.idle && !VIEW.el && themeOn() && !mqOn("prefers-reduced-motion: reduce");
+  }
+  function swCheck() {
+    var k = swKey(), was = SW.key;
+    if (!k || k === was) return;
+    SW.key = k;
+    wpSync();                                                    /* the picture behind the chat moves to the new box */
+    if (was && !SW.raf && swWanted()) SW.raf = win.requestAnimationFrame(function () { SW.raf = 0; swRun(); });
+  }
+  function swClear() { win.clearTimeout(SW.fall); SW.fall = 0; if (SW.box) { SW.box.remove(); SW.box = null; } }
+  /* the name in the chat's header (the mock and the versions of Discord differ a little in how they mark it) */
+  function swName() {
+    var head = doc.querySelector('[class*="chat"] [class*="upperContainer_"]') || doc.querySelector('[class*="upperContainer_"]');
+    return head && (head.querySelector("h1") || head.querySelector('[class*="titleWrapper_"]') || head.querySelector(":scope > span"));
+  }
+  function swRun() {
+    var chat, r, box, line, a, name, c, m;
+    if (!swWanted()) return;
+    swClear();
+    chat = doc.querySelector('[class*="chatContent_"]');
+    r = chat && chat.getBoundingClientRect();
+    if (r && r.width > 40 && r.height > 40 && doc.body.animate) {
+      box = el("div"); box.id = SW_ID; box.setAttribute("aria-hidden", "true");
+      box.style.left = r.left + "px"; box.style.top = r.top + "px"; box.style.width = r.width + "px"; box.style.height = r.height + "px";
+      line = el("i"); box.appendChild(line); doc.body.appendChild(box); SW.box = box;
+      a = line.animate([
+        { transform: "translate3d(0,-100%,0)", opacity: 0 }, { opacity: 1, offset: 0.15 },
+        { opacity: 1, offset: 0.75 }, { transform: "translate3d(0,0,0)", opacity: 0 }
+      ], { duration: 480, easing: "cubic-bezier(.3,.1,.3,1)" });
+      a.onfinish = a.oncancel = function () { box.remove(); if (SW.box === box) SW.box = null; };
+      SW.fall = win.setTimeout(swClear, 900);                                                                  /* if the events never come */
+    }
+    name = swName();
+    if (name && name.animate) {
+      c = themeColour("--cyb-cyan", "#00F0FF"); m = themeColour("--cyb-magenta", "#FF2BD6");
+      name.animate([
+        { transform: "translateX(0)", textShadow: "none" },
+        { transform: "translateX(-3px)", textShadow: "3px 0 " + m + ", -3px 0 " + c, offset: 0.1 },
+        { transform: "translateX(3px)", textShadow: "-3px 0 " + m + ", 3px 0 " + c, offset: 0.28 },
+        { transform: "translateX(-1px)", textShadow: "2px 0 " + c, offset: 0.48 },
+        { transform: "translateX(2px)", textShadow: "-1px 0 " + m, offset: 0.68 },
+        { transform: "translateX(0)", textShadow: "none" }
+      ], { duration: 420, easing: "steps(12, end)" });
+    }
+    SW.runs++;
+  }
+  function swDrop() { var i; for (i = 0; i < SW.timers.length; i++) win.clearTimeout(SW.timers[i]); SW.timers = []; }
+  function swKick() {
+    var i;
+    for (i = 0; i < SW.timers.length; i++) win.clearTimeout(SW.timers[i]);
+    SW.timers = [win.setTimeout(swCheck, 30), win.setTimeout(swCheck, 180), win.setTimeout(swCheck, 600)];
+  }
+  function swOnKey(e) { if (e.key === "Enter" || e.altKey || e.ctrlKey || e.metaKey) swKick(); }
+  function swStart() {
+    var t = doc.querySelector("title");
+    SW.key = swKey();
+    doc.addEventListener("click", swKick, true);
+    doc.addEventListener("keyup", swOnKey, true);
+    win.addEventListener("popstate", swKick);
+    if (t && win.MutationObserver) { SW.obs = new win.MutationObserver(swCheck); SW.obs.observe(t, { childList: true, characterData: true, subtree: true }); }
+  }
+  function swStop() {
+    doc.removeEventListener("click", swKick, true);
+    doc.removeEventListener("keyup", swOnKey, true);
+    win.removeEventListener("popstate", swKick);
+    if (SW.obs) { SW.obs.disconnect(); SW.obs = null; }
+    swDrop(); swClear();
+    if (SW.raf) { win.cancelAnimationFrame(SW.raf); SW.raf = 0; }
+    SW.key = "";
+  }
+
+  /* ---------------------------------------------------------------------------------------------------------------
+     A profile as an ID card: corner marks, a tag, a ring round the avatar and one scan over it (2.8.0)
+     --------------------------------------------------------------------------------------------------------------- */
+  /* A layer of its own is put on the card, so that nothing of Discord's (a Nitro theme among it) is drawn over or replaced.
+     A card opens from a click or a key; nothing watches the page in between, and the scan plays when the card opens. */
+  var ID_CLS = "cyb-idcard", ID_SEL = ".user-profile-popout,.user-profile-modal-v2";
+  var IDC = { timers: [] };
+
+  function idCss() {
+    var c = "var(--cyb-cyan,#00F0FF)", g = "linear-gradient(" + c + "," + c + ")", corner = [];
+    ["0 0", "100% 0", "0 100%", "100% 100%"].forEach(function (p) { corner.push(g + " " + p + "/18px 2px no-repeat", g + " " + p + "/2px 18px no-repeat"); });
+    return ":where(.user-profile-popout,.user-profile-modal-v2){position:relative}" +
+      "." + ID_CLS + "{position:absolute;inset:0;z-index:9;overflow:hidden;pointer-events:none;border-radius:inherit}" +
+      "." + ID_CLS + ">b{position:absolute;inset:3px;background:" + corner.join(",") + ";animation:cyb-id-snap .25s ease-out both}" +
+      ".cyb-id-tag{position:absolute;left:10px;top:10px;display:flex;align-items:center;gap:6px;padding:3px 7px;font:700 10px/1.2 var(--cyb-font-mono,\"JetBrains Mono\",monospace);" +
+      "letter-spacing:.14em;color:" + c + ";background:color-mix(in srgb,var(--cyb-void,#07090D) 80%,transparent);border:1px solid color-mix(in srgb," + c + " 45%,transparent)}" +
+      ".cyb-id-tag::after{content:\"\";width:30px;height:9px;background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 3px,currentColor 3px 5px,transparent 5px 6px)}" +
+      ".cyb-id-av{position:absolute;overflow:hidden;border-radius:50%;border:1px dashed color-mix(in srgb," + c + " 75%,transparent)}" +
+      ".cyb-id-av[hidden]{display:none}" +
+      ".cyb-id-av>i{position:absolute;inset:0;transform:translateY(-100%);background:linear-gradient(to bottom,transparent calc(100% - 22px)," +
+      "color-mix(in srgb," + c + " 40%,transparent) calc(100% - 2px)," + c + " calc(100% - 2px))}" +
+      ".cyb-id-av>i.run{animation:cyb-id-scan .9s cubic-bezier(.4,0,.6,1) .15s 2}" +
+      "." + ID_CLS + ".still>b,." + ID_CLS + ".still i{animation:none}" +
+      "@keyframes cyb-id-scan{0%{transform:translateY(-100%);opacity:1}85%{opacity:1}100%{transform:translateY(0);opacity:0}}" +
+      "@keyframes cyb-id-snap{from{transform:scale(1.04);opacity:0}to{transform:scale(1);opacity:1}}" +
+      "@media (prefers-reduced-motion:reduce){." + ID_CLS + ">b,." + ID_CLS + " i{animation:none}}";
+  }
+  function idWanted() { return started && val("fx-idcard") === 1 && !liteNow() && val("cyb-contrast") !== 1 && themeOn(); }
+  /* the big round picture of the card (the small ones of friends in common are not it) */
+  function idAvatar(pop) {
+    var list = pop.querySelectorAll('[class*="avatarWrapper_"] [role="img"],[class*="avatar"][role="img"],[class*="avatarWrapper_"],[role="img"][aria-label],img[class*="avatar_"]'), i, w;
+    for (i = 0; i < list.length; i++) {
+      w = list[i].getBoundingClientRect().width;
+      if (w >= 48 && w <= 220) return list[i];
+    }
+    return null;
+  }
+  function idPlace(pop, ov) {
+    var ring = ov.lastChild, av = idAvatar(pop), p, r, k, size, css;
+    if (!av || !pop.offsetWidth) return;
+    p = pop.getBoundingClientRect(); r = av.getBoundingClientRect(); k = p.width / pop.offsetWidth || 1;       /* a card that is still growing in is scaled */
+    size = Math.round(r.width / k) + 10;
+    css = "left:" + Math.round((r.left - p.left) / k - 5 - pop.clientLeft) + "px;top:" + Math.round((r.top - p.top) / k - 5 - pop.clientTop + pop.scrollTop) +
+      "px;width:" + size + "px;height:" + size + "px";
+    if (ring.getAttribute("data-at") !== css) { ring.setAttribute("data-at", css); ring.style.cssText = css; }
+    if (ring.hidden) { ring.hidden = false; ring.firstChild.className = "run"; }
+  }
+  function idDress(pop) {
+    var ov = null, k, ring;
+    for (k = pop.firstElementChild; k; k = k.nextElementSibling) if (k.classList.contains(ID_CLS)) { ov = k; break; }
+    if (!ov) {
+      ov = el("div", ID_CLS); ov.setAttribute("aria-hidden", "true");
+      ov.appendChild(el("b"));
+      ov.appendChild(el("span", "cyb-id-tag", "// ДОСИЕ"));
+      ring = el("span", "cyb-id-av"); ring.hidden = true; ring.appendChild(el("i")); ov.appendChild(ring);
+      pop.appendChild(ov);
+    }
+    ov.classList.toggle("still", val("line-motion") === 0);
+    idPlace(pop, ov);
+  }
+  function idClear() { var l = doc.querySelectorAll("." + ID_CLS), i; for (i = 0; i < l.length; i++) l[i].remove(); }
+  function idAll() {
+    var list, i;
+    if (!started) return;
+    if (!idWanted()) { idClear(); return; }
+    list = doc.querySelectorAll(ID_SEL);
+    for (i = 0; i < list.length; i++) idDress(list[i]);
+  }
+  function idDrop() { var i; for (i = 0; i < IDC.timers.length; i++) win.clearTimeout(IDC.timers[i]); IDC.timers = []; }
+  /* after a click or Enter a card may appear, at once or a little later, and fill itself in */
+  function idKick() {
+    idDrop();
+    IDC.timers = [16, 90, 260, 650, 1500].map(function (ms) { return win.setTimeout(idAll, ms); });
+  }
+  function idOnKey(e) { if (e.key === "Enter" || e.key === " ") idKick(); }
+  function idStart() {
+    doc.addEventListener("click", idKick, true);
+    doc.addEventListener("keyup", idOnKey, true);
+  }
+  function idStop() {
+    doc.removeEventListener("click", idKick, true);
+    doc.removeEventListener("keyup", idOnKey, true);
+    idDrop(); idClear();
+  }
+
+  /* ---------------------------------------------------------------------------------------------------------------
      Start / stop
      --------------------------------------------------------------------------------------------------------------- */
   function start() {
@@ -8460,6 +9006,8 @@ function createCyberneticSettings(host) {
     cadLife();
     pilotLife();
     viewStart();
+    swStart();
+    idStart();
   }
 
   function stop(opts) {
@@ -8470,6 +9018,10 @@ function createCyberneticSettings(host) {
     stopUpd(!!(opts && opts.swap));
     stopAuto();
     viewStop();
+    swStop();
+    idStop();
+    wpStop();
+    resetUndo = null; delStack = [];
     cadStop();
     pilotStop();
     PILOT.set = {}; PILOT.level = 0;
@@ -8504,6 +9056,8 @@ function createCyberneticSettings(host) {
     profiles: function () { return copy(profiles); }, servers: function () { return copy(servers); }, schedule: function () { return copy(sched); },
     layers: function () { return { values: copy(ovl), why: copy(ovlWhy), guild: curGuild, schedule: ovlSched ? ovlSched.profile.id : "", server: !!ovlServer }; },
     cursorOn: function () { return !!cur; },
+    wall: function () { return { loaded: WP.loaded, has: !!WP.rec, on: !!WP.box, anim: !!(WP.rec && WP.rec.anim), still: wpStill(), busy: WP.busy, msg: WP.msg }; }, wallFile: wpImport, wallRemove: wpRemove,
+    switches: function () { return SW.runs; },
     view: function () { return uiView; }, setView: setView, uiFail: function () { return uiFail; },
     cat: function (id) { if (id && ui) selectCat(id); return uiCat; }, search: function (t) { if (t !== undefined && ui && ui.search) setQuery(t); return uiQuery; },
     upd: function () { return { saved: copy(upd), result: updRes ? copy(updRes) : null, live: updLive ? { url: updLive.url, ver: updLive.ver, off: updLive.off.length } : null, busy: updRun, mode: updMode(), newer: updNewer(), pluginNewer: updPluginNewer(), bak: updBak, pluginOffer: plugOffer() }; },
@@ -8907,7 +9461,7 @@ function cybSaveKept(kept) {
 module.exports = class CyberneticSettings {
   start() {
     this.runner = createCyberneticRunner({
-      core: createCyberneticSettings, version: "2.7.1", load: cybLoadKept, save: cybSaveKept,
+      core: createCyberneticSettings, version: "2.8.0", load: cybLoadKept, save: cybSaveKept,
       host: { load: cybLoad, save: cybSave, themeInfo: cybThemeInfo, fetchText: cybFetchText, writeTheme: cybWriteTheme, restoreTheme: cybRestoreTheme, pluginFile: "CyberneticSettings.plugin.js" },
     });
     this.runner.start();

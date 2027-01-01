@@ -27,6 +27,7 @@ const outDir = resolve(files[1] || `${root}/versions`);
 
 // newest first: the commit of the last release of each line and the version its theme says (the same list as BACK in the plugin)
 const LINES = [
+  { line: "2.7", commit: "b908482", theme: "2.7.1" },
   { line: "2.6", commit: "8e722ef", theme: "2.6.0" },
   { line: "2.5", commit: "3d5fcb5", theme: "2.5.1" },
   { line: "2.4", commit: "0272f98", theme: "2.4.0" },
